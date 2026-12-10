@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-labelledby="title">
+  <title id="title">Profile photo placeholder</title>
+  <rect width="480" height="600" fill="#dcefe4"/>
+  <circle cx="240" cy="222" r="92" fill="#b5d8c3"/>
+  <path d="M78 600c11-133 75-202 162-202s151 69 162 202" fill="#b5d8c3"/>
+  <path d="M40 535c64-38 128-58 200-58s136 20 200 58v65H40z" fill="#2a7155" opacity=".16"/>
+  <text x="240" y="552" fill="#1d513c" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">[PROFILE PHOTO HERE]</text>
+</svg>
