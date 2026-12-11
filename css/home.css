@@ -20,10 +20,10 @@
   letter-spacing: 0.14em;
 }
 
-.room-kicker {
+.control-room .room-kicker {
   margin: 0 0 8px;
-  color: var(--color-blue);
-  font-size: 0.72rem;
+  color: var(--color-brass);
+  font-size: 0.82rem;
 }
 
 .control-room-heading h1 {
@@ -252,16 +252,21 @@
   margin: 0;
   color: var(--color-cream);
   font-family: var(--font-crt);
-  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
-  line-height: 1.3;
 }
 
-.intro-copy {
+.control-room .study-line {
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.control-room .intro-copy {
   margin-top: 12px;
   color: var(--color-amber);
+  font-size: 1.05rem;
+  line-height: 1.5;
 }
 
-.antagonist-message {
+.control-room .antagonist-message {
   position: relative;
   z-index: 3;
   min-height: 1.35em;
@@ -271,7 +276,7 @@
   font-size: clamp(1rem, 2.3vw, 1.25rem);
   letter-spacing: 0.025em;
   line-height: 1.2;
-  text-shadow: 0 0 8px var(--color-warning-red);
+  text-shadow: 0 0 4px var(--color-warning-red), 0 0 10px var(--color-warning-red);
 }
 
 .time-jump-message {
@@ -308,7 +313,7 @@
 
 .console-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
+  grid-template-columns: minmax(0, 1fr) 380px;
   align-items: center;
   gap: 24px;
   padding: 18px 16px;
@@ -384,7 +389,7 @@
 
 .destination-instrument {
   display: grid;
-  grid-template-columns: 102px minmax(0, 1fr);
+  grid-template-columns: 153px minmax(0, 1fr);
   align-items: center;
   gap: 11px;
   min-width: 0;
@@ -393,7 +398,7 @@
 }
 
 .analog-gauge {
-  width: 102px;
+  width: 153px;
   align-self: end;
 }
 
@@ -461,10 +466,10 @@
   text-shadow: 0 0 7px rgb(255 189 89 / 36%);
 }
 
-.panel-footnote {
+.control-room .panel-footnote {
   margin: 13px 0 0;
-  color: var(--color-blue);
-  font-size: 0.58rem;
+  color: var(--color-silver);
+  font-size: 0.82rem;
   text-align: right;
 }
 
@@ -635,7 +640,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .control-panel {
     padding: 24px clamp(16px, 4vw, 28px) 20px;
   }
@@ -674,8 +679,9 @@
     margin-bottom: 19px;
   }
 
-  .room-kicker {
-    font-size: 0.59rem;
+  .control-room .room-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
   }
 
   .control-room-heading h1 {
@@ -726,12 +732,7 @@
     font-size: clamp(1.65rem, 8vw, 2.15rem);
   }
 
-  .study-line,
-  .intro-copy {
-    font-size: 1.03rem;
-  }
-
-  .intro-copy {
+  .control-room .intro-copy {
     margin-top: 8px;
   }
 
@@ -788,8 +789,9 @@
     font-size: 0.96rem;
   }
 
-  .panel-footnote {
-    font-size: 0.5rem;
+  .control-room .panel-footnote {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
   }
 
   .archive-directory {
