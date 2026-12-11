@@ -2,7 +2,7 @@ const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
 
 if (menuButton && navigation) {
-  document.body.classList.add("js-enabled");
+  document.documentElement.classList.add("js-enabled");
 
   const setMenuOpen = (isOpen) => {
     menuButton.setAttribute("aria-expanded", String(isOpen));

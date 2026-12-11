@@ -1,0 +1,101 @@
+/* These fonts are the only external assets used by the foundation. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=VT323&display=swap");
+
+:root {
+  color-scheme: dark;
+  --color-navy: #081722;
+  --color-teal: #10343a;
+  --color-blue: #526e80;
+  --color-brass: #b18b50;
+  --color-cream: #f0e5ce;
+  --color-amber: #ffbd59;
+  --color-silver: #aeb9bd;
+  /* Reserved exclusively for the future AI antagonist. */
+  --color-warning-red: #b83c3c;
+
+  --font-heading: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", Arial, sans-serif;
+  --font-crt: "VT323", monospace;
+
+  font-family: var(--font-body);
+  color: var(--color-cream);
+  background: var(--color-navy);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(16 52 58 / 54%), transparent 58%),
+    var(--color-navy);
+  color: var(--color-cream);
+}
+
+/* A faint texture for the analog film and CRT atmosphere. */
+body::before,
+body::after {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+body::before {
+  background-image:
+    radial-gradient(rgb(240 229 206 / 34%) 0.45px, transparent 0.8px),
+    radial-gradient(rgb(174 185 189 / 22%) 0.45px, transparent 0.8px);
+  background-position: 0 0, 2px 3px;
+  background-size: 5px 5px, 7px 7px;
+  opacity: 0.045;
+}
+
+body::after {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgb(255 255 255 / 3%) 4px
+  );
+  opacity: 0.24;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--color-navy);
+  background: var(--color-amber);
+}

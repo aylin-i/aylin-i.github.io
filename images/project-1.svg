@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
-  <title id="title">Project 1 image placeholder</title>
-  <rect width="640" height="480" fill="#e2eee7"/>
-  <circle cx="320" cy="220" r="112" fill="#c5dfcf"/>
-  <path d="M214 252h212M240 210h160M268 168h104" fill="none" stroke="#2a7155" stroke-linecap="round" stroke-width="14"/>
-  <text x="320" y="405" fill="#1d513c" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">[PROJECT 1 IMAGE HERE]</text>
-</svg>
