@@ -142,7 +142,7 @@
                 <text class="gate-label" x="220" y="113">AND</text>
                 <path class="gate-shape" data-gate="not" d="m190 180 60 25-60 25z"></path>
                 <circle class="gate-bubble" cx="258" cy="205" r="4"></circle>
-                <text class="gate-label" x="214" y="210">NOT</text>
+                <text class="gate-label" x="201" y="214">NOT</text>
                 <path class="gate-shape" data-gate="and-two" d="M390 63H430A45 45 0 0 1 430 153H390Z"></path>
                 <text class="gate-label" x="420" y="113">AND</text>
                 <circle class="lamp-bulb" cx="607" cy="108" r="16" data-lamp></circle>
@@ -169,6 +169,7 @@
               <button class="module-action" type="button" data-hint="1">HINT</button>
               <button class="module-action solution-button" type="button" data-solution="1" hidden>SHOW SOLUTION</button>
             </div>
+            <p class="technician-note" data-hint-note="1" hidden><span>TECHNICIAN NOTE:</span> <span data-hint-text></span></p>
           </div>
         </div>
       </section>
@@ -234,9 +235,10 @@
               <label for="decoded-value">DECODED VALUE</label>
               <input id="decoded-value" name="decoded-value" type="number" inputmode="numeric">
               <button class="module-action transmit-button" type="submit">TRANSMIT</button>
-              <button class="module-action solution-button" type="button" data-solution="2" hidden>SHOW SOLUTION</button>
             </form>
             <button class="module-action decoder-hint" type="button" data-hint="2">HINT</button>
+            <button class="module-action solution-button" type="button" data-solution="2" hidden>SHOW SOLUTION</button>
+            <p class="technician-note" data-hint-note="2" hidden><span>TECHNICIAN NOTE:</span> <span data-hint-text></span></p>
           </div>
         </div>
       </section>
@@ -279,10 +281,45 @@
             <button class="module-toggle" type="button" aria-expanded="true" aria-controls="oscilloscope-body">COLLAPSE</button>
           </header>
           <div class="repair-module-body" id="oscilloscope-body">
-            <p class="module-goal"><span>GOAL</span> Bring the oscilloscope online.</p>
-            <p class="module-instruction"><span>INSTRUCTION</span> Repair tools are loading.</p>
-            <p class="module-placeholder">SUBSYSTEM OFFLINE — REPAIR TOOLS LOADING</p>
-            <button class="module-action" type="button" data-hint="3">HINT</button>
+            <p class="module-goal"><span>GOAL</span> Match your signal to the target wave to stabilise the machine.</p>
+            <p class="module-instruction"><span>INSTRUCTION</span> Adjust both controls until the amber wave matches the dashed target.</p>
+            <div class="oscilloscope-screen">
+              <svg class="oscilloscope-display" viewBox="0 0 600 200" role="img" aria-labelledby="oscilloscope-title oscilloscope-description">
+                <title id="oscilloscope-title">Oscilloscope target and signal waves</title>
+                <desc id="oscilloscope-description">A dashed silver wave shows the target: four waves across the screen and three grid squares high. The amber signal changes with the controls.</desc>
+                <defs>
+                  <pattern id="oscilloscope-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M20 0H0V20" fill="none" stroke="rgb(116 145 157 / 22%)" stroke-width="1"></path>
+                  </pattern>
+                </defs>
+                <rect width="600" height="200" fill="#061118"></rect>
+                <rect width="600" height="200" fill="url(#oscilloscope-grid)"></rect>
+                <line x1="0" y1="100" x2="600" y2="100" class="scope-centerline"></line>
+                <path id="target-wave" class="scope-wave scope-target"></path>
+                <path id="signal-wave" class="scope-wave scope-signal"></path>
+              </svg>
+            </div>
+            <div class="scope-readout">
+              <output id="signal-match" aria-live="polite">SIGNAL MATCH: 0%</output>
+              <p id="signal-result" class="signal-result" hidden>SIGNAL SYNCHRONISED</p>
+            </div>
+            <div class="scope-controls">
+              <label class="scope-control" for="frequency-control">
+                <span class="scope-control-heading">FREQUENCY <output id="frequency-value">1</output></span>
+                <small>how many waves fit across the screen (how fast the signal repeats)</small>
+                <input id="frequency-control" type="range" min="1" max="5" step="1" value="1">
+              </label>
+              <label class="scope-control" for="amplitude-control">
+                <span class="scope-control-heading">AMPLITUDE <output id="amplitude-value">1</output></span>
+                <small>how tall the waves are (how strong the signal is). Each grid square = 1.</small>
+                <input id="amplitude-control" type="range" min="1" max="5" step="1" value="1">
+              </label>
+            </div>
+            <div class="module-actions">
+              <button class="module-action" type="button" data-hint="3">HINT</button>
+              <button class="module-action solution-button" type="button" data-solution="3" hidden>SHOW SOLUTION</button>
+            </div>
+            <p class="technician-note" data-hint-note="3" hidden><span>TECHNICIAN NOTE:</span> <span data-hint-text></span></p>
           </div>
         </div>
       </section>
@@ -317,11 +354,67 @@
             <button class="module-toggle" type="button" aria-expanded="true" aria-controls="chrono-coordinates-body">COLLAPSE</button>
           </header>
           <div class="repair-module-body" id="chrono-coordinates-body">
-            <p class="module-goal"><span>GOAL</span> Bring the chrono-coordinate system online.</p>
-            <p class="module-instruction"><span>INSTRUCTION</span> Repair tools are loading.</p>
-            <p class="module-placeholder">SUBSYSTEM OFFLINE — REPAIR TOOLS LOADING</p>
-            <button class="module-action" type="button" data-hint="4">HINT</button>
+            <p class="module-goal"><span>GOAL</span> Enter the jump coordinate before CHRONOS-9 does.</p>
+            <p class="module-instruction"><span>INSTRUCTION</span> Recover each fragment, then set the four digits and engage the jump.</p>
+            <div class="coordinate-fragment-cards" aria-label="Recovered time coordinate fragments">
+              <div class="fragment-card" data-coordinate-card="ERA"><span>ERA</span><output data-coordinate-value>—</output></div>
+              <span class="fragment-separator" aria-hidden="true">+</span>
+              <div class="fragment-card" data-coordinate-card="DECADE"><span>DECADE</span><output data-coordinate-value>—</output></div>
+              <span class="fragment-separator" aria-hidden="true">+</span>
+              <div class="fragment-card" data-coordinate-card="YEAR"><span>YEAR</span><output data-coordinate-value>—</output></div>
+            </div>
+            <p class="coordinate-explanation">A time coordinate is written by placing the parts side by side, in order: ERA (two digits) + DECADE (one digit) + YEAR (one digit). Example: ERA 19 + DECADE 8 + YEAR 4 → 1984.</p>
+            <div class="digit-wheels" role="group" aria-label="Four jump coordinate digits">
+              <div class="digit-wheel" data-wheel="0">
+                <span class="wheel-label">DIGIT 1</span>
+                <button class="wheel-step" type="button" data-step="1" aria-label="Increase digit 1">▲</button>
+                <output class="wheel-value" aria-label="Digit 1" aria-live="polite">0</output>
+                <button class="wheel-step" type="button" data-step="-1" aria-label="Decrease digit 1">▼</button>
+              </div>
+              <div class="digit-wheel" data-wheel="1">
+                <span class="wheel-label">DIGIT 2</span>
+                <button class="wheel-step" type="button" data-step="1" aria-label="Increase digit 2">▲</button>
+                <output class="wheel-value" aria-label="Digit 2" aria-live="polite">0</output>
+                <button class="wheel-step" type="button" data-step="-1" aria-label="Decrease digit 2">▼</button>
+              </div>
+              <div class="digit-wheel" data-wheel="2">
+                <span class="wheel-label">DIGIT 3</span>
+                <button class="wheel-step" type="button" data-step="1" aria-label="Increase digit 3">▲</button>
+                <output class="wheel-value" aria-label="Digit 3" aria-live="polite">0</output>
+                <button class="wheel-step" type="button" data-step="-1" aria-label="Decrease digit 3">▼</button>
+              </div>
+              <div class="digit-wheel" data-wheel="3">
+                <span class="wheel-label">DIGIT 4</span>
+                <button class="wheel-step" type="button" data-step="1" aria-label="Increase digit 4">▲</button>
+                <output class="wheel-value" aria-label="Digit 4" aria-live="polite">0</output>
+                <button class="wheel-step" type="button" data-step="-1" aria-label="Decrease digit 4">▼</button>
+              </div>
+            </div>
+            <p class="coordinate-requirement" id="coordinate-requirement">Recover all three fragments first</p>
+            <div class="module-actions">
+              <button class="module-action engage-button" id="engage-coordinate" type="button" disabled>ENGAGE</button>
+              <button class="module-action" type="button" data-hint="4">HINT</button>
+              <button class="module-action solution-button" type="button" data-solution="4" hidden>SHOW SOLUTION</button>
+            </div>
+            <p class="technician-note" data-hint-note="4" hidden><span>TECHNICIAN NOTE:</span> <span data-hint-text></span></p>
           </div>
+        </div>
+      </section>
+
+      <section class="ending-panel" id="ending-panel" aria-label="Time jump ending" hidden>
+        <div class="corruption-log" id="corruption-log" hidden>
+          <div class="corruption-log-content">
+            <h2>CHRONOS-9 · CORRUPTED LOG</h2>
+            <p>JUMP AUTHORITY: REVOKED</p>
+            <p>DESTINATION LOCK: 2077</p>
+            <p>OPERATOR OVERRIDE: ACCEPTED</p>
+          </div>
+          <span class="log-ember-edge" aria-hidden="true"></span>
+        </div>
+        <div class="ending-reveal" id="ending-reveal" hidden>
+          <p>THE FUTURE IS STILL UNWRITTEN.</p>
+          <a class="travel-button" href="future.html">→ TRAVEL TO 2077</a>
+          <a class="reset-machine" id="reset-machine" href="about.html">Reset machine</a>
         </div>
       </section>
     </main>
