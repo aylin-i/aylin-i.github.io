@@ -1,0 +1,309 @@
+.future-page.page-shell {
+  width: min(900px, calc(100% - 48px));
+  min-height: 0;
+  padding: clamp(48px, 8vw, 88px) 0 72px;
+  text-align: left;
+}
+
+.future-heading {
+  max-width: 720px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.future-heading .future-kicker {
+  margin: 0 0 9px;
+  color: var(--color-brass);
+  font-family: var(--font-crt);
+  font-size: 1.12rem;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+
+.future-heading h1 {
+  margin: 0 0 12px;
+  color: var(--color-cream);
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.12;
+}
+
+.future-heading .future-intro {
+  max-width: 630px;
+  margin: 0 auto;
+  color: var(--color-silver);
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+.future-route {
+  position: relative;
+}
+
+.trajectory-line {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 36px;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.trajectory-line path {
+  fill: none;
+  stroke: rgb(177 139 80 / 62%);
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.future-waypoints {
+  display: grid;
+  gap: 18px;
+  padding-left: 52px;
+}
+
+.future-waypoint {
+  position: relative;
+  z-index: 1;
+  padding: 18px clamp(15px, 3vw, 24px) 20px;
+  border: 1px solid rgb(177 139 80 / 54%);
+  border-radius: 4px;
+  background: linear-gradient(145deg, rgb(16 52 58 / 92%), rgb(8 23 34 / 96%));
+  box-shadow: inset 0 1px 0 rgb(240 229 206 / 7%), 0 6px 16px rgb(0 0 0 / 15%);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.future-waypoint::before {
+  position: absolute;
+  top: 23px;
+  left: -41px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--color-brass);
+  border-radius: 50%;
+  background: var(--color-navy);
+  box-shadow: 0 0 7px rgb(177 139 80 / 22%);
+  content: "";
+}
+
+.future-waypoint h2 {
+  margin: 0 0 14px;
+  color: var(--color-brass);
+  font-family: var(--font-crt);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  line-height: 1.2;
+}
+
+.future-reveal-ready .future-waypoint {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.future-reveal-ready .future-waypoint.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.exploration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.exploration-card {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid rgb(82 110 128 / 58%);
+  background: rgb(5 17 24 / 58%);
+}
+
+.exploration-status {
+  width: fit-content;
+  padding: 2px 6px;
+  border: 1px solid rgb(177 139 80 / 54%);
+  color: var(--color-amber);
+  font-family: var(--font-crt);
+  font-size: 0.9rem;
+  letter-spacing: 0.045em;
+}
+
+.exploration-card h3 {
+  margin: 0;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.future-waypoint .exploration-note {
+  margin: 12px 0 0;
+  color: var(--color-silver);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+.near-term-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.near-term-list li {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgb(82 110 128 / 48%);
+  background: rgb(5 17 24 / 48%);
+}
+
+.near-term-list li > span {
+  color: var(--color-brass);
+  font-family: var(--font-crt);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.near-term-list p,
+.future-waypoint .long-term-text {
+  margin: 0;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.trajectory-destination {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 0 0 11px;
+  padding: 4px 10px 4px 0;
+  background: var(--color-navy);
+  color: var(--color-amber);
+  font-family: var(--font-crt);
+  font-size: 1.18rem;
+  letter-spacing: 0.08em;
+}
+
+.destination-point {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--color-amber);
+  border-radius: 50%;
+  background: var(--color-navy);
+  box-shadow: 0 0 8px rgb(255 189 89 / 38%);
+}
+
+.future-closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(177 139 80 / 36%);
+  text-align: center;
+}
+
+.future-closing p {
+  margin: 0;
+  color: var(--color-silver);
+  font-family: var(--font-crt);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.future-closing a {
+  color: var(--color-amber);
+  font-family: var(--font-crt);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.future-closing a:hover,
+.future-closing a:focus-visible {
+  color: var(--color-cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .exploration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exploration-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .future-page.page-shell {
+    width: min(440px, calc(100% - 36px));
+    padding-top: 48px;
+  }
+
+  .future-heading {
+    margin-bottom: 26px;
+  }
+
+  .future-waypoints {
+    gap: 14px;
+    padding-left: 42px;
+  }
+
+  .trajectory-line {
+    width: 30px;
+  }
+
+  .future-waypoint::before {
+    left: -34px;
+  }
+
+  .near-term-list li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 7px;
+    padding-inline: 9px;
+  }
+
+  .future-closing {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .future-reveal-ready .future-waypoint,
+  .future-waypoint {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

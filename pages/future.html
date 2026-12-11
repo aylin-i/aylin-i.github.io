@@ -7,6 +7,7 @@
     <title>FUTURE | THE TIME ARCHIVE</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/future.css">
     <script src="../js/main.js" defer></script>
   </head>
   <body>
@@ -25,9 +26,78 @@
       </nav>
     </header>
 
-    <main class="page-shell">
-      <h1>FUTURE</h1>
-      <p>[PAGE CONTENT COMING]</p>
+    <main class="future-page page-shell">
+      <header class="future-heading">
+        <p class="future-kicker">DESTINATION 2077 · STATUS: UNWRITTEN</p>
+        <h1>THE FUTURE</h1>
+        <p class="future-intro">This is the one destination the archive can't load yet. What I do know is the direction.</p>
+      </header>
+
+      <div class="future-route">
+        <svg class="trajectory-line" viewBox="0 0 36 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M18 0V1000"></path>
+        </svg>
+        <div class="future-waypoints">
+          <section class="future-waypoint">
+            <h2>SIGNALS TO EXPLORE</h2>
+            <div class="exploration-grid">
+              <article class="exploration-card">
+                <span class="exploration-status">EXPLORING</span>
+                <h3>Embedded systems &amp; microcontrollers</h3>
+              </article>
+              <article class="exploration-card">
+                <span class="exploration-status">EXPLORING</span>
+                <h3>Robotics &amp; automation</h3>
+              </article>
+              <article class="exploration-card">
+                <span class="exploration-status">EXPLORING</span>
+                <h3>Artificial intelligence</h3>
+              </article>
+            </div>
+            <p class="exploration-note">Areas I want to understand more deeply — not ones I claim to have mastered.</p>
+          </section>
+
+          <section class="future-waypoint">
+            <h2>NEAR-TERM COURSE</h2>
+            <ol class="near-term-list">
+              <li><span>01</span><p>Strengthen my foundations in Electrical and Electronics Engineering.</p></li>
+              <li><span>02</span><p>Gain more practical experience through projects and laboratory work.</p></li>
+              <li><span>03</span><p>Explore engineering clubs, research and internship opportunities.</p></li>
+            </ol>
+          </section>
+
+          <section class="future-waypoint">
+            <h2>LONG-TERM TRAJECTORY</h2>
+            <p class="long-term-text">My long-term ambition is to work in aerospace engineering — and, one day, to contribute to scientific and technological progress at organisations such as NASA or SpaceX. It's a direction, not a guarantee, and I'm starting with the foundations.</p>
+          </section>
+        </div>
+        <div class="trajectory-destination" aria-label="Destination 2077">
+          <span class="destination-point" aria-hidden="true"></span>
+          <span>2077</span>
+        </div>
+      </div>
+
+      <div class="future-closing">
+        <p>THE FUTURE IS STILL UNWRITTEN.</p>
+        <a href="contact.html">ESTABLISH CONNECTION →</a>
+      </div>
+
+      <script>
+        // Reveal each waypoint as it enters the viewport unless motion is reduced.
+        const futureWaypoints = document.querySelectorAll(".future-waypoint");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+          document.documentElement.classList.add("future-reveal-ready");
+          const waypointObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          futureWaypoints.forEach((waypoint) => waypointObserver.observe(waypoint));
+        }
+      </script>
     </main>
 
     <footer class="site-footer">
