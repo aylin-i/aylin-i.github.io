@@ -8,10 +8,10 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/about.css">
-    <link rel="stylesheet" href="../css/mission-game.css">
+    <link rel="stylesheet" href="../css/repair-modules.css">
     <script src="../js/main.js" defer></script>
     <script src="../js/about.js" defer></script>
-    <script src="../js/mission-game.js" defer></script>
+    <script src="../js/repair-modules.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -30,44 +30,48 @@
     </header>
 
     <main class="mission-page page-shell">
-      <fieldset class="mode-switch" aria-label="Page mode">
-        <label class="mode-option">
-          <input type="radio" name="page-mode" value="mission" checked>
-          <span>MISSION MODE</span>
-        </label>
-        <label class="mode-option">
-          <input type="radio" name="page-mode" value="manual">
-          <span>MANUAL MODE</span>
-        </label>
-      </fieldset>
-      <p class="mode-hint">Prefer to read without playing? Switch to Manual Mode.</p>
-
-      <aside class="mission-progress" id="mission-progress" aria-label="Mission progress" hidden>
-        <div class="chrono-progress">
-          <span class="progress-label">CHRONO KEYS <output id="chrono-count">0/4</output></span>
-          <div class="chrono-key-list" aria-label="Four chrono keys">
-            <svg class="chrono-key" data-key="1" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
-            <svg class="chrono-key" data-key="2" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
-            <svg class="chrono-key" data-key="3" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
-            <svg class="chrono-key" data-key="4" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+      <aside class="system-status" aria-label="Archive system status">
+        <div class="status-metrics">
+          <div class="chrono-key-metric">
+            <div class="status-label">CHRONO KEYS <output id="chrono-count">0/4</output></div>
+            <div class="chrono-key-list" aria-label="Four chrono keys">
+              <svg class="chrono-key" data-key="1" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+              <svg class="chrono-key" data-key="2" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+              <svg class="chrono-key" data-key="3" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+              <svg class="chrono-key" data-key="4" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+            </div>
+          </div>
+          <div class="control-metric">
+            <div class="control-heading">
+              <span class="status-label">CHRONOS-9 CONTROL</span>
+              <output id="control-percent">100%</output>
+            </div>
+            <div class="control-track" role="progressbar" aria-label="CHRONOS-9 control" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <span class="control-fill" id="control-fill"></span>
+            </div>
           </div>
         </div>
-        <div class="ai-progress">
-          <div class="ai-progress-heading">
-            <span class="progress-label">AYL-1N RECONSTRUCTION</span>
-            <output id="ai-percent">0%</output>
+        <section class="time-coordinate" aria-labelledby="coordinate-title">
+          <h2 id="coordinate-title">TIME COORDINATE</h2>
+          <div class="coordinate-slots" aria-label="Jump coordinate fragments">
+            <span class="coordinate-slot" data-fragment-slot="ERA" data-placeholder="__"><span>ERA</span><output>__</output></span>
+            <span class="coordinate-plus" aria-hidden="true">+</span>
+            <span class="coordinate-slot" data-fragment-slot="DECADE" data-placeholder="*"><span>DECADE</span><output>*</output></span>
+            <span class="coordinate-plus" aria-hidden="true">+</span>
+            <span class="coordinate-slot" data-fragment-slot="YEAR" data-placeholder="*"><span>YEAR</span><output>*</output></span>
           </div>
-          <div class="ai-progress-track" role="progressbar" aria-label="AYL-1N reconstruction" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span class="ai-progress-fill" id="ai-progress-fill"></span>
-          </div>
+          <p>Each repaired subsystem recovers one part of the jump coordinate. Combined in order: ERA, DECADE, YEAR.</p>
+        </section>
+        <div class="status-message-row">
+          <p class="chronos-message" id="chronos-message" aria-live="polite" aria-atomic="true">CHRONOS-9: MACHINE CONTROL ACQUIRED. ARCHIVE SYSTEMS CORRUPTED.</p>
+          <button class="modules-visibility-toggle" id="modules-visibility-toggle" type="button" aria-expanded="true" aria-controls="repair-module-1 repair-module-2 repair-module-3 repair-module-4">Hide repair modules</button>
         </div>
-        <p class="ai-message" id="ai-message" aria-live="polite" aria-atomic="true"></p>
       </aside>
 
       <header class="mission-heading">
-        <p class="mission-kicker">MISSION FILE · AYL-1N RECONSTRUCTION</p>
+        <p class="mission-kicker">MISSION FILE · SYSTEM BREACH</p>
         <h1>THE MISSION</h1>
-        <p class="mission-intro">An artificial intelligence called <span class="antagonist-name">AYL-1N</span> has entered the archive and is trying to rebuild me from my records. These are the real ones.</p>
+        <p class="mission-intro"><span class="antagonist-name">CHRONOS-9</span>, the machine's maintenance intelligence, has gone rogue and is corrupting the archive's systems. My records below are intact — the machine is not. Repair the subsystems to take back control.</p>
       </header>
 
       <nav class="sector-index" aria-label="Mission sectors">
@@ -77,7 +81,7 @@
         <a href="#signals"><span>04</span> SIGNALS OF INTEREST</a>
       </nav>
 
-      <section class="sector personal-sector" id="personal-records" data-sector="1">
+      <section class="sector personal-sector is-system-corrupted" id="personal-records" data-sector="1">
         <header class="sector-header">
           <h2>SECTOR 01 · PERSONAL RECORDS</h2>
         </header>
@@ -107,73 +111,69 @@
             </table>
           </div>
         </div>
-        <div class="sector-game personal-game" data-game="personal" hidden>
-          <p class="game-corruption">RECORD CORRUPTED BY AYL-1N · REPAIR TO RESTORE</p>
-          <h3 class="game-title">Corrupted record</h3>
-          <div class="personal-repair-layout">
-            <div class="corrupted-fields">
-              <div class="corrupted-field" data-field="birth" data-correct="Izmir">
-                <button class="field-trigger" type="button" aria-expanded="false">
-                  <span>Born: Baku</span><span class="field-status">SELECT</span>
-                </button>
-                <div class="answer-options" hidden>
-                  <button class="answer-option" type="button">Born: Baku</button>
-                  <button class="answer-option" type="button">Born: Izmir</button>
-                  <button class="answer-option" type="button">Born: Istanbul</button>
-                </div>
-              </div>
-              <div class="corrupted-field" data-field="native-language" data-correct="Russian">
-                <button class="field-trigger" type="button" aria-expanded="false">
-                  <span>Native language: English</span><span class="field-status">SELECT</span>
-                </button>
-                <div class="answer-options" hidden>
-                  <button class="answer-option" type="button">English</button>
-                  <button class="answer-option" type="button">Russian</button>
-                  <button class="answer-option" type="button">Azerbaijani</button>
-                </div>
-              </div>
-              <div class="corrupted-field" data-field="english-level" data-correct="C1">
-                <button class="field-trigger" type="button" aria-expanded="false">
-                  <span>English level: B1</span><span class="field-status">SELECT</span>
-                </button>
-                <div class="answer-options" hidden>
-                  <button class="answer-option" type="button">A2</button>
-                  <button class="answer-option" type="button">B1</button>
-                  <button class="answer-option" type="button">C1</button>
-                </div>
-              </div>
-              <div class="corrupted-field" data-field="turkish" data-correct="first childhood language">
-                <button class="field-trigger" type="button" aria-expanded="false">
-                  <span>Turkish: never learned</span><span class="field-status">SELECT</span>
-                </button>
-                <div class="answer-options" hidden>
-                  <button class="answer-option" type="button">never learned</button>
-                  <button class="answer-option" type="button">studied at school</button>
-                  <button class="answer-option" type="button">first childhood language</button>
-                </div>
-              </div>
-              <div class="game-actions">
-                <button class="hint-button" type="button" data-hint="personal">HINT</button>
-              </div>
-              <p class="game-feedback" data-feedback aria-live="polite"></p>
+        <div class="sector-game repair-module is-corrupted" id="repair-module-1" data-subsystem="1">
+          <header class="repair-module-header">
+            <div class="module-heading">
+              <h3>SUBSYSTEM 01 · POWER GRID</h3>
+              <p class="module-status"><span class="status-light" aria-hidden="true"></span><span data-status-label>OFFLINE</span></p>
             </div>
-
-            <figure class="game-memory">
-              <div class="snapshot-stack">
-                <div class="snapshot snapshot-portrait">
-                  <img src="../images/childhood.jpg" alt="">
-                </div>
-                <div class="snapshot snapshot-landscape">
-                  <img src="../images/childhood-2.jpg" alt="">
-                </div>
-              </div>
-              <figcaption>ARCHIVED MEMORY · IZMIR, TÜRKIYE</figcaption>
-            </figure>
+            <button class="module-toggle" type="button" aria-expanded="true" aria-controls="power-grid-body">COLLAPSE</button>
+          </header>
+          <div class="repair-module-body" id="power-grid-body">
+            <p class="module-goal"><span>GOAL</span> Restore power to the archive lamp.</p>
+            <p class="module-instruction"><span>INSTRUCTION</span> Flip the switches. Wires glow when they carry power.</p>
+            <div class="circuit-viewport">
+              <svg class="power-circuit" viewBox="0 0 640 250" role="img" aria-labelledby="circuit-title circuit-description">
+                <title id="circuit-title">Archive lamp power circuit</title>
+                <desc id="circuit-description">Switches A and B feed an AND gate. Switch C feeds a NOT gate. Both gate outputs feed a second AND gate connected to the archive lamp.</desc>
+                <path class="circuit-wire" data-wire="switch-a" d="M36 48H66 M96 48H126V88H190"></path>
+                <path class="circuit-wire" data-wire="switch-b" d="M36 128H66 M96 128H190"></path>
+                <path class="circuit-wire" data-wire="and-one" d="M280 108H330V88H390"></path>
+                <path class="circuit-wire" data-wire="switch-c" d="M36 205H66 M96 205H190"></path>
+                <path class="circuit-wire" data-wire="not-gate" d="M262 205H330V128H390"></path>
+                <path class="circuit-wire" data-wire="lamp" d="M480 108H590"></path>
+                <g class="circuit-switch" data-switch-symbol="A"><circle cx="66" cy="48" r="3"></circle><circle cx="96" cy="48" r="3"></circle><line class="switch-open" x1="66" y1="48" x2="88" y2="38"></line><line class="switch-closed" x1="66" y1="48" x2="96" y2="48"></line></g>
+                <g class="circuit-switch" data-switch-symbol="B"><circle cx="66" cy="128" r="3"></circle><circle cx="96" cy="128" r="3"></circle><line class="switch-open" x1="66" y1="128" x2="88" y2="118"></line><line class="switch-closed" x1="66" y1="128" x2="96" y2="128"></line></g>
+                <g class="circuit-switch" data-switch-symbol="C"><circle cx="66" cy="205" r="3"></circle><circle cx="96" cy="205" r="3"></circle><line class="switch-open" x1="66" y1="205" x2="88" y2="195"></line><line class="switch-closed" x1="66" y1="205" x2="96" y2="205"></line></g>
+                <text class="wire-label" x="14" y="53">A</text>
+                <text class="wire-label" x="14" y="133">B</text>
+                <text class="wire-label" x="14" y="210">C</text>
+                <path class="gate-shape" data-gate="and-one" d="M190 63H230A45 45 0 0 1 230 153H190Z"></path>
+                <text class="gate-label" x="220" y="113">AND</text>
+                <path class="gate-shape" data-gate="not" d="m190 180 60 25-60 25z"></path>
+                <circle class="gate-bubble" cx="258" cy="205" r="4"></circle>
+                <text class="gate-label" x="214" y="210">NOT</text>
+                <path class="gate-shape" data-gate="and-two" d="M390 63H430A45 45 0 0 1 430 153H390Z"></path>
+                <text class="gate-label" x="420" y="113">AND</text>
+                <circle class="lamp-bulb" cx="607" cy="108" r="16" data-lamp></circle>
+                <text class="lamp-label" x="575" y="146">LAMP</text>
+              </svg>
+            </div>
+            <div class="switch-bank" role="group" aria-label="Power grid switches">
+              <button class="physical-switch" type="button" data-switch="A" aria-pressed="false">
+                <span class="switch-control" aria-hidden="true"><span></span></span>
+                <span class="switch-caption"><strong>SWITCH A</strong><output>OFF</output></span>
+              </button>
+              <button class="physical-switch" type="button" data-switch="B" aria-pressed="false">
+                <span class="switch-control" aria-hidden="true"><span></span></span>
+                <span class="switch-caption"><strong>SWITCH B</strong><output>OFF</output></span>
+              </button>
+              <button class="physical-switch" type="button" data-switch="C" aria-pressed="false">
+                <span class="switch-control" aria-hidden="true"><span></span></span>
+                <span class="switch-caption"><strong>SWITCH C</strong><output>OFF</output></span>
+              </button>
+            </div>
+            <p class="circuit-legend">AND — both inputs must be ON. NOT — flips ON to OFF, and OFF to ON.</p>
+            <p class="lamp-status" id="lamp-status" aria-live="polite">ARCHIVE LAMP: OFF</p>
+            <div class="module-actions">
+              <button class="module-action" type="button" data-hint="1">HINT</button>
+              <button class="module-action solution-button" type="button" data-solution="1" hidden>SHOW SOLUTION</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="sector academic-sector" id="academic-database" data-sector="2">
+      <section class="sector academic-sector is-system-corrupted" id="academic-database" data-sector="2">
         <header class="sector-header">
           <h2>SECTOR 02 · ACADEMIC DATABASE</h2>
         </header>
@@ -209,19 +209,39 @@
             </li>
           </ol>
         </div>
-        <div class="sector-game academic-game" data-game="academic" hidden>
-          <p class="game-corruption">RECORD CORRUPTED BY AYL-1N · REPAIR TO RESTORE</p>
-          <h3 class="game-title">Recover the records</h3>
-          <ol class="repair-order" id="academic-repair-order" aria-label="Academic records in chronological order"></ol>
-          <div class="game-actions">
-            <button class="verify-button" type="button" data-action="verify-academic">VERIFY ORDER</button>
-            <button class="hint-button" type="button" data-hint="academic">HINT</button>
+        <div class="sector-game repair-module is-corrupted" id="repair-module-2" data-subsystem="2">
+          <header class="repair-module-header">
+            <div class="module-heading">
+              <h3>SUBSYSTEM 02 · SIGNAL DECODER</h3>
+              <p class="module-status"><span class="status-light" aria-hidden="true"></span><span data-status-label>OFFLINE</span></p>
+            </div>
+            <button class="module-toggle" type="button" aria-expanded="true" aria-controls="signal-decoder-body">COLLAPSE</button>
+          </header>
+          <div class="repair-module-body" id="signal-decoder-body">
+            <p class="module-goal"><span>GOAL</span> Decode CHRONOS-9's intercepted signal.</p>
+            <p class="module-instruction"><span>INSTRUCTION</span> Binary is how machines count. Add up the numbers above every 1.</p>
+            <div class="binary-display" role="img" aria-label="Binary signal 0 0 0 0 0 1 1 1 with place values 128 64 32 16 8 4 2 1">
+              <span class="binary-column"><span class="bit-value">128</span><span class="binary-cell">0</span></span>
+              <span class="binary-column"><span class="bit-value">64</span><span class="binary-cell">0</span></span>
+              <span class="binary-column"><span class="bit-value">32</span><span class="binary-cell">0</span></span>
+              <span class="binary-column"><span class="bit-value">16</span><span class="binary-cell">0</span></span>
+              <span class="binary-column"><span class="bit-value">8</span><span class="binary-cell">0</span></span>
+              <span class="binary-column is-active"><span class="bit-value">4</span><span class="binary-cell">1</span></span>
+              <span class="binary-column is-active"><span class="bit-value">2</span><span class="binary-cell">1</span></span>
+              <span class="binary-column is-active"><span class="bit-value">1</span><span class="binary-cell">1</span></span>
+            </div>
+            <form class="decoder-form">
+              <label for="decoded-value">DECODED VALUE</label>
+              <input id="decoded-value" name="decoded-value" type="number" inputmode="numeric">
+              <button class="module-action transmit-button" type="submit">TRANSMIT</button>
+              <button class="module-action solution-button" type="button" data-solution="2" hidden>SHOW SOLUTION</button>
+            </form>
+            <button class="module-action decoder-hint" type="button" data-hint="2">HINT</button>
           </div>
-          <p class="game-feedback" id="academic-feedback" aria-live="polite"></p>
         </div>
       </section>
 
-      <section class="sector capabilities-sector" id="capabilities" data-sector="3">
+      <section class="sector capabilities-sector is-system-corrupted" id="capabilities" data-sector="3">
         <header class="sector-header">
           <h2>SECTOR 03 · CAPABILITIES</h2>
         </header>
@@ -250,12 +270,24 @@
           </ul>
           <p class="operator-note">Operator note: I prefer to build a strong foundation first, and I'm patient with details.</p>
         </div>
-        <div class="sector-game module-game" data-game="locked" hidden>
-          <p class="module-placeholder">MODULE LOCKED — COMING SOON</p>
+        <div class="sector-game repair-module is-corrupted" id="repair-module-3" data-subsystem="3">
+          <header class="repair-module-header">
+            <div class="module-heading">
+              <h3>SUBSYSTEM 03 · OSCILLOSCOPE</h3>
+              <p class="module-status"><span class="status-light" aria-hidden="true"></span><span data-status-label>OFFLINE</span></p>
+            </div>
+            <button class="module-toggle" type="button" aria-expanded="true" aria-controls="oscilloscope-body">COLLAPSE</button>
+          </header>
+          <div class="repair-module-body" id="oscilloscope-body">
+            <p class="module-goal"><span>GOAL</span> Bring the oscilloscope online.</p>
+            <p class="module-instruction"><span>INSTRUCTION</span> Repair tools are loading.</p>
+            <p class="module-placeholder">SUBSYSTEM OFFLINE — REPAIR TOOLS LOADING</p>
+            <button class="module-action" type="button" data-hint="3">HINT</button>
+          </div>
         </div>
       </section>
 
-      <section class="sector signals-sector" id="signals" data-sector="4">
+      <section class="sector signals-sector is-system-corrupted" id="signals" data-sector="4">
         <header class="sector-header">
           <h2>SECTOR 04 · SIGNALS OF INTEREST</h2>
         </header>
@@ -276,8 +308,20 @@
             </article>
           </div>
         </div>
-        <div class="sector-game module-game" data-game="locked" hidden>
-          <p class="module-placeholder">MODULE LOCKED — COMING SOON</p>
+        <div class="sector-game repair-module is-corrupted" id="repair-module-4" data-subsystem="4">
+          <header class="repair-module-header">
+            <div class="module-heading">
+              <h3>SUBSYSTEM 04 · CHRONO-COORDINATES</h3>
+              <p class="module-status"><span class="status-light" aria-hidden="true"></span><span data-status-label>OFFLINE</span></p>
+            </div>
+            <button class="module-toggle" type="button" aria-expanded="true" aria-controls="chrono-coordinates-body">COLLAPSE</button>
+          </header>
+          <div class="repair-module-body" id="chrono-coordinates-body">
+            <p class="module-goal"><span>GOAL</span> Bring the chrono-coordinate system online.</p>
+            <p class="module-instruction"><span>INSTRUCTION</span> Repair tools are loading.</p>
+            <p class="module-placeholder">SUBSYSTEM OFFLINE — REPAIR TOOLS LOADING</p>
+            <button class="module-action" type="button" data-hint="4">HINT</button>
+          </div>
         </div>
       </section>
     </main>

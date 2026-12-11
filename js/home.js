@@ -49,7 +49,7 @@ destinations.forEach((destination) => {
   });
 });
 
-const warningText = "⚠ UNAUTHORIZED ACCESS DETECTED… SUBJECT: AYLIN… SCANNING";
+const warningText = "⚠ CHRONOS-9: UNAUTHORIZED ACCESS DETECTED… TAKING CONTROL OF THE MACHINE";
 const warningHasPlayed = sessionStorage.getItem("timeArchiveAyl1nWarning") === "true";
 
 const showAntagonistWarning = () => {
