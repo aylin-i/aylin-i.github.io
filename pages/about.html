@@ -9,8 +9,10 @@
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/about.css">
     <link rel="stylesheet" href="../css/repair-modules.css">
+    <link rel="stylesheet" href="../css/arcade-duel.css">
     <script src="../js/main.js" defer></script>
     <script src="../js/about.js" defer></script>
+    <script src="../js/arcade-duel.js" defer></script>
     <script src="../js/repair-modules.js" defer></script>
   </head>
   <body>
@@ -401,6 +403,41 @@
         </div>
       </section>
 
+      <section class="arcade-panel" id="arcade-panel" aria-labelledby="arcade-title" hidden>
+        <h2 id="arcade-title">FINAL SYSTEM OVERRIDE</h2>
+        <div class="duel-meters" aria-label="Duel status">
+          <div class="duel-meter">
+            <div class="duel-meter-label"><span>CHRONOS-9 CORE</span><output id="duel-core-value">100%</output></div>
+            <div class="duel-meter-track core-meter" id="duel-core-track" role="progressbar" aria-label="CHRONOS-9 Core" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <span class="duel-meter-fill" id="duel-core-fill"></span>
+            </div>
+          </div>
+          <div class="duel-meter">
+            <div class="duel-meter-label"><span>ARCHIVE CORRUPTION</span><output id="duel-corruption-value">0%</output></div>
+            <div class="duel-meter-track corruption-meter" id="duel-corruption-track" role="progressbar" aria-label="Archive corruption" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="duel-meter-fill" id="duel-corruption-fill"></span>
+            </div>
+          </div>
+        </div>
+        <div class="arcade-bezel">
+          <canvas id="arcade-canvas" width="640" height="400" role="img" aria-label="Arcade duel: move the firewall ship, fire amber bolts, and avoid red corruption beams."></canvas>
+          <div class="arcade-overlay" id="arcade-overlay" aria-live="polite" aria-atomic="true">
+            <p id="arcade-overlay-message">FINAL SYSTEM OVERRIDE — PRESS SPACE OR TAP START</p>
+            <button class="arcade-action" id="arcade-start" type="button">START</button>
+            <button class="arcade-action" id="arcade-retry" type="button" hidden>RETRY</button>
+          </div>
+        </div>
+        <div class="arcade-controls">
+          <p class="arcade-controls-hint">MOVE: ← → / A D · FIRE: SPACE</p>
+          <div class="arcade-touch-controls" role="group" aria-label="Touch controls">
+            <button type="button" data-control="left" aria-label="Move left">◀</button>
+            <button type="button" data-control="right" aria-label="Move right">▶</button>
+            <button type="button" data-control="fire" aria-label="Fire">FIRE</button>
+          </div>
+          <button class="arcade-action skip-duel" id="arcade-skip" type="button">SKIP DUEL</button>
+        </div>
+      </section>
+
       <section class="ending-panel" id="ending-panel" aria-label="Time jump ending" hidden>
         <div class="corruption-log" id="corruption-log" hidden>
           <div class="corruption-log-content">
@@ -420,7 +457,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>© Aylin — The Time Archive</p>
+      <p>© 2026 Aylin Isayeva — The Time Archive</p>
       <a class="github-link" href="https://github.com/aylin-i/aylin-i.github.io" aria-label="Visit my GitHub repository">
         <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.64-1.24-1.64-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.58 10.58 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.02.76 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"></path>

@@ -77,6 +77,16 @@
   color: var(--color-cream);
 }
 
+@media (min-width: 721px) {
+  .sector-index a {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: clamp(0.78rem, 1.05vw, 0.98rem);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+
 .sector {
   position: relative;
   margin-top: 20px;

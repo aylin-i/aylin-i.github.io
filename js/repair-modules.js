@@ -29,6 +29,7 @@ const solvedSubsystems = new Set();
 const recoveredFragments = new Map();
 const storagePrefix = "timeArchiveRepairSubsystem";
 const lastMessageKey = "timeArchiveLastChronosMessage";
+const duelCompletionKey = "timeArchiveDuelCompleted";
 const allowedFragments = new Set(coordinateSlots.map((slot) => slot.dataset.fragmentSlot));
 const hints = {
   1: "Two switches must be ON, and one must be OFF.",
@@ -49,6 +50,7 @@ let scopeControlChanges = 0;
 let coordinateWrongAttempts = 0;
 let modulesVisible = true;
 let endingStarted = false;
+let arcadeDuelLaunched = false;
 
 function showChronosMessage(text) {
   chronosMessage.textContent = text;
@@ -150,7 +152,7 @@ function repairSubsystem(number, fragmentLabel, fragmentValue, message) {
       });
     });
     coordinateModule.querySelector('[data-solution="4"]').hidden = true;
-    startEnding();
+    launchArcadeDuel();
   }
 }
 
@@ -214,7 +216,12 @@ function restoreSavedRepairs() {
   }
 
   if (solvedSubsystems.has(4)) {
-    showFinishedEnding();
+    if (sessionStorage.getItem(duelCompletionKey) === "true") {
+      showFinishedEnding();
+      showChronosMessage("CHRONOS-9: CONTROL LOST.");
+    } else {
+      launchArcadeDuel();
+    }
   }
 }
 
@@ -510,6 +517,29 @@ function showFinishedEnding() {
   endingStarted = true;
 }
 
+function launchArcadeDuel() {
+  if (sessionStorage.getItem(duelCompletionKey) === "true") {
+    showFinishedEnding();
+    showChronosMessage("CHRONOS-9: CONTROL LOST.");
+    return;
+  }
+  if (arcadeDuelLaunched) {
+    return;
+  }
+
+  arcadeDuelLaunched = true;
+  showChronosMessage("CHRONOS-9: IF I CANNOT CONTROL THE MACHINE… I WILL DESTROY ITS LAST DEFENCE.");
+  window.setTimeout(() => {
+    showChronosMessage("INITIATING FINAL SYSTEM OVERRIDE.");
+    window.setTimeout(() => {
+      window.ArcadeDuel.start({
+        onWin: startEnding,
+        onSkip: startEnding
+      });
+    }, 1100);
+  }, 1700);
+}
+
 function startEnding() {
   if (endingStarted) {
     return;
@@ -544,6 +574,7 @@ function resetProgress(event) {
     sessionStorage.removeItem(`${storagePrefix}${number}`);
   }
   sessionStorage.removeItem(lastMessageKey);
+  sessionStorage.removeItem(duelCompletionKey);
   window.location.reload();
 }
 
