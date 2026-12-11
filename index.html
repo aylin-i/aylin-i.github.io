@@ -7,7 +7,9 @@
     <title>ORIGIN | THE TIME ARCHIVE</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/home.css">
     <script src="js/main.js" defer></script>
+    <script src="js/home.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -25,9 +27,136 @@
       </nav>
     </header>
 
-    <main class="page-shell">
-      <h1>ORIGIN</h1>
-      <p>[PAGE CONTENT COMING]</p>
+    <main class="control-room page-shell">
+      <header class="control-room-heading">
+        <p class="room-kicker">TIME ARCHIVE SYSTEMS · CONTROL DECK 01</p>
+        <h1>THE CONTROL ROOM</h1>
+      </header>
+
+      <section class="control-panel" id="control-panel" aria-label="Time Archive control panel">
+        <span class="panel-rivet rivet-one" aria-hidden="true"></span>
+        <span class="panel-rivet rivet-two" aria-hidden="true"></span>
+        <span class="panel-rivet rivet-three" aria-hidden="true"></span>
+        <span class="panel-rivet rivet-four" aria-hidden="true"></span>
+
+        <div class="panel-heading">
+          <span>TA-01</span>
+          <span class="panel-heading-rule" aria-hidden="true"></span>
+          <span>PERSONAL ARCHIVE TERMINAL</span>
+          <span class="antagonist-eye" aria-hidden="true"></span>
+        </div>
+
+        <div class="monitor-bezel">
+          <div class="crt-glass" id="crt-screen">
+            <div class="crt-content">
+              <figure class="profile-window">
+                <img src="images/profile.jpg" alt="Aylin">
+                <span class="photo-scan-line" aria-hidden="true"></span>
+                <figcaption>SUBJECT FILE · 001</figcaption>
+              </figure>
+
+              <div class="profile-copy">
+                <p class="screen-label">OPERATOR IDENTIFIED</p>
+                <h2>Aylin <span>[SURNAME]</span></h2>
+                <p class="study-line">Electrical &amp; Electronics Engineering student · ADA University</p>
+                <p class="intro-copy">[MY INTRO]</p>
+              </div>
+            </div>
+            <p class="antagonist-message" id="antagonist-message" aria-live="polite" aria-atomic="true"></p>
+            <div class="time-jump-message" aria-hidden="true">TIME JUMP</div>
+          </div>
+        </div>
+
+        <div class="console-label">
+          <span>DESTINATION SELECTOR</span>
+          <span class="console-label-line" aria-hidden="true"></span>
+          <span>MANUAL OVERRIDE</span>
+        </div>
+
+        <div class="console-controls">
+          <nav class="destination-selector" aria-label="Time destinations">
+            <a class="destination-switch" href="index.html" data-destination="ORIGIN" data-coordinate="2026" data-angle="-66">
+              <span class="switch-hardware" aria-hidden="true"><span></span></span>
+              <span class="switch-label">ORIGIN</span>
+            </a>
+            <a class="destination-switch" href="pages/about.html" data-destination="MISSION" data-coordinate="1969" data-angle="-33">
+              <span class="switch-hardware" aria-hidden="true"><span></span></span>
+              <span class="switch-label">MISSION</span>
+            </a>
+            <a class="destination-switch" href="pages/projects.html" data-destination="LABORATORY" data-coordinate="1976" data-angle="0">
+              <span class="switch-hardware" aria-hidden="true"><span></span></span>
+              <span class="switch-label">LABORATORY</span>
+            </a>
+            <a class="destination-switch" href="pages/future.html" data-destination="FUTURE" data-coordinate="2077" data-angle="33">
+              <span class="switch-hardware" aria-hidden="true"><span></span></span>
+              <span class="switch-label">FUTURE</span>
+            </a>
+            <a class="destination-switch" href="pages/contact.html" data-destination="CONTACT" data-coordinate="1984" data-angle="66">
+              <span class="switch-hardware" aria-hidden="true"><span></span></span>
+              <span class="switch-label">CONTACT</span>
+            </a>
+          </nav>
+
+          <div class="destination-instrument">
+            <div class="analog-gauge" role="img" aria-label="Analog destination gauge">
+              <svg viewBox="0 0 200 120" aria-hidden="true">
+                <path class="gauge-arc" d="M22 102a78 78 0 0 1 156 0"></path>
+                <path class="gauge-tick" d="m31 66 10 6m6-28 8 9m18-22 4 12m23-18v13m28-7-4 12m28 4-8 9m24 10-10 6"></path>
+                <g class="gauge-needle" id="gauge-needle">
+                  <path d="M100 101 100 34"></path>
+                  <circle cx="100" cy="101" r="7"></circle>
+                </g>
+              </svg>
+            </div>
+            <div class="coordinate-display">
+              <span class="display-caption">CHRONO COORDINATES</span>
+              <output id="destination-readout" aria-live="polite">DEST: ORIGIN · COORD 2026</output>
+            </div>
+          </div>
+        </div>
+        <p class="panel-footnote">CAUTION: VERIFY DESTINATION BEFORE ENGAGING</p>
+      </section>
+
+      <section class="archive-directory" aria-labelledby="archive-title">
+        <div class="archive-heading">
+          <h2 id="archive-title">ARCHIVE DIRECTORY</h2>
+          <span>INDEX / 04</span>
+        </div>
+        <ol class="archive-records">
+          <li>
+            <a class="archive-link" href="pages/about.html#personal-records">
+              <span class="archive-light" aria-hidden="true"></span>
+              <span class="record-number">001</span>
+              <span class="record-name">PERSONAL RECORDS</span>
+              <span class="record-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="archive-link" href="pages/about.html#academic-database">
+              <span class="archive-light" aria-hidden="true"></span>
+              <span class="record-number">002</span>
+              <span class="record-name">ACADEMIC DATABASE</span>
+              <span class="record-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="archive-link" href="pages/projects.html">
+              <span class="archive-light" aria-hidden="true"></span>
+              <span class="record-number">003</span>
+              <span class="record-name">EXPERIMENTAL FILES</span>
+              <span class="record-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="archive-link" href="pages/future.html">
+              <span class="archive-light" aria-hidden="true"></span>
+              <span class="record-number">004</span>
+              <span class="record-name">UNEXPLORED FUTURE</span>
+              <span class="record-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ol>
+      </section>
     </main>
 
     <footer class="site-footer">
