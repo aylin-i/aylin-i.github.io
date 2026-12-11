@@ -8,8 +8,10 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="../css/mission-game.css">
     <script src="../js/main.js" defer></script>
     <script src="../js/about.js" defer></script>
+    <script src="../js/mission-game.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -28,6 +30,40 @@
     </header>
 
     <main class="mission-page page-shell">
+      <fieldset class="mode-switch" aria-label="Page mode">
+        <label class="mode-option">
+          <input type="radio" name="page-mode" value="mission" checked>
+          <span>MISSION MODE</span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="page-mode" value="manual">
+          <span>MANUAL MODE</span>
+        </label>
+      </fieldset>
+      <p class="mode-hint">Prefer to read without playing? Switch to Manual Mode.</p>
+
+      <aside class="mission-progress" id="mission-progress" aria-label="Mission progress" hidden>
+        <div class="chrono-progress">
+          <span class="progress-label">CHRONO KEYS <output id="chrono-count">0/4</output></span>
+          <div class="chrono-key-list" aria-label="Four chrono keys">
+            <svg class="chrono-key" data-key="1" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+            <svg class="chrono-key" data-key="2" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+            <svg class="chrono-key" data-key="3" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+            <svg class="chrono-key" data-key="4" viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><path d="m10 11 13 10 3-3-3-3 3-3-4-3-3 3-3-3"></path></svg>
+          </div>
+        </div>
+        <div class="ai-progress">
+          <div class="ai-progress-heading">
+            <span class="progress-label">AYL-1N RECONSTRUCTION</span>
+            <output id="ai-percent">0%</output>
+          </div>
+          <div class="ai-progress-track" role="progressbar" aria-label="AYL-1N reconstruction" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="ai-progress-fill" id="ai-progress-fill"></span>
+          </div>
+        </div>
+        <p class="ai-message" id="ai-message" aria-live="polite" aria-atomic="true"></p>
+      </aside>
+
       <header class="mission-heading">
         <p class="mission-kicker">MISSION FILE · AYL-1N RECONSTRUCTION</p>
         <h1>THE MISSION</h1>
@@ -43,8 +79,7 @@
 
       <section class="sector personal-sector" id="personal-records" data-sector="1">
         <header class="sector-header">
-          <p>SECTOR 01 · PERSONAL RECORDS</p>
-          <h2>PERSONAL RECORDS</h2>
+          <h2>SECTOR 01 · PERSONAL RECORDS</h2>
         </header>
         <div class="sector-content">
           <p class="personal-location">Born in Izmir, Türkiye. Based in Baku, Azerbaijan.</p>
@@ -72,13 +107,75 @@
             </table>
           </div>
         </div>
-        <div class="sector-game" hidden></div>
+        <div class="sector-game personal-game" data-game="personal" hidden>
+          <p class="game-corruption">RECORD CORRUPTED BY AYL-1N · REPAIR TO RESTORE</p>
+          <h3 class="game-title">Corrupted record</h3>
+          <div class="personal-repair-layout">
+            <div class="corrupted-fields">
+              <div class="corrupted-field" data-field="birth" data-correct="Izmir">
+                <button class="field-trigger" type="button" aria-expanded="false">
+                  <span>Born: Baku</span><span class="field-status">SELECT</span>
+                </button>
+                <div class="answer-options" hidden>
+                  <button class="answer-option" type="button">Born: Baku</button>
+                  <button class="answer-option" type="button">Born: Izmir</button>
+                  <button class="answer-option" type="button">Born: Istanbul</button>
+                </div>
+              </div>
+              <div class="corrupted-field" data-field="native-language" data-correct="Russian">
+                <button class="field-trigger" type="button" aria-expanded="false">
+                  <span>Native language: English</span><span class="field-status">SELECT</span>
+                </button>
+                <div class="answer-options" hidden>
+                  <button class="answer-option" type="button">English</button>
+                  <button class="answer-option" type="button">Russian</button>
+                  <button class="answer-option" type="button">Azerbaijani</button>
+                </div>
+              </div>
+              <div class="corrupted-field" data-field="english-level" data-correct="C1">
+                <button class="field-trigger" type="button" aria-expanded="false">
+                  <span>English level: B1</span><span class="field-status">SELECT</span>
+                </button>
+                <div class="answer-options" hidden>
+                  <button class="answer-option" type="button">A2</button>
+                  <button class="answer-option" type="button">B1</button>
+                  <button class="answer-option" type="button">C1</button>
+                </div>
+              </div>
+              <div class="corrupted-field" data-field="turkish" data-correct="first childhood language">
+                <button class="field-trigger" type="button" aria-expanded="false">
+                  <span>Turkish: never learned</span><span class="field-status">SELECT</span>
+                </button>
+                <div class="answer-options" hidden>
+                  <button class="answer-option" type="button">never learned</button>
+                  <button class="answer-option" type="button">studied at school</button>
+                  <button class="answer-option" type="button">first childhood language</button>
+                </div>
+              </div>
+              <div class="game-actions">
+                <button class="hint-button" type="button" data-hint="personal">HINT</button>
+              </div>
+              <p class="game-feedback" data-feedback aria-live="polite"></p>
+            </div>
+
+            <figure class="game-memory">
+              <div class="snapshot-stack">
+                <div class="snapshot snapshot-portrait">
+                  <img src="../images/childhood.jpg" alt="">
+                </div>
+                <div class="snapshot snapshot-landscape">
+                  <img src="../images/childhood-2.jpg" alt="">
+                </div>
+              </div>
+              <figcaption>ARCHIVED MEMORY · IZMIR, TÜRKIYE</figcaption>
+            </figure>
+          </div>
+        </div>
       </section>
 
       <section class="sector academic-sector" id="academic-database" data-sector="2">
         <header class="sector-header">
-          <p>SECTOR 02 · ACADEMIC DATABASE</p>
-          <h2>ACADEMIC DATABASE</h2>
+          <h2>SECTOR 02 · ACADEMIC DATABASE</h2>
         </header>
         <div class="sector-content">
           <ol class="academic-records">
@@ -112,13 +209,21 @@
             </li>
           </ol>
         </div>
-        <div class="sector-game" hidden></div>
+        <div class="sector-game academic-game" data-game="academic" hidden>
+          <p class="game-corruption">RECORD CORRUPTED BY AYL-1N · REPAIR TO RESTORE</p>
+          <h3 class="game-title">Recover the records</h3>
+          <ol class="repair-order" id="academic-repair-order" aria-label="Academic records in chronological order"></ol>
+          <div class="game-actions">
+            <button class="verify-button" type="button" data-action="verify-academic">VERIFY ORDER</button>
+            <button class="hint-button" type="button" data-hint="academic">HINT</button>
+          </div>
+          <p class="game-feedback" id="academic-feedback" aria-live="polite"></p>
+        </div>
       </section>
 
       <section class="sector capabilities-sector" id="capabilities" data-sector="3">
         <header class="sector-header">
-          <p>SECTOR 03 · CAPABILITIES</p>
-          <h2>CAPABILITIES</h2>
+          <h2>SECTOR 03 · CAPABILITIES</h2>
         </header>
         <div class="sector-content">
           <ul class="module-grid">
@@ -145,13 +250,14 @@
           </ul>
           <p class="operator-note">Operator note: I prefer to build a strong foundation first, and I'm patient with details.</p>
         </div>
-        <div class="sector-game" hidden></div>
+        <div class="sector-game module-game" data-game="locked" hidden>
+          <p class="module-placeholder">MODULE LOCKED — COMING SOON</p>
+        </div>
       </section>
 
       <section class="sector signals-sector" id="signals" data-sector="4">
         <header class="sector-header">
-          <p>SECTOR 04 · SIGNALS OF INTEREST</p>
-          <h2>SIGNALS OF INTEREST</h2>
+          <h2>SECTOR 04 · SIGNALS OF INTEREST</h2>
         </header>
         <div class="sector-content">
           <div class="signal-list">
@@ -170,7 +276,9 @@
             </article>
           </div>
         </div>
-        <div class="sector-game" hidden></div>
+        <div class="sector-game module-game" data-game="locked" hidden>
+          <p class="module-placeholder">MODULE LOCKED — COMING SOON</p>
+        </div>
       </section>
     </main>
 
