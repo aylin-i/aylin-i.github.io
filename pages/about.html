@@ -7,7 +7,9 @@
     <title>MISSION | THE TIME ARCHIVE</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/about.css">
     <script src="../js/main.js" defer></script>
+    <script src="../js/about.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -25,9 +27,151 @@
       </nav>
     </header>
 
-    <main class="page-shell">
-      <h1>MISSION</h1>
-      <p>[PAGE CONTENT COMING]</p>
+    <main class="mission-page page-shell">
+      <header class="mission-heading">
+        <p class="mission-kicker">MISSION FILE · AYL-1N RECONSTRUCTION</p>
+        <h1>THE MISSION</h1>
+        <p class="mission-intro">An artificial intelligence called <span class="antagonist-name">AYL-1N</span> has entered the archive and is trying to rebuild me from my records. These are the real ones.</p>
+      </header>
+
+      <nav class="sector-index" aria-label="Mission sectors">
+        <a href="#personal-records"><span>01</span> PERSONAL RECORDS</a>
+        <a href="#academic-database"><span>02</span> ACADEMIC DATABASE</a>
+        <a href="#capabilities"><span>03</span> CAPABILITIES</a>
+        <a href="#signals"><span>04</span> SIGNALS OF INTEREST</a>
+      </nav>
+
+      <section class="sector personal-sector" id="personal-records" data-sector="1">
+        <header class="sector-header">
+          <p>SECTOR 01 · PERSONAL RECORDS</p>
+          <h2>PERSONAL RECORDS</h2>
+        </header>
+        <div class="sector-content">
+          <p class="personal-location">Born in Izmir, Türkiye. Based in Baku, Azerbaijan.</p>
+          <div class="personal-layout">
+            <figure class="memory-pair">
+              <div class="snapshot-stack">
+                <div class="snapshot snapshot-portrait">
+                  <img src="../images/childhood.jpg" alt="Childhood portrait">
+                </div>
+                <div class="snapshot snapshot-landscape">
+                  <img src="../images/childhood-2.jpg" alt="Childhood landscape photo">
+                </div>
+              </div>
+              <figcaption>ARCHIVED MEMORY · IZMIR, TÜRKIYE</figcaption>
+            </figure>
+
+            <table class="language-table">
+              <caption>LANGUAGES</caption>
+              <tbody>
+                <tr><th scope="row">Russian</th><td>native language</td></tr>
+                <tr><th scope="row">Azerbaijani</th><td>fluent</td></tr>
+                <tr><th scope="row">English</th><td>advanced (C1)</td></tr>
+                <tr><th scope="row">Turkish</th><td>my first childhood language</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="sector-game" hidden></div>
+      </section>
+
+      <section class="sector academic-sector" id="academic-database" data-sector="2">
+        <header class="sector-header">
+          <p>SECTOR 02 · ACADEMIC DATABASE</p>
+          <h2>ACADEMIC DATABASE</h2>
+        </header>
+        <div class="sector-content">
+          <ol class="academic-records">
+            <li>
+              <span class="academic-grade">GRADE 5</span>
+              <p>Joined the Young Talents Lyceum under Baku State University.</p>
+            </li>
+            <li>
+              <span class="academic-grade">GRADE 9</span>
+              <p>Sabahın Alimləri (Young Scientists): finalist with a laser-based audio transmission prototype, developed with a teammate.</p>
+            </li>
+            <li>
+              <span class="academic-grade">GRADE 10</span>
+              <p>Sabahın Alimləri: a mathematics research project.</p>
+            </li>
+            <li>
+              <span class="academic-grade">GRADE 11</span>
+              <p>Sabahın Alimləri: a Smart City / Smart University sustainable campus concept, developed with a teammate.</p>
+            </li>
+            <li>
+              <span class="academic-grade">GRADUATION</span>
+              <p>Graduated with a red attestat (distinction). School-leaving exam: 293/300, the highest result in my school.</p>
+            </li>
+            <li>
+              <span class="academic-grade">ADMISSION</span>
+              <p>University admission score: 602/700. IELTS: 8.0.</p>
+            </li>
+            <li>
+              <span class="academic-grade">NOW</span>
+              <p>Electrical and Electronics Engineering, ADA University.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="sector-game" hidden></div>
+      </section>
+
+      <section class="sector capabilities-sector" id="capabilities" data-sector="3">
+        <header class="sector-header">
+          <p>SECTOR 03 · CAPABILITIES</p>
+          <h2>CAPABILITIES</h2>
+        </header>
+        <div class="sector-content">
+          <ul class="module-grid">
+            <li class="system-module">
+              <h3>Python</h3>
+              <p>studied since middle school.</p>
+            </li>
+            <li class="system-module">
+              <h3>Circuit modelling</h3>
+              <p>designing and simulating circuits in Multisim.</p>
+            </li>
+            <li class="system-module">
+              <h3>Prototyping</h3>
+              <p>assembling and testing electronic circuits.</p>
+            </li>
+            <li class="system-module">
+              <h3>Research</h3>
+              <p>understanding the principles before building.</p>
+            </li>
+            <li class="system-module">
+              <h3>Presenting</h3>
+              <p>presenting projects at science competitions.</p>
+            </li>
+          </ul>
+          <p class="operator-note">Operator note: I prefer to build a strong foundation first, and I'm patient with details.</p>
+        </div>
+        <div class="sector-game" hidden></div>
+      </section>
+
+      <section class="sector signals-sector" id="signals" data-sector="4">
+        <header class="sector-header">
+          <p>SECTOR 04 · SIGNALS OF INTEREST</p>
+          <h2>SIGNALS OF INTEREST</h2>
+        </header>
+        <div class="sector-content">
+          <div class="signal-list">
+            <article class="signal-entry">
+              <h3>Science-fiction cinema</h3>
+              <p>The Terminator, The Matrix, Doctor Who. Stories about people and machines — the reason this archive is a time machine.</p>
+            </article>
+            <article class="signal-entry">
+              <h3>Art</h3>
+              <p>watercolour, gouache, acrylic and oil as a child; later, pencil portraits.</p>
+            </article>
+            <article class="signal-entry">
+              <h3>Space &amp; aerospace</h3>
+              <p>one of the reasons I chose Electrical and Electronics Engineering.</p>
+              <a class="future-coordinate-link" href="future.html">→ FUTURE COORDINATES</a>
+            </article>
+          </div>
+        </div>
+        <div class="sector-game" hidden></div>
+      </section>
     </main>
 
     <footer class="site-footer">
