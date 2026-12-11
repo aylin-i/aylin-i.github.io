@@ -7,7 +7,9 @@
     <title>LABORATORY | THE TIME ARCHIVE</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/projects.css">
     <script src="../js/main.js" defer></script>
+    <script src="../js/projects.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -25,9 +27,100 @@
       </nav>
     </header>
 
-    <main class="page-shell">
-      <h1>LABORATORY</h1>
-      <p>[PAGE CONTENT COMING]</p>
+    <main class="projects-page page-shell">
+      <header class="projects-heading">
+        <p class="projects-kicker">LABORATORY · EXPERIMENTAL FILES</p>
+        <h1>THE LABORATORY</h1>
+      </header>
+
+      <section class="project-grid" aria-label="Experimental project files">
+        <article class="project-card">
+          <a class="project-thumbnail" href="https://youtu.be/0tbhwVWxGx4" target="_blank" rel="noopener">
+            <img src="../images/project-1.jpg" alt="Breadboard circuit with a lit LED" loading="lazy">
+            <span class="play-overlay" aria-hidden="true">▶</span>
+          </a>
+          <div class="project-card-content">
+            <div class="project-heading">
+              <span class="project-code">EXP-01</span>
+              <h2>Logic Gates from Transistors</h2>
+            </div>
+            <p class="project-summary">Team 9 built NOT, AND and OR gates from transistors on a breadboard.</p>
+            <a class="watch-link" href="https://youtu.be/0tbhwVWxGx4" target="_blank" rel="noopener">▶ Watch video</a>
+            <div class="project-toggles">
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-01-info">INFO</button>
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-01-contribution">MY CONTRIBUTION</button>
+            </div>
+            <div class="project-detail" id="project-01-info" aria-hidden="true">
+              <div class="project-detail-inner">
+                <p>Built in the ADA University Makerspace with NPN transistors, resistors, LEDs and push buttons. We also built a NOR gate by accident and attempted an XOR gate with Team 8 — it worked in testing but not on campus. The Power Grid on my Mission page is based on this project.</p>
+              </div>
+            </div>
+            <div class="project-detail" id="project-01-contribution" aria-hidden="true">
+              <div class="project-detail-inner">
+                <p>I built the OR gate and explained how it works in the video.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-thumbnail" href="https://youtu.be/Ra-g5ukBPIk" target="_blank" rel="noopener">
+            <img src="../images/hour-of-code.jpg" alt="Teaching an Hour of Code session in a classroom" loading="lazy">
+            <span class="play-overlay" aria-hidden="true">▶</span>
+          </a>
+          <div class="project-card-content">
+            <div class="project-heading">
+              <span class="project-code">EXP-02</span>
+              <h2>Hour of Code</h2>
+            </div>
+            <p class="project-summary">Team 9 taught a coding session to 26 seventh-grade students.</p>
+            <a class="watch-link" href="https://youtu.be/Ra-g5ukBPIk" target="_blank" rel="noopener">▶ Watch video</a>
+            <div class="project-toggles">
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-02-info">INFO</button>
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-02-contribution">MY CONTRIBUTION</button>
+            </div>
+            <div class="project-detail" id="project-02-info" aria-hidden="true">
+              <div class="project-detail-inner">
+                <p>An Hour of Code event at a secondary school in Qaraçuxur, Baku, using Microsoft MakeCode.</p>
+              </div>
+            </div>
+            <div class="project-detail" id="project-02-contribution" aria-hidden="true">
+              <div class="project-detail-inner">
+                <p>I found the school and arranged the event, coordinated the schedule, guided students through the activities on my laptop, and organised the certificates.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <a class="project-thumbnail" href="https://youtu.be/oICcXk5xU10" target="_blank" rel="noopener">
+            <img src="../images/robotics.jpg" alt="LEGO Mindstorms EV3 robot on a line path" loading="lazy">
+            <span class="play-overlay" aria-hidden="true">▶</span>
+          </a>
+          <div class="project-card-content">
+            <div class="project-heading">
+              <span class="project-code">EXP-03</span>
+              <h2>Line-Following Robot</h2>
+            </div>
+            <p class="project-summary">Team 9 programmed a LEGO Mindstorms EV3 robot to follow a line on its own.</p>
+            <a class="watch-link" href="https://youtu.be/oICcXk5xU10" target="_blank" rel="noopener">▶ Watch video</a>
+            <div class="project-toggles">
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-03-info">INFO</button>
+              <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-03-contribution">MY CONTRIBUTION</button>
+            </div>
+            <div class="project-detail" id="project-03-info" aria-hidden="true">
+              <div class="project-detail-inner">
+                <p>The robot uses a light sensor and code written in MakeCode (JavaScript). It calibrates black and white before starting and steers smoothly to stay on the line.</p>
+              </div>
+            </div>
+            <div class="project-detail" id="project-03-contribution" aria-hidden="true">
+              <div class="project-detail-inner">
+                <p>I uploaded the program to the robot during lab sessions and helped record the video.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
     </main>
 
     <footer class="site-footer">
