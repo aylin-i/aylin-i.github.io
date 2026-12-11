@@ -107,6 +107,7 @@
               <use href="#book-spines" x="125" y="330"></use>
               <use href="#book-spines" x="125" y="393"></use>
               <path class="shelf-plank" d="M108 322h172v10H108zM108 385h172v10H108zM108 448h172v10H108zM108 516h172v12H108z"></path>
+              <rect class="shelf-nameplate" x="120" y="475" width="148" height="27" rx="5"></rect>
               <text class="shelf-label" x="194" y="493">BIOGRAPHY</text>
             </g>
 
@@ -118,6 +119,7 @@
               <use href="#book-spines" x="381" y="330"></use>
               <use href="#book-spines" x="381" y="393"></use>
               <path class="shelf-plank" d="M364 322h172v10H364zM364 385h172v10H364zM364 448h172v10H364zM364 516h172v12H364z"></path>
+              <rect class="shelf-nameplate" x="395" y="475" width="110" height="27" rx="5"></rect>
               <text class="shelf-label" x="450" y="493">ATLAS</text>
             </g>
 
@@ -129,6 +131,7 @@
               <use href="#book-spines" x="681" y="330"></use>
               <use href="#book-spines" x="681" y="393"></use>
               <path class="shelf-plank" d="M664 322h172v10H664zM664 385h172v10H664zM664 448h172v10H664zM664 516h172v12H664z"></path>
+              <rect class="shelf-nameplate" x="684" y="475" width="132" height="27" rx="5"></rect>
               <text class="shelf-label" x="750" y="493">GALLERY</text>
             </g>
 
@@ -140,6 +143,7 @@
               <use href="#book-spines" x="937" y="330"></use>
               <use href="#book-spines" x="937" y="393"></use>
               <path class="shelf-plank" d="M920 322h172v10H920zM920 385h172v10H920zM920 448h172v10H920zM920 516h172v12H920z"></path>
+              <rect class="shelf-nameplate" x="927" y="475" width="158" height="27" rx="5"></rect>
               <text class="shelf-label" x="1006" y="493">LABORATORY</text>
             </g>
 
@@ -208,7 +212,24 @@
       <section class="secret-shelf" id="secret-shelf" hidden aria-labelledby="secret-title">
         <p class="eyebrow">ALL FOUR KEYS FOUND</p>
         <h2 id="secret-title">The Secret Shelf</h2>
-        <p>[FINAL REVEAL]</p>
+        <button class="secret-open-button" id="open-secret-shelf" type="button" aria-expanded="false" aria-controls="golden-book">
+          Open the Secret Shelf <span aria-hidden="true">→</span>
+        </button>
+        <article class="golden-book" id="golden-book" hidden aria-labelledby="golden-book-title">
+          <div class="golden-book-art" aria-hidden="true">
+            <svg viewBox="0 0 120 100">
+              <path d="M12 20c17-8 32-6 48 3v60c-16-9-31-11-48-3z" fill="#fff5d5" stroke="#8f6929" stroke-width="4" stroke-linejoin="round"></path>
+              <path d="M108 20c-17-8-32-6-48 3v60c16-9 31-11 48-3z" fill="#f3d37e" stroke="#8f6929" stroke-width="4" stroke-linejoin="round"></path>
+              <path d="M60 23v60M22 35c10-3 20-2 29 2M22 48c10-3 20-2 29 2M98 35c-10-3-20-2-29 2M98 48c-10-3-20-2-29 2" fill="none" stroke="#b48b45" stroke-width="3" stroke-linecap="round"></path>
+              <path d="m60 5 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff5c2" stroke="#c39842" stroke-width="2"></path>
+            </svg>
+          </div>
+          <div class="golden-book-copy">
+            <p class="eyebrow">THE FINAL TREASURE</p>
+            <h3 id="golden-book-title" tabindex="-1">The Golden Book</h3>
+            <p>[SECRET SHELF TEXT]</p>
+          </div>
+        </article>
       </section>
     </main>
 
@@ -227,10 +248,10 @@
         <p>Arrange the four book spines from earliest to latest. Drag them, or select two to swap places.</p>
       </div>
       <ol class="timeline-list" aria-label="Timeline order">
-        <li class="timeline-item" draggable="true" data-place="ada"><button class="timeline-book" type="button">ADA University</button></li>
-        <li class="timeline-item" draggable="true" data-place="izmir"><button class="timeline-book" type="button">Izmir</button></li>
-        <li class="timeline-item" draggable="true" data-place="lyceum"><button class="timeline-book" type="button">Lyceum</button></li>
-        <li class="timeline-item" draggable="true" data-place="baku"><button class="timeline-book" type="button">Baku</button></li>
+        <li class="timeline-item" draggable="true" data-place="ada"><button class="timeline-book" type="button" aria-pressed="false">ADA University</button></li>
+        <li class="timeline-item" draggable="true" data-place="izmir"><button class="timeline-book" type="button" aria-pressed="false">Izmir</button></li>
+        <li class="timeline-item" draggable="true" data-place="lyceum"><button class="timeline-book" type="button" aria-pressed="false">Lyceum</button></li>
+        <li class="timeline-item" draggable="true" data-place="baku"><button class="timeline-book" type="button" aria-pressed="false">Baku</button></li>
       </ol>
       <div class="puzzle-actions">
         <button class="puzzle-submit" type="button" data-action="check-timeline">Check order</button>
@@ -279,7 +300,8 @@
       <div class="puzzle-heading">
         <p class="eyebrow">SHELF 04 · LABORATORY</p>
         <h2 tabindex="-1">Decode the inscription</h2>
-        <p>Each letter was shifted one place forward in the alphabet. Decode <strong class="cipher-word">DPEF</strong>.</p>
+        <p>Each letter was shifted one place forward in the alphabet. Decode this word:</p>
+        <p class="cipher-word" aria-label="Encoded word D P E F">DPEF</p>
       </div>
       <form class="decode-form" data-form="laboratory">
         <label for="cipher-answer">Decoded word</label>

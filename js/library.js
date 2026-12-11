@@ -4,6 +4,8 @@ const puzzleContent = document.querySelector("#puzzle-content");
 const welcome = panel.querySelector(".puzzle-welcome");
 const keyCount = document.querySelector("#key-count");
 const skipButton = document.querySelector("#skip-game");
+const openSecretButton = document.querySelector("#open-secret-shelf");
+const goldenBook = document.querySelector("#golden-book");
 const galleryInstructions = document.querySelector("#gallery-instructions");
 const shelves = Array.from(room.querySelectorAll("[data-shelf]"));
 const hiddenObjects = Array.from(room.querySelectorAll("[data-object]"));
@@ -26,6 +28,11 @@ const unlocked = new Set();
 let activeShelf = "";
 let selectedBook = null;
 let draggedItem = null;
+
+const clearBookSelection = () => {
+  selectedBook = null;
+  puzzleContent.querySelectorAll(".timeline-book").forEach((book) => book.setAttribute("aria-pressed", "false"));
+};
 
 const setFeedback = (message) => {
   const feedback = puzzleContent.querySelector("[data-feedback]");
@@ -64,6 +71,7 @@ const unlockShelf = (shelfId) => {
 
 const activateShelf = (shelfId) => {
   setGalleryMode(false);
+  clearBookSelection();
   shelves.forEach((shelf) => shelf.classList.toggle("is-active", shelf.dataset.shelf === shelfId));
   activeShelf = shelfId;
   puzzleContent.replaceChildren(document.querySelector(`#${shelfId}-puzzle`).content.cloneNode(true));
@@ -94,6 +102,7 @@ const activateShelf = (shelfId) => {
 
 const openShelf = (shelfId) => {
   if (activeShelf === shelfId && !puzzleContent.hidden) {
+    clearBookSelection();
     puzzleContent.hidden = true;
     welcome.hidden = false;
     activeShelf = "";
@@ -142,8 +151,7 @@ const reorderTimeline = (list, source, target) => {
   const to = items.indexOf(target);
   items.splice(to, 0, items.splice(from, 1)[0]);
   list.replaceChildren(...items);
-  selectedBook = null;
-  list.querySelectorAll(".timeline-book").forEach((book) => book.setAttribute("aria-pressed", "false"));
+  clearBookSelection();
 };
 
 const findObject = (object) => {
@@ -174,6 +182,7 @@ const skipGame = () => {
     room.querySelector(`[data-shelf="${shelfId}"]`).classList.add("is-unlocked");
   });
   document.querySelector("#secret-shelf").hidden = false;
+  clearBookSelection();
   puzzleContent.hidden = true;
   welcome.hidden = false;
   activeShelf = "";
@@ -237,8 +246,9 @@ puzzleContent.addEventListener("click", (event) => {
       items[firstIndex] = item;
       items[secondIndex] = selectedBook;
       list.replaceChildren(...items);
-      selectedBook = null;
-      list.querySelectorAll(".timeline-book").forEach((button) => button.setAttribute("aria-pressed", "false"));
+      clearBookSelection();
+    } else if (selectedBook === item) {
+      clearBookSelection();
     } else {
       selectedBook = item;
       list.querySelectorAll(".timeline-book").forEach((button) => {
@@ -251,8 +261,10 @@ puzzleContent.addEventListener("click", (event) => {
 puzzleContent.addEventListener("dragstart", (event) => {
   const item = event.target.closest(".timeline-item");
   if (item) {
+    clearBookSelection();
     draggedItem = item;
     event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", item.dataset.place);
   }
 });
 
@@ -287,3 +299,11 @@ puzzleContent.addEventListener("submit", (event) => {
 });
 
 skipButton.addEventListener("click", skipGame);
+
+openSecretButton.addEventListener("click", () => {
+  goldenBook.hidden = false;
+  openSecretButton.setAttribute("aria-expanded", "true");
+  goldenBook.querySelector("#golden-book-title").focus();
+  goldenBook.classList.remove("is-celebrating");
+  requestAnimationFrame(() => goldenBook.classList.add("is-celebrating"));
+});
