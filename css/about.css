@@ -39,10 +39,6 @@
   line-height: 1.75;
 }
 
-.antagonist-name {
-  color: var(--color-warning-red);
-}
-
 .sector-index {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -389,10 +385,6 @@
   color: var(--color-cream);
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-.sector-game[hidden] {
-  display: none;
 }
 
 html.about-reveal-ready .mission-page .sector {
