@@ -23,6 +23,7 @@
     <script src="js/main.js" defer></script>
     <script src="js/journey/control-strip.js" defer></script>
     <script src="js/home.js" defer></script>
+    <script src="js/games/duel-sound.js" defer></script>
     <script src="js/games/arcade-duel.js" defer></script>
     <script src="js/journey/arcade-replay.js" defer></script>
   </head>
@@ -148,6 +149,9 @@
     <dialog class="chronos-duel-dialog" id="chronos-duel-dialog" aria-labelledby="chronos-duel-title">
       <section class="arcade-panel chronos-duel-panel" id="arcade-panel" hidden>
         <h2 id="chronos-duel-title">CHRONOS-9 · FINAL DUEL</h2>
+        <div class="duel-sound-controls">
+          <button class="arcade-action duel-sound-toggle" id="duel-sound-toggle" type="button" aria-pressed="false">🔇 SOUND: OFF</button>
+        </div>
         <div class="duel-meters">
           <div class="duel-meter core-meter">
             <div class="duel-meter-label">

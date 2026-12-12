@@ -17,7 +17,12 @@
 
   let enabled = false;
   try {
-    enabled = sessionStorage.getItem(storageKey) === "on";
+    let preference = localStorage.getItem(storageKey);
+    if (preference === null) {
+      preference = sessionStorage.getItem(storageKey);
+      if (preference !== null) localStorage.setItem(storageKey, preference);
+    }
+    enabled = preference === "on";
   } catch (error) {
     console.warn("Could not read the cinema sound preference.", error);
   }
@@ -39,10 +44,11 @@
 
   function savePreference() {
     try {
-      sessionStorage.setItem(storageKey, enabled ? "on" : "off");
+      localStorage.setItem(storageKey, enabled ? "on" : "off");
     } catch (error) {
       console.warn("Could not save the cinema sound preference.", error);
     }
+    window.dispatchEvent(new CustomEvent("time-archive-sound-change", { detail: { enabled } }));
   }
 
   function updateControls() {
@@ -452,6 +458,23 @@
     if (enabled && !toggle.contains(event.target) && (!context || context.state !== "running") && !event.repeat) unlockAudio();
   });
   document.addEventListener("visibilitychange", refresh);
+  function applySharedPreference(value) {
+    if (enabled === value) return;
+    enabled = value;
+    errorMessage = "";
+    if (!enabled) {
+      resumeAttempt += 1;
+      resumePending = false;
+    }
+    updateControls();
+    refresh();
+  }
+  window.addEventListener("time-archive-sound-change", (event) => {
+    if (typeof event.detail?.enabled === "boolean") applySharedPreference(event.detail.enabled);
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey) applySharedPreference(event.newValue === "on");
+  });
   window.addEventListener("pagehide", () => {
     pageAvailable = false;
     refresh();

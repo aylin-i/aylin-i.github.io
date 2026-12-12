@@ -7,6 +7,9 @@
   const startButton = document.querySelector("#arcade-start");
   const retryButton = document.querySelector("#arcade-retry");
   const skipButton = document.querySelector("#arcade-skip");
+  const soundToggle = document.querySelector("#duel-sound-toggle");
+  const dialog = document.querySelector("#chronos-duel-dialog");
+  const sound = window.DuelSound;
   const touchButtons = Array.from(document.querySelectorAll(".arcade-touch-controls button"));
   const coreValue = document.querySelector("#duel-core-value");
   const coreFill = document.querySelector("#duel-core-fill");
@@ -28,6 +31,32 @@
   if (!context) {
     throw new Error("The arcade duel requires a 2D canvas context.");
   }
+  if (!sound) {
+    throw new Error("Duel sound must load before the arcade duel.");
+  }
+
+  function updateSoundToggle() {
+    const enabled = !sound.isMuted();
+    soundToggle.textContent = `${enabled ? "🔊" : "🔇"} SOUND: ${enabled ? "ON" : "OFF"}`;
+    soundToggle.setAttribute("aria-pressed", String(enabled));
+    soundToggle.disabled = !sound.available;
+    if (!sound.available) soundToggle.title = "Web Audio is unavailable in this browser.";
+  }
+
+  soundToggle.addEventListener("click", () => {
+    sound.setMuted(!sound.isMuted());
+    updateSoundToggle();
+    sound.play("ui");
+  });
+  window.addEventListener("time-archive-sound-change", updateSoundToggle);
+  window.addEventListener("storage", (event) => {
+    if (event.key === "timeArchiveCinemaSound") updateSoundToggle();
+  });
+  panel.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("button") !== soundToggle) sound.play("ui");
+  }, true);
+  dialog.addEventListener("close", () => sound.stop());
+  updateSoundToggle();
 
   // Sprites are compact pixel maps, expanded four times on the game canvas.
   function centerRows(rows, width) {
@@ -153,6 +182,8 @@
       return;
     }
 
+    if (isSpace && event.target instanceof HTMLButtonElement) return;
+
     if (isSpace || isMovementKey) {
       event.preventDefault();
     }
@@ -233,6 +264,7 @@
 
   function beginCountdown() {
     if (state !== "ready") return;
+    sound.start();
     state = "countdown";
     countdownRemaining = 3;
     displayedCountdown = 3;
@@ -257,6 +289,7 @@
       y: playerY - 5,
       speed: 350
     });
+    sound.play("player-shot");
     fireCooldown = 0.38;
   }
 
@@ -277,6 +310,7 @@
     }
 
     corruptionBeams.push({ x: originX, y: originY, velocityX, velocityY });
+    sound.play("enemy-shot");
   }
 
   function fireEnemyVolley() {
@@ -291,12 +325,14 @@
 
   function registerPlayerHit() {
     if (playerInvulnerable > 0) return;
+    sound.play("player-hit");
     archiveCorruption = Math.min(100, archiveCorruption + 10);
     playerInvulnerable = 0.8;
     setMeters();
 
     if (archiveCorruption >= 100) {
       state = "lost";
+      sound.stop();
       clearInput();
       setOverlay("ARCHIVE CORRUPTION 100% — OVERRIDE SUCCESSFUL", false, true);
     }
@@ -323,6 +359,8 @@
   function winDuel() {
     if (state !== "playing") return;
     coreHealth = 0;
+    sound.play("core-destroyed");
+    sound.play("victory");
     setMeters();
     state = "won";
     winElapsed = 0;
@@ -334,6 +372,7 @@
   function completeDuel(result) {
     if (state === "done") return;
     state = "done";
+    sound.stop();
     if (frameRequest) {
       cancelAnimationFrame(frameRequest);
       frameRequest = 0;
@@ -394,6 +433,7 @@
       if (hitCore) {
         playerBolts.splice(index, 1);
         coreHealth = Math.max(0, coreHealth - 5);
+        if (coreHealth > 0) sound.play("core-hit");
         coreFlash = reduceMotion ? 0 : 0.12;
         setMeters();
         if (coreHealth === 0) {

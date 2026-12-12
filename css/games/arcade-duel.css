@@ -25,6 +25,18 @@
   text-align: center;
 }
 
+.duel-sound-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.duel-sound-toggle {
+  min-height: 32px;
+  padding: 4px 9px;
+  font-size: 0.9rem;
+}
+
 .duel-meters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
