@@ -27,16 +27,16 @@
     dialog.showModal();
     closeButton.focus();
 
-    if (button.dataset.demo === "exp-01") {
-      activeDemo = window.GateLab;
-      activeDemo.init(dialogContent);
-      return;
+    const demos = {
+      "exp-01": window.GateLab,
+      "exp-02": window.BalloonPop,
+      "exp-03": window.LineFollower
+    };
+    activeDemo = demos[button.dataset.demo];
+    if (!activeDemo) {
+      throw new Error(`Unknown lab demo: ${button.dataset.demo}`);
     }
-
-    const message = document.createElement("p");
-    message.className = "lab-coming-soon";
-    message.textContent = "DEMO LOADING — COMING SOON";
-    dialogContent.append(message);
+    activeDemo.init(dialogContent);
   }
 
   projectGrid.addEventListener("click", (event) => {

@@ -91,13 +91,6 @@
   min-width: 0;
 }
 
-.lab-coming-soon {
-  margin: 32px 0;
-  color: var(--color-amber);
-  font: 1.35rem var(--font-crt);
-  text-align: center;
-}
-
 .gate-lab {
   display: grid;
   gap: 20px;
@@ -316,6 +309,163 @@
   border: 0;
 }
 
+.lab-game {
+  display: grid;
+  gap: 12px;
+  font-family: var(--font-body);
+}
+
+.lab-game h3,
+.lab-game p {
+  margin: 0;
+}
+
+.lab-game h3 {
+  color: var(--color-amber);
+  font: 1.3rem/1.1 var(--font-crt);
+  letter-spacing: 0.04em;
+}
+
+.lab-game-heading,
+.lab-game-readout,
+.lab-game-actions,
+.lab-mode-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lab-game-heading,
+.lab-game-readout {
+  justify-content: space-between;
+}
+
+.lab-game-canvas {
+  display: block;
+  width: 100%;
+  max-width: min(100%, 74.6vh);
+  height: auto;
+  justify-self: center;
+  border: 1px solid rgb(177 139 80 / 60%);
+  background: #e9e9df;
+}
+
+.balloon-game .lab-game-canvas {
+  max-width: min(100%, 89.6vh);
+}
+
+.lab-mode-selector button,
+.lab-action,
+.balloon-player-button {
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 1px solid rgb(177 139 80 / 65%);
+  border-radius: 3px;
+  background: #0a202b;
+  color: var(--color-cream);
+  font: 1.05rem var(--font-crt);
+  cursor: pointer;
+}
+
+.lab-mode-selector button[aria-pressed="true"],
+.lab-mode-selector button:hover,
+.lab-mode-selector button:focus-visible,
+.lab-action:hover,
+.lab-action:focus-visible,
+.balloon-player-button:hover,
+.balloon-player-button:focus-visible {
+  border-color: var(--color-amber);
+  background: rgb(177 139 80 / 22%);
+  color: var(--color-amber);
+}
+
+.lab-game button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lab-game [hidden] {
+  display: none;
+}
+
+.balloon-player-button {
+  min-width: 62px;
+  min-height: 54px;
+  border-radius: 50%;
+  background: #683b45;
+  font-size: 1.6rem;
+}
+
+.balloon-player-button[data-balloon-player="1"] {
+  background: #354e70;
+}
+
+.lab-game-readout,
+.line-status,
+.line-controls label {
+  color: var(--color-amber);
+  font: 1.1rem var(--font-crt);
+  letter-spacing: 0.03em;
+}
+
+.balloon-instructions {
+  color: var(--color-silver);
+  font-size: 0.9rem;
+}
+
+.balloon-code summary {
+  width: fit-content;
+  color: var(--color-amber);
+  font: 1.05rem var(--font-crt);
+  cursor: pointer;
+}
+
+.balloon-blocks {
+  display: grid;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.balloon-blocks p {
+  width: fit-content;
+  padding: 7px 10px;
+  border-left: 5px solid rgb(255 255 255 / 35%);
+  border-radius: 4px;
+  background: #5752a2;
+  color: #fff;
+  font-size: 0.84rem;
+}
+
+.balloon-blocks p:nth-child(2) { background: #955087; }
+.balloon-blocks p:nth-child(3) { background: #397c78; }
+.balloon-blocks p:nth-child(4) { background: #8d5f31; }
+
+.line-controls {
+  display: grid;
+  grid-template-columns: auto minmax(100px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.line-controls input {
+  width: 100%;
+  accent-color: var(--color-amber);
+}
+
+.lab-game-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgb(177 139 80 / 38%);
+  color: var(--color-silver);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+.lab-game-footer a {
+  color: var(--color-amber);
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .lab-dialog {
     width: calc(100% - 16px);
@@ -334,6 +484,16 @@
 
   .gate-diagram {
     padding: 3px;
+  }
+
+  .lab-game-canvas,
+  .balloon-game .lab-game-canvas {
+    max-width: 100%;
+  }
+
+  .line-controls {
+    grid-template-columns: 1fr;
+    gap: 7px;
   }
 }
 
