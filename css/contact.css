@@ -236,3 +236,10 @@
     flex-direction: column;
   }
 }
+
+@media (max-width: 479px) {
+  .contact-channel .email-address {
+    font-size: clamp(0.85rem, 4vw, 1.1rem);
+    overflow-wrap: normal;
+  }
+}

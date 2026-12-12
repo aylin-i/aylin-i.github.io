@@ -8,7 +8,8 @@ const sendEmailLink = document.querySelector("#send-email");
 let feedbackTimer;
 
 // Assemble the address here so the full address is absent from the HTML source.
-emailAddressDisplay.textContent = emailAddress;
+emailAddressDisplay.textContent = emailLocalPart;
+emailAddressDisplay.append("@", document.createElement("wbr"), emailDomain);
 sendEmailLink.href = `mailto:${emailAddress}`;
 sendEmailLink.hidden = false;
 copyAddressButton.disabled = false;
