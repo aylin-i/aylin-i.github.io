@@ -3,6 +3,8 @@ const navigation = document.querySelector("#primary-navigation");
 const modeButton = document.querySelector(".mode-switch");
 const originLink = document.querySelector("[data-origin-link]");
 const modeStorageKey = "ta-mode";
+const currentPath = window.location.pathname.replace(/\\/g, "/").toLowerCase();
+const isJourneyPage = /\/journey\//.test(currentPath);
 
 function readMode() {
   try {
@@ -21,10 +23,12 @@ function syncModeControls() {
   modeButton.setAttribute("aria-pressed", String(isJourney));
 }
 
-let currentMode = readMode();
+let currentMode = isJourneyPage ? "journey" : readMode();
+document.documentElement.dataset.mode = currentMode;
 
 function setTimeArchiveMode(mode) {
   currentMode = mode === "journey" ? "journey" : "reading";
+  document.documentElement.dataset.mode = currentMode;
   try {
     localStorage.setItem(modeStorageKey, currentMode);
   } catch (error) {
@@ -68,10 +72,8 @@ if (modeButton && originLink) {
     const nextMode = currentMode === "reading" ? "journey" : "reading";
     setTimeArchiveMode(nextMode);
 
-    const currentPath = window.location.pathname.replace(/\\/g, "/").toLowerCase();
     const isReadingOrigin = /\/pages\/about\.html$/.test(currentPath);
-    const isJourneyOrigin = /\/journey\/origin\.html$/.test(currentPath);
-    if (isReadingOrigin || isJourneyOrigin) {
+    if (isReadingOrigin || isJourneyPage) {
       window.location.assign(originLink.href);
     }
   });

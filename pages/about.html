@@ -2,12 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      try {
+        const savedMode = localStorage.getItem("ta-mode");
+        document.documentElement.dataset.mode = savedMode === "journey" ? "journey" : "reading";
+      } catch (error) {
+        document.documentElement.dataset.mode = "reading";
+        console.warn("Could not read the saved archive mode; using Reading Mode.", error);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Origin profile — The Time Archive">
     <title>ORIGIN | THE TIME ARCHIVE</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="../css/reading-theme.css">
     <script src="../js/main.js" defer></script>
     <script src="../js/about.js" defer></script>
   </head>
@@ -19,9 +29,9 @@
         <span class="menu-toggle-icon" aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-        <a href="../index.html">MISSION</a>
-        <a href="about.html" data-origin-link data-reading-href="about.html" data-journey-href="../journey/origin.html" aria-current="page">ORIGIN</a>
-        <a href="projects.html">LABORATORY</a>
+        <a href="../index.html"><span class="nav-label-reading">HOME</span><span class="nav-label-journey">MISSION</span></a>
+        <a href="about.html" data-origin-link data-reading-href="about.html" data-journey-href="../journey/origin.html" aria-current="page"><span class="nav-label-reading">ABOUT</span><span class="nav-label-journey">ORIGIN</span></a>
+        <a href="projects.html"><span class="nav-label-reading">PROJECTS</span><span class="nav-label-journey">LABORATORY</span></a>
         <a href="future.html">FUTURE</a>
         <a href="contact.html">CONTACT</a>
         <button class="mode-switch" type="button" aria-pressed="false">◐ READING</button>
@@ -35,16 +45,29 @@
         <p class="mission-intro">Background, education, skills and interests.</p>
       </header>
 
+      <section class="origin-profile" aria-label="Profile summary">
+        <img src="../images/profile.jpg" alt="Aylin Isayeva">
+        <div class="origin-profile-copy">
+          <h2>Aylin Isayeva</h2>
+          <p>Electrical &amp; Electronics Engineering student · ADA University</p>
+          <p>Baku, Azerbaijan</p>
+          <nav class="origin-profile-links" aria-label="Profile links">
+            <a href="https://github.com/aylin-i" target="_blank" rel="noopener">GitHub</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+      </section>
+
       <nav class="sector-index" aria-label="Profile sectors">
-        <a href="#personal-records"><span>01</span> PERSONAL RECORDS</a>
-        <a href="#academic-database"><span>02</span> ACADEMIC DATABASE</a>
+        <a href="#personal-records"><span>01</span> PERSONAL</a>
+        <a href="#academic-database"><span>02</span> EDUCATION &amp; ACHIEVEMENTS</a>
         <a href="#capabilities"><span>03</span> CAPABILITIES</a>
-        <a href="#signals"><span>04</span> SIGNALS OF INTEREST</a>
+        <a href="#signals"><span>04</span> INTERESTS</a>
       </nav>
 
       <section class="sector personal-sector" id="personal-records">
         <header class="sector-header">
-          <h2>SECTOR 01 · PERSONAL RECORDS</h2>
+          <h2>Personal</h2>
         </header>
         <div class="sector-content">
           <p class="personal-location">Born in Izmir, Türkiye. Based in Baku, Azerbaijan.</p>
@@ -76,7 +99,7 @@
 
       <section class="sector academic-sector" id="academic-database">
         <header class="sector-header">
-          <h2>SECTOR 02 · ACADEMIC DATABASE</h2>
+          <h2>Education &amp; Achievements</h2>
         </header>
         <div class="sector-content">
           <ol class="academic-records">
@@ -114,7 +137,7 @@
 
       <section class="sector capabilities-sector" id="capabilities">
         <header class="sector-header">
-          <h2>SECTOR 03 · CAPABILITIES</h2>
+          <h2>Capabilities</h2>
         </header>
         <div class="sector-content">
           <ul class="module-grid">
@@ -145,7 +168,7 @@
 
       <section class="sector signals-sector" id="signals">
         <header class="sector-header">
-          <h2>SECTOR 04 · SIGNALS OF INTEREST</h2>
+          <h2>Interests</h2>
         </header>
         <div class="sector-content">
           <div class="signal-list">

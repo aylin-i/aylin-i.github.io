@@ -2,12 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      try {
+        const savedMode = localStorage.getItem("ta-mode");
+        document.documentElement.dataset.mode = savedMode === "journey" ? "journey" : "reading";
+      } catch (error) {
+        document.documentElement.dataset.mode = "reading";
+        console.warn("Could not read the saved archive mode; using Reading Mode.", error);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="The Time Archive — a personal portfolio">
-    <title>MISSION | THE TIME ARCHIVE</title>
+    <title>HOME | THE TIME ARCHIVE</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/reading-theme.css">
     <script src="js/main.js" defer></script>
     <script src="js/home.js" defer></script>
   </head>
@@ -19,20 +29,59 @@
         <span class="menu-toggle-icon" aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-        <a href="index.html" aria-current="page">MISSION</a>
-        <a href="pages/about.html" data-origin-link data-reading-href="pages/about.html" data-journey-href="journey/origin.html">ORIGIN</a>
-        <a href="pages/projects.html">LABORATORY</a>
+        <a href="index.html" aria-current="page"><span class="nav-label-reading">HOME</span><span class="nav-label-journey">MISSION</span></a>
+        <a href="pages/about.html" data-origin-link data-reading-href="pages/about.html" data-journey-href="journey/origin.html"><span class="nav-label-reading">ABOUT</span><span class="nav-label-journey">ORIGIN</span></a>
+        <a href="pages/projects.html"><span class="nav-label-reading">PROJECTS</span><span class="nav-label-journey">LABORATORY</span></a>
         <a href="pages/future.html">FUTURE</a>
         <a href="pages/contact.html">CONTACT</a>
         <button class="mode-switch" type="button" aria-pressed="false">◐ READING</button>
       </nav>
     </header>
 
-    <main class="control-room page-shell">
-      <header class="control-room-heading">
-        <p class="room-kicker">TIME ARCHIVE SYSTEMS · CONTROL DECK 01</p>
-        <h1>THE CONTROL ROOM</h1>
-      </header>
+    <main class="home-modes">
+      <section class="home-reading page-shell" aria-label="Portfolio introduction">
+        <div class="home-reading-hero">
+          <img class="home-reading-photo" src="images/profile.jpg" alt="Aylin Isayeva">
+          <div class="home-reading-copy">
+            <h1>Aylin Isayeva</h1>
+            <p class="home-study-line">Electrical &amp; Electronics Engineering student · ADA University</p>
+            <p class="home-location">Baku, Azerbaijan</p>
+            <p class="home-intro">I'm curious about how technology works and how ideas turn into real things — from circuits and robots to, one day, aerospace.</p>
+          </div>
+        </div>
+
+        <nav class="home-link-grid" aria-label="Explore the portfolio">
+          <a class="home-link-card" href="pages/about.html">
+            <h2>About</h2>
+            <p>Background, education and skills</p>
+          </a>
+          <a class="home-link-card" href="pages/projects.html">
+            <h2>Projects</h2>
+            <p>Logic gates, Hour of Code, robotics</p>
+          </a>
+          <a class="home-link-card" href="pages/future.html">
+            <h2>Future</h2>
+            <p>Where I'm heading</p>
+          </a>
+          <a class="home-link-card" href="pages/contact.html">
+            <h2>Contact</h2>
+            <p>Email and GitHub</p>
+          </a>
+        </nav>
+
+        <div class="home-journey-cta">
+          <a href="journey/origin.html#depart" data-mode-choice="journey" data-mode-action="switch-layout">
+            <span>▶ ENTER THE INTERACTIVE JOURNEY</span>
+            <small>Explore my story through an animated time machine, with a final arcade mission.</small>
+          </a>
+        </div>
+      </section>
+
+      <section class="control-room page-shell home-journey">
+        <header class="control-room-heading">
+          <p class="room-kicker">TIME ARCHIVE SYSTEMS · CONTROL DECK 01</p>
+          <h1>THE CONTROL ROOM</h1>
+        </header>
 
       <section class="control-panel" id="control-panel" aria-label="Time Archive control panel">
         <span class="panel-rivet rivet-one" aria-hidden="true"></span>
@@ -66,15 +115,16 @@
         </div>
 
         <nav class="travel-mode-choices" aria-label="Choose a travel mode">
-          <a class="travel-mode-choice" href="journey/origin.html" data-mode-choice="journey">
-            <span>▶ INTERACTIVE JOURNEY</span>
+          <a class="travel-mode-choice" href="journey/origin.html#depart" data-mode-choice="journey" data-mode-action="depart">
+            <span>▶ BEGIN JOURNEY</span>
             <small>Animated time travel through my story, with a final arcade mission</small>
           </a>
-          <a class="travel-mode-choice" href="pages/about.html" data-mode-choice="reading">
-            <span>☰ READING MODE</span>
+          <a class="travel-mode-choice" href="index.html" data-mode-choice="reading" data-mode-action="switch-layout">
+            <span>☰ BACK TO READING MODE</span>
             <small>A clear, professional overview of my education, projects and goals</small>
           </a>
         </nav>
+      </section>
       </section>
     </main>
 

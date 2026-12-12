@@ -1,3 +1,17 @@
+.home-reading {
+  display: none;
+}
+
+.home-reading,
+.home-journey {
+  transition: opacity 220ms ease;
+}
+
+.home-modes.is-mode-transitioning .home-reading,
+.home-modes.is-mode-transitioning .home-journey {
+  opacity: 0.4;
+}
+
 .control-room.page-shell {
   width: min(1050px, calc(100% - 32px));
   min-height: 0;
@@ -406,6 +420,16 @@
 @media (prefers-reduced-motion: reduce) {
   .travel-mode-choice {
     transition: none;
+  }
+
+  .home-reading,
+  .home-journey {
+    transition: none;
+  }
+
+  .home-modes.is-mode-transitioning .home-reading,
+  .home-modes.is-mode-transitioning .home-journey {
+    opacity: 1;
   }
 
   .control-panel.is-jumping .crt-glass,

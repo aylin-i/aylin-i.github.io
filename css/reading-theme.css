@@ -1,0 +1,1001 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+/* Shared Reading Mode palette and typography. */
+html[data-mode="reading"] {
+  color-scheme: light;
+  --reading-paper: #f7f3ea;
+  --reading-card: #ffffff;
+  --reading-ink: #14233b;
+  --reading-muted: #526070;
+  --reading-brass: #8a682f;
+  --reading-border: #d7c9a9;
+  --reading-soft: #eee8dc;
+  background: var(--reading-paper);
+  color: var(--reading-ink);
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+}
+
+html[data-mode="reading"] body {
+  background: var(--reading-paper);
+  color: var(--reading-ink);
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+}
+
+html[data-mode="reading"] body::before,
+html[data-mode="reading"] body::after {
+  display: none;
+}
+
+html[data-mode="reading"] a:focus-visible,
+html[data-mode="reading"] button:focus-visible {
+  outline: 3px solid var(--reading-brass);
+  outline-offset: 3px;
+}
+
+html[data-mode="reading"] ::selection {
+  color: #ffffff;
+  background: var(--reading-ink);
+}
+
+/* Shared navigation and footer. */
+html[data-mode="reading"] .site-header {
+  min-height: 68px;
+  margin-top: 18px;
+  border: 1px solid var(--reading-border);
+  border-radius: 6px;
+  background: var(--reading-card);
+  box-shadow: 0 2px 8px rgb(20 35 59 / 6%);
+}
+
+html[data-mode="reading"] .site-header::before,
+html[data-mode="reading"] .site-header::after {
+  display: none;
+}
+
+html[data-mode="reading"] .wordmark {
+  color: var(--reading-ink);
+  font-family: var(--font-heading);
+  letter-spacing: 0.06em;
+}
+
+html[data-mode="reading"] .site-nav a {
+  padding: 9px 10px 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--reading-ink);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+html[data-mode="reading"] .site-nav a:hover,
+html[data-mode="reading"] .site-nav a[aria-current="page"] {
+  border-color: var(--reading-brass);
+  background: transparent;
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .mode-switch {
+  min-height: 34px;
+  border-color: var(--reading-border);
+  border-radius: 4px;
+  background: var(--reading-card);
+  color: var(--reading-ink);
+  font: 500 0.72rem "IBM Plex Mono", monospace;
+  letter-spacing: 0.02em;
+}
+
+html[data-mode="reading"] .mode-switch:hover,
+html[data-mode="reading"] .mode-switch:focus-visible,
+html[data-mode="reading"] .mode-switch[aria-pressed="true"] {
+  border-color: var(--reading-brass);
+  background: var(--reading-soft);
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .menu-toggle {
+  border-color: var(--reading-border);
+  background: var(--reading-card);
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .menu-toggle-icon,
+html[data-mode="reading"] .menu-toggle-icon::before,
+html[data-mode="reading"] .menu-toggle-icon::after {
+  background: currentColor;
+}
+
+html[data-mode="reading"] .site-footer {
+  border-top-color: var(--reading-border);
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .site-footer p {
+  color: var(--reading-ink);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+}
+
+html[data-mode="reading"] .github-link {
+  color: var(--reading-brass);
+}
+
+html[data-mode="reading"] .github-link:hover {
+  color: var(--reading-ink);
+}
+
+/* Reading Mode headings, labels and page rhythm. */
+html[data-mode="reading"] .page-shell h1 {
+  color: var(--reading-ink);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+html[data-mode="reading"] .page-shell p {
+  color: var(--reading-muted);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+html[data-mode="reading"] .mission-kicker,
+html[data-mode="reading"] .projects-kicker,
+html[data-mode="reading"] .future-kicker,
+html[data-mode="reading"] .contact-kicker,
+html[data-mode="reading"] .project-code,
+html[data-mode="reading"] .academic-grade,
+html[data-mode="reading"] .memory-pair figcaption,
+html[data-mode="reading"] .language-table caption,
+html[data-mode="reading"] .exploration-status,
+html[data-mode="reading"] .near-term-list li > span,
+html[data-mode="reading"] .channel-status,
+html[data-mode="reading"] .contact-channel h2 {
+  color: var(--reading-brass);
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0.035em;
+}
+
+/* Home page: concise profile, links and Journey entry. */
+html[data-mode="reading"] .home-reading {
+  display: block;
+  width: min(990px, calc(100% - 48px));
+  min-height: 0;
+  padding: clamp(42px, 7vw, 72px) 0 70px;
+  text-align: left;
+}
+
+html[data-mode="reading"] .home-journey {
+  display: none;
+}
+
+html[data-mode="reading"] .home-reading-hero {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 48px);
+  padding: clamp(20px, 4vw, 38px);
+  border: 1px solid var(--reading-border);
+  border-radius: 8px;
+  background: var(--reading-card);
+  box-shadow: 0 4px 16px rgb(20 35 59 / 6%);
+}
+
+html[data-mode="reading"] .home-reading-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--reading-border);
+  border-radius: 7px;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+html[data-mode="reading"] .home-reading-copy h1 {
+  margin: 0 0 8px;
+  color: var(--reading-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 6vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.12;
+}
+
+html[data-mode="reading"] .home-reading-copy .home-study-line {
+  margin: 0 0 4px;
+  color: var(--reading-ink);
+  font-size: 1.03rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+html[data-mode="reading"] .home-reading-copy .home-location {
+  margin: 0 0 17px;
+  color: var(--reading-muted);
+  font-size: 0.95rem;
+}
+
+html[data-mode="reading"] .home-reading-copy .home-intro {
+  max-width: 610px;
+  margin: 0;
+  color: var(--reading-muted);
+  font-size: 1.03rem;
+  line-height: 1.75;
+}
+
+html[data-mode="reading"] .home-link-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+html[data-mode="reading"] .home-link-card {
+  min-height: 112px;
+  padding: 17px;
+  border: 1px solid var(--reading-border);
+  border-radius: 6px;
+  background: var(--reading-card);
+  color: var(--reading-ink);
+  text-decoration: none;
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+html[data-mode="reading"] .home-link-card:hover {
+  border-color: var(--reading-brass);
+  box-shadow: 0 4px 12px rgb(20 35 59 / 8%);
+  transform: translateY(-2px);
+}
+
+html[data-mode="reading"] .home-link-card h2 {
+  margin: 0 0 7px;
+  color: var(--reading-ink);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+html[data-mode="reading"] .home-link-card p {
+  margin: 0;
+  color: var(--reading-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+html[data-mode="reading"] .home-journey-cta {
+  margin-top: 18px;
+}
+
+html[data-mode="reading"] .home-journey-cta a {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 18px;
+  border: 1px solid var(--reading-brass);
+  border-radius: 6px;
+  background: var(--reading-soft);
+  color: var(--reading-ink);
+  text-align: center;
+  text-decoration: none;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+html[data-mode="reading"] .home-journey-cta a:hover,
+html[data-mode="reading"] .home-journey-cta a:focus-visible {
+  border-color: var(--reading-ink);
+  background: #e7decd;
+}
+
+html[data-mode="reading"] .home-journey-cta a > span {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+html[data-mode="reading"] .home-journey-cta small {
+  color: var(--reading-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* About page: tidy profile header, CV sections and academic timeline. */
+html[data-mode="reading"] .mission-page.page-shell {
+  width: min(940px, calc(100% - 36px));
+  padding-top: 52px;
+  padding-bottom: 70px;
+}
+
+html[data-mode="reading"] .mission-heading {
+  margin-bottom: 20px;
+}
+
+html[data-mode="reading"] .mission-heading .mission-kicker {
+  margin-bottom: 7px;
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .mission-heading h1 {
+  margin-bottom: 6px;
+  font-size: clamp(2.35rem, 6vw, 3.25rem);
+}
+
+html[data-mode="reading"] .mission-heading .mission-intro {
+  color: var(--reading-muted);
+  font-size: 0.98rem;
+}
+
+html[data-mode="reading"] .origin-profile {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 17px;
+  width: min(670px, 100%);
+  margin: 0 auto 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--reading-border);
+  border-radius: 6px;
+  background: var(--reading-card);
+  box-shadow: 0 2px 8px rgb(20 35 59 / 5%);
+}
+
+html[data-mode="reading"] .origin-profile > img {
+  display: block;
+  width: 76px;
+  height: 88px;
+  border: 1px solid var(--reading-border);
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+html[data-mode="reading"] .origin-profile-copy h2 {
+  margin: 0 0 3px;
+  color: var(--reading-ink);
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+html[data-mode="reading"] .origin-profile-copy > p {
+  margin: 0 0 2px;
+  color: var(--reading-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+html[data-mode="reading"] .origin-profile-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 7px;
+}
+
+html[data-mode="reading"] .origin-profile-links a {
+  color: var(--reading-brass);
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+html[data-mode="reading"] .sector-index {
+  gap: 4px;
+  margin-bottom: 17px;
+  padding: 9px 12px;
+  border: 1px solid var(--reading-border);
+  border-radius: 5px;
+  background: var(--reading-card);
+}
+
+html[data-mode="reading"] .sector-index a {
+  gap: 6px;
+  padding: 7px 5px;
+  color: var(--reading-ink);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html[data-mode="reading"] .sector-index a span {
+  color: var(--reading-brass);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+html[data-mode="reading"] .sector-index a:hover,
+html[data-mode="reading"] .sector-index a:focus-visible {
+  background: var(--reading-soft);
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .sector {
+  margin-top: 15px;
+  padding: 19px clamp(17px, 3.5vw, 28px) 22px;
+  border: 1px solid var(--reading-border);
+  border-radius: 6px;
+  background: var(--reading-card);
+  box-shadow: 0 2px 9px rgb(20 35 59 / 5%);
+}
+
+html[data-mode="reading"] .sector::before,
+html[data-mode="reading"] .sector::after {
+  display: none;
+}
+
+html[data-mode="reading"] .sector-header {
+  padding-bottom: 9px;
+  border-bottom-color: var(--reading-border);
+}
+
+html[data-mode="reading"] .sector-header h2 {
+  color: var(--reading-ink);
+  font-family: var(--font-heading);
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+html[data-mode="reading"] .sector-content {
+  padding-top: 14px;
+  color: var(--reading-ink);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+html[data-mode="reading"] .sector-content .personal-location {
+  color: var(--reading-muted);
+  font-size: 0.94rem;
+}
+
+html[data-mode="reading"] .snapshot {
+  border-color: var(--reading-border);
+  background: var(--reading-card);
+  box-shadow: 0 2px 6px rgb(20 35 59 / 8%);
+}
+
+html[data-mode="reading"] .snapshot img {
+  border-color: var(--reading-border);
+  filter: none;
+}
+
+html[data-mode="reading"] .memory-pair figcaption {
+  font-size: 0.68rem;
+}
+
+html[data-mode="reading"] .language-table {
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .language-table caption {
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .language-table th,
+html[data-mode="reading"] .language-table td {
+  border-bottom-color: var(--reading-border);
+  font-size: 0.88rem;
+}
+
+html[data-mode="reading"] .language-table th {
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .language-table td,
+html[data-mode="reading"] .academic-records p,
+html[data-mode="reading"] .system-module p,
+html[data-mode="reading"] .signal-entry p {
+  color: var(--reading-muted);
+}
+
+html[data-mode="reading"] .academic-sector {
+  border-color: var(--reading-border);
+  background: var(--reading-card);
+  box-shadow: 0 2px 9px rgb(20 35 59 / 5%);
+}
+
+html[data-mode="reading"] .academic-records::before {
+  background: var(--reading-border);
+}
+
+html[data-mode="reading"] .academic-records li {
+  border-bottom-color: #e9e3d8;
+}
+
+html[data-mode="reading"] .academic-records li::before {
+  border-color: var(--reading-brass);
+  background: var(--reading-card);
+  box-shadow: none;
+}
+
+html[data-mode="reading"] .academic-grade {
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .academic-records p {
+  font-size: 0.91rem;
+}
+
+html[data-mode="reading"] .module-grid,
+html[data-mode="reading"] .signal-list {
+  gap: 10px;
+}
+
+html[data-mode="reading"] .system-module,
+html[data-mode="reading"] .signal-entry {
+  border: 1px solid var(--reading-border);
+  border-radius: 4px;
+  background: #fcfbf8;
+}
+
+html[data-mode="reading"] .system-module h3,
+html[data-mode="reading"] .signal-entry h3 {
+  color: var(--reading-ink);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+html[data-mode="reading"] .sector-content .operator-note {
+  color: var(--reading-muted);
+  font-size: 0.88rem;
+}
+
+html[data-mode="reading"] .future-coordinate-link {
+  color: var(--reading-brass);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .future-coordinate-link:hover,
+html[data-mode="reading"] .future-coordinate-link:focus-visible {
+  color: var(--reading-ink);
+}
+
+/* Projects page: white cards and restrained outline controls. */
+html[data-mode="reading"] .projects-page.page-shell {
+  padding-top: clamp(42px, 7vw, 68px);
+  padding-bottom: 66px;
+}
+
+html[data-mode="reading"] .projects-heading .projects-kicker {
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .projects-heading h1,
+html[data-mode="reading"] .future-heading h1,
+html[data-mode="reading"] .contact-heading h1 {
+  color: var(--reading-ink);
+  font-size: clamp(2.3rem, 6vw, 3.35rem);
+  letter-spacing: 0.025em;
+}
+
+html[data-mode="reading"] .project-card {
+  border-color: var(--reading-border);
+  border-radius: 6px;
+  background: var(--reading-card);
+  box-shadow: 0 3px 11px rgb(20 35 59 / 6%);
+}
+
+html[data-mode="reading"] .project-card:hover {
+  border-color: var(--reading-brass);
+  box-shadow: 0 5px 15px rgb(20 35 59 / 9%);
+}
+
+html[data-mode="reading"] .project-thumbnail {
+  border-bottom-color: var(--reading-border);
+  background: #e9e5dc;
+}
+
+html[data-mode="reading"] .play-overlay {
+  border-color: #ffffff;
+  background: rgb(20 35 59 / 88%);
+  color: #ffffff;
+}
+
+html[data-mode="reading"] .project-code {
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .project-heading h2 {
+  color: var(--reading-ink);
+  font-size: 1.13rem;
+}
+
+html[data-mode="reading"] .project-card .project-summary,
+html[data-mode="reading"] .project-card .project-detail p {
+  color: var(--reading-muted);
+}
+
+html[data-mode="reading"] .watch-link {
+  color: var(--reading-brass);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+}
+
+html[data-mode="reading"] .watch-link:hover,
+html[data-mode="reading"] .watch-link:focus-visible {
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .project-toggle,
+html[data-mode="reading"] .try-demo {
+  border-color: var(--reading-border);
+  background: var(--reading-card);
+  color: var(--reading-ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+html[data-mode="reading"] .project-toggle:hover,
+html[data-mode="reading"] .project-toggle:focus-visible,
+html[data-mode="reading"] .project-toggle[aria-expanded="true"],
+html[data-mode="reading"] .try-demo:hover,
+html[data-mode="reading"] .try-demo:focus-visible {
+  border-color: var(--reading-brass);
+  background: var(--reading-soft);
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .project-detail-inner {
+  border-left-color: var(--reading-brass);
+  background: #f8f6f1;
+}
+
+/* Keep the Gate Lab dialog dark as a self-contained device screen. */
+html[data-mode="reading"] .lab-dialog,
+html[data-mode="reading"] .lab-dialog-frame,
+html[data-mode="reading"] .lab-dialog .gate-diagram,
+html[data-mode="reading"] .lab-dialog .gate-input,
+html[data-mode="reading"] .lab-dialog .gate-selector button {
+  color-scheme: dark;
+}
+
+/* Future page: clean cards with a quiet brass route. */
+html[data-mode="reading"] .future-page.page-shell {
+  padding-top: clamp(42px, 7vw, 68px);
+  padding-bottom: 66px;
+}
+
+html[data-mode="reading"] .future-heading .future-kicker {
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .future-heading .future-intro {
+  color: var(--reading-muted);
+}
+
+html[data-mode="reading"] .trajectory-line path {
+  stroke: var(--reading-brass);
+}
+
+html[data-mode="reading"] .future-waypoint {
+  border-color: var(--reading-border);
+  border-radius: 6px;
+  background: var(--reading-card);
+  box-shadow: 0 3px 11px rgb(20 35 59 / 5%);
+}
+
+html[data-mode="reading"] .future-waypoint::before {
+  border-color: var(--reading-brass);
+  background: var(--reading-paper);
+  box-shadow: none;
+}
+
+html[data-mode="reading"] .future-waypoint h2 {
+  color: var(--reading-ink);
+  font-family: var(--font-heading);
+  font-size: 1.22rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+html[data-mode="reading"] .exploration-card,
+html[data-mode="reading"] .near-term-list li {
+  border-color: var(--reading-border);
+  background: #fcfbf8;
+}
+
+html[data-mode="reading"] .exploration-status {
+  font-size: 0.68rem;
+}
+
+html[data-mode="reading"] .exploration-card h3,
+html[data-mode="reading"] .near-term-list p,
+html[data-mode="reading"] .future-waypoint .long-term-text {
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .future-waypoint .exploration-note {
+  color: var(--reading-muted);
+}
+
+html[data-mode="reading"] .near-term-list li > span {
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .trajectory-destination {
+  background: var(--reading-paper);
+  color: var(--reading-brass);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.84rem;
+}
+
+html[data-mode="reading"] .destination-point {
+  border-color: var(--reading-brass);
+  background: var(--reading-paper);
+  box-shadow: none;
+}
+
+html[data-mode="reading"] .future-closing {
+  border-top-color: var(--reading-border);
+}
+
+html[data-mode="reading"] .future-closing p {
+  color: var(--reading-muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .future-closing a {
+  color: var(--reading-brass);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .future-closing a:hover,
+html[data-mode="reading"] .future-closing a:focus-visible {
+  color: var(--reading-ink);
+}
+
+/* Contact page: a compact, light communication card. */
+html[data-mode="reading"] .contact-page.page-shell {
+  padding-top: clamp(42px, 7vw, 68px);
+  padding-bottom: 66px;
+}
+
+html[data-mode="reading"] .contact-heading .contact-kicker {
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .contact-heading .contact-intro {
+  color: var(--reading-muted);
+}
+
+html[data-mode="reading"] .communication-terminal {
+  padding: 14px 20px;
+  border-color: var(--reading-border);
+  border-radius: 7px;
+  background: var(--reading-card);
+  box-shadow: 0 4px 16px rgb(20 35 59 / 7%);
+}
+
+html[data-mode="reading"] .terminal-header {
+  min-height: 30px;
+  padding-bottom: 8px;
+}
+
+html[data-mode="reading"] .terminal-indicator {
+  border-color: var(--reading-brass);
+  background: var(--reading-brass);
+  box-shadow: none;
+}
+
+html[data-mode="reading"] .channel-status {
+  font-size: 0.72rem;
+}
+
+html[data-mode="reading"] .terminal-screen {
+  padding: 4px 16px;
+  border-color: var(--reading-border);
+  border-radius: 4px;
+  background: var(--reading-card);
+  box-shadow: none;
+}
+
+html[data-mode="reading"] .contact-channel + .contact-channel {
+  border-top-color: var(--reading-border);
+}
+
+html[data-mode="reading"] .contact-channel h2 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+html[data-mode="reading"] .contact-channel .email-address {
+  color: var(--reading-ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.92rem;
+}
+
+html[data-mode="reading"] .copy-address,
+html[data-mode="reading"] .send-email,
+html[data-mode="reading"] .github-profile {
+  border-color: var(--reading-border);
+  background: var(--reading-card);
+  color: var(--reading-ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+}
+
+html[data-mode="reading"] .copy-address:hover,
+html[data-mode="reading"] .copy-address:focus-visible,
+html[data-mode="reading"] .send-email:hover,
+html[data-mode="reading"] .send-email:focus-visible,
+html[data-mode="reading"] .github-profile:hover,
+html[data-mode="reading"] .github-profile:focus-visible {
+  border-color: var(--reading-brass);
+  background: var(--reading-soft);
+  color: var(--reading-ink);
+}
+
+html[data-mode="reading"] .copy-address:disabled {
+  color: var(--reading-muted);
+  opacity: 1;
+}
+
+html[data-mode="reading"] .contact-channel .copy-feedback,
+html[data-mode="reading"] .contact-channel .noscript-address {
+  color: var(--reading-muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+}
+
+html[data-mode="reading"] .contact-github-icon {
+  fill: currentColor;
+}
+
+html[data-mode="reading"] .github-arrow {
+  color: var(--reading-brass);
+}
+
+/* Reading layouts remain comfortable on narrow screens. */
+@media (max-width: 800px) {
+  html[data-mode="reading"] .site-nav a {
+    padding-inline: 8px;
+    font-size: 0.75rem;
+  }
+
+  html[data-mode="reading"] .sector-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-mode="reading"] .mode-switch {
+    color: var(--reading-ink);
+  }
+}
+
+@media (max-width: 720px) {
+  html[data-mode="reading"] .home-link-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-mode="reading"] .sector-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-mode="reading"] .home-reading {
+    width: calc(100% - 28px);
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  html[data-mode="reading"] .home-reading-hero {
+    grid-template-columns: minmax(78px, 108px) minmax(0, 1fr);
+    align-items: start;
+    gap: 15px;
+    padding: 16px;
+  }
+
+  html[data-mode="reading"] .home-reading-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  html[data-mode="reading"] .home-reading-copy h1 {
+    margin-bottom: 6px;
+    font-size: clamp(1.75rem, 8vw, 2.35rem);
+  }
+
+  html[data-mode="reading"] .home-reading-copy .home-study-line {
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+
+  html[data-mode="reading"] .home-reading-copy .home-location {
+    margin-bottom: 9px;
+    font-size: 0.82rem;
+  }
+
+  html[data-mode="reading"] .home-reading-copy .home-intro {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  html[data-mode="reading"] .home-link-grid {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  html[data-mode="reading"] .home-link-card {
+    min-height: 95px;
+    padding: 12px;
+  }
+
+  html[data-mode="reading"] .home-link-card p {
+    font-size: 0.82rem;
+  }
+
+  html[data-mode="reading"] .home-journey-cta {
+    margin-top: 11px;
+  }
+
+  html[data-mode="reading"] .home-journey-cta a {
+    padding: 14px 11px;
+  }
+
+  html[data-mode="reading"] .home-journey-cta a > span {
+    font-size: 0.85rem;
+  }
+
+  html[data-mode="reading"] .home-journey-cta small {
+    font-size: 0.82rem;
+  }
+
+  html[data-mode="reading"] .origin-profile {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  html[data-mode="reading"] .origin-profile > img {
+    width: 62px;
+    height: 74px;
+  }
+
+  html[data-mode="reading"] .origin-profile-copy h2 {
+    font-size: 1.18rem;
+  }
+
+  html[data-mode="reading"] .origin-profile-copy > p {
+    font-size: 0.8rem;
+  }
+
+  html[data-mode="reading"] .sector-index a {
+    font-size: 0.7rem;
+  }
+
+  html[data-mode="reading"] .communication-terminal {
+    padding: 10px;
+  }
+
+  html[data-mode="reading"] .terminal-screen {
+    padding-inline: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  html[data-mode="reading"] .site-nav.is-open {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-mode="reading"] .mode-switch {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mode="reading"] *,
+  html[data-mode="reading"] *::before,
+  html[data-mode="reading"] *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

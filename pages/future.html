@@ -2,12 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      try {
+        const savedMode = localStorage.getItem("ta-mode");
+        document.documentElement.dataset.mode = savedMode === "journey" ? "journey" : "reading";
+      } catch (error) {
+        document.documentElement.dataset.mode = "reading";
+        console.warn("Could not read the saved archive mode; using Reading Mode.", error);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Future page — The Time Archive">
     <title>FUTURE | THE TIME ARCHIVE</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/future.css">
+    <link rel="stylesheet" href="../css/reading-theme.css">
     <script src="../js/main.js" defer></script>
   </head>
   <body>
@@ -18,9 +28,9 @@
         <span class="menu-toggle-icon" aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-        <a href="../index.html">MISSION</a>
-        <a href="about.html" data-origin-link data-reading-href="about.html" data-journey-href="../journey/origin.html">ORIGIN</a>
-        <a href="projects.html">LABORATORY</a>
+        <a href="../index.html"><span class="nav-label-reading">HOME</span><span class="nav-label-journey">MISSION</span></a>
+        <a href="about.html" data-origin-link data-reading-href="about.html" data-journey-href="../journey/origin.html"><span class="nav-label-reading">ABOUT</span><span class="nav-label-journey">ORIGIN</span></a>
+        <a href="projects.html"><span class="nav-label-reading">PROJECTS</span><span class="nav-label-journey">LABORATORY</span></a>
         <a href="future.html" aria-current="page">FUTURE</a>
         <a href="contact.html">CONTACT</a>
         <button class="mode-switch" type="button" aria-pressed="false">◐ READING</button>
