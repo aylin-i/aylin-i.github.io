@@ -1,10 +1,58 @@
 (() => {
   let activeTrip = null;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const playedCameos = new Set();
+  const cameoTypes = new Set(["shadow", "redlight", "glitch", "silhouette"]);
 
-  // Hook for future CHRONOS-9 cameos; intentionally inert for now.
-  function playCameo(type) {
-    void type;
+  // Session storage keeps each destination cameo to one appearance per tab visit.
+  function reserveCameo(type) {
+    if (!cameoTypes.has(type) || playedCameos.has(type)) return false;
+    const key = `chronos9-cameo-${type}`;
+    try {
+      if (window.sessionStorage.getItem(key) === "true") {
+        playedCameos.add(type);
+        return false;
+      }
+      window.sessionStorage.setItem(key, "true");
+    } catch (error) {
+      console.warn("Could not save the CHRONOS-9 cameo state.", error);
+    }
+    playedCameos.add(type);
+    return true;
+  }
+
+  function playCameo(type, context) {
+    if (!reserveCameo(type) || context.motionReduced) return false;
+
+    const { overlay, status, label, later, timing } = context;
+    const presence = overlay.querySelector(".chronos-presence");
+    const redlight = overlay.querySelector(".chronos-redlight");
+    const baseStatus = `IN TRANSIT · ${label}`;
+    const cue = timing.depart + Math.round(timing.travel * (type === "silhouette" ? 0.1 : 0.25));
+    const durations = {
+      shadow: 620,
+      redlight: 520,
+      glitch: 400,
+      silhouette: 760
+    };
+
+    later(() => {
+      if (type === "shadow" || type === "silhouette") {
+        presence.classList.add(`is-${type}`);
+        later(() => presence.classList.remove(`is-${type}`), durations[type]);
+      } else if (type === "redlight") {
+        redlight.classList.add("is-visible");
+        later(() => redlight.classList.remove("is-visible"), durations.redlight);
+      } else if (type === "glitch") {
+        status.textContent = "UNKNOWN SIGNAL DETECTED";
+        overlay.classList.add("is-glitch");
+        later(() => {
+          status.textContent = baseStatus;
+          overlay.classList.remove("is-glitch");
+        }, durations.glitch);
+      }
+    }, cue);
+    return true;
   }
 
   function travel(options = {}) {
@@ -14,11 +62,11 @@
       ? options.variant
       : "past";
     const reverse = options.reverse === true;
+    const onEncounter = typeof options.onEncounter === "function" ? options.onEncounter : null;
+    const locksTransitSkip = Boolean(onEncounter);
     const label = typeof options.label === "string" && options.label
       ? options.label
       : "DESTINATION";
-    const cameo = options.cameo;
-    if (cameo) playCameo(cameo);
 
     const timing = variant === "short"
       ? { depart: 200, travel: 620, arrive: 200, fade: 80 }
@@ -33,6 +81,7 @@
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", "Time travel in progress");
+    overlay.tabIndex = -1;
     overlay.innerHTML = `
       <div class="time-machine-wall">
         <div class="time-machine-header">
@@ -45,6 +94,15 @@
           <i class="porthole-rivet"></i>
           <i class="porthole-rivet"></i>
           <div class="porthole-glass">
+            <div class="chronos-presence" aria-hidden="true">
+              <svg viewBox="0 0 200 200" focusable="false">
+                <path d="M25 181 34 145 56 128 53 99 59 69 77 48 99 38 122 44 143 64 150 94 143 126 165 145 175 181Z" />
+                <path d="m57 122 18 12 25-8 26 9 18-12M65 70l-17 18 7 28m80-47 16 19-8 27M76 48l-8-17 20 9m34 4 9-17-21 7" />
+                <path d="m82 130-8 21h16l10-17m18-4 9 21h-16l-11-17" />
+              </svg>
+              <span class="chronos-eye"></span>
+            </div>
+            <span class="chronos-redlight" aria-hidden="true"></span>
             <div class="streak-field"></div>
           </div>
         </div>
@@ -52,9 +110,23 @@
           <p class="travel-status" aria-live="polite"></p>
           <div class="analog-gauge" aria-hidden="true"><span class="gauge-needle"></span></div>
         </div>
+        <section class="chronos-ending" aria-labelledby="chronos-log-title" hidden>
+          <div class="chronos-log-panel">
+            <h2 id="chronos-log-title">CHRONOS-9 · LOG</h2>
+            <p>CHRONOS-9: I HAVE FOLLOWED YOU THROUGH EVERY ERA.</p>
+            <p>THIS MACHINE IS MINE.</p>
+            <p>INITIATING TAKEOVER.</p>
+            <p>CORE DESTROYED · CONTROL RESTORED</p>
+          </div>
+          <p class="chronos-ending-message" hidden>THE FUTURE IS STILL UNWRITTEN.</p>
+          <button class="chronos-continue-button" type="button" hidden>CONTINUE TO THE FUTURE →</button>
+        </section>
       </div>
     `;
-    overlay.querySelector(".travel-status").textContent = `IN TRANSIT · ${label}`;
+    const status = overlay.querySelector(".travel-status");
+    const skipButton = overlay.querySelector(".time-machine-skip");
+    status.textContent = `IN TRANSIT · ${label}`;
+    skipButton.hidden = locksTransitSkip;
 
     // Keep a lightweight pool of independently animated streaks in either direction.
     if (!motionReduced) {
@@ -84,12 +156,22 @@
       }
     }
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       let completed = false;
       const timers = [];
-      const skip = () => finish();
+      const skip = () => {
+        if (!locksTransitSkip) finish();
+      };
 
-      function finish() {
+      function later(callback, delay) {
+        const timer = window.setTimeout(() => {
+          if (!completed) callback();
+        }, delay);
+        timers.push(timer);
+        return timer;
+      }
+
+      function finish(error) {
         if (completed) return;
         completed = true;
         timers.forEach((timer) => window.clearTimeout(timer));
@@ -102,49 +184,87 @@
             activeTrip = null;
             if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
           }
-          resolve();
+          if (error) reject(error);
+          else resolve({ cameoPlayed });
         }, motionReduced ? 150 : timing.fade);
       }
 
       function handleKeydown(event) {
         if (event.key === "Tab") {
           event.preventDefault();
-          overlay.querySelector(".time-machine-skip").focus({ preventScroll: true });
+          if (locksTransitSkip) overlay.focus({ preventScroll: true });
+          else skipButton.focus({ preventScroll: true });
           return;
         }
 
         if ([" ", "Spacebar", "Enter", "Escape"].includes(event.key)) {
           event.preventDefault();
           event.stopPropagation();
-          skip();
+          if (!locksTransitSkip) skip();
         }
       }
 
+      function beginTakeover() {
+        // Keep the machine overlay alive until the encounter callback resolves.
+        overlay.classList.add("is-chronos-takeover");
+        overlay.querySelector(".chronos-presence").classList.add("is-final");
+        status.textContent = "CHRONOS-9: I HAVE FOLLOWED YOU THROUGH EVERY ERA.";
+        later(() => {
+          status.textContent = "THIS MACHINE IS MINE.";
+        }, 1150);
+        later(() => {
+          status.textContent = "INITIATING TAKEOVER.";
+        }, 2300);
+        later(() => {
+          document.removeEventListener("keydown", handleKeydown, true);
+          Promise.resolve()
+            .then(() => onEncounter({ overlay, status }))
+            .then(() => finish())
+            .catch((error) => finish(error));
+        }, 3350);
+      }
+
+      // CHRONOS-9 never appears on reverse journeys or after the future arrival.
+      const cameoPlayed = !reverse && variant !== "future" && playCameo(options.cameo, {
+        overlay,
+        status,
+        label,
+        timing,
+        motionReduced,
+        later
+      });
       const trip = { overlay, skip };
       activeTrip = trip;
-      overlay.addEventListener("click", skip);
+      if (!locksTransitSkip) overlay.addEventListener("click", skip);
       document.addEventListener("keydown", handleKeydown, true);
       document.body.append(overlay);
       window.requestAnimationFrame(() => {
         overlay.classList.add("is-visible");
         if (!motionReduced) overlay.classList.add("phase-depart");
-        overlay.querySelector(".time-machine-skip").focus({ preventScroll: true });
+        if (locksTransitSkip) overlay.focus({ preventScroll: true });
+        else skipButton.focus({ preventScroll: true });
       });
 
       if (motionReduced) {
-        timers.push(window.setTimeout(finish, 150));
+        later(locksTransitSkip ? beginTakeover : finish, 150);
         return;
       }
 
-      timers.push(window.setTimeout(() => {
+      later(() => {
         overlay.classList.remove("phase-depart");
         overlay.classList.add("phase-travel");
-      }, timing.depart));
-      timers.push(window.setTimeout(() => {
+      }, timing.depart);
+      later(() => {
+        if (locksTransitSkip) {
+          beginTakeover();
+          return;
+        }
         overlay.classList.remove("phase-travel");
         overlay.classList.add("phase-arrive");
-      }, timing.depart + timing.travel));
-      timers.push(window.setTimeout(finish, timing.depart + timing.travel + timing.arrive));
+      }, timing.depart + timing.travel);
+      if (!locksTransitSkip) {
+        later(finish, timing.depart + timing.travel + timing.arrive);
+      }
     });
   }
 

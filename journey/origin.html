@@ -22,10 +22,12 @@
     <link rel="stylesheet" href="../css/journey/time-machine.css">
     <link rel="stylesheet" href="../css/journey/origin.css">
     <link rel="stylesheet" href="../css/journey/cinema.css">
+    <link rel="stylesheet" href="../css/games/arcade-duel.css">
     <script src="../js/main.js" defer></script>
     <script src="../js/journey/time-machine.js" defer></script>
     <script src="../js/journey/cinema-data.js" defer></script>
     <script src="../js/journey/cinema.js" defer></script>
+    <script src="../js/games/arcade-duel.js" defer></script>
     <script src="../js/journey/origin.js" defer></script>
   </head>
   <body>
@@ -282,7 +284,7 @@
             <div class="space-zone-content">
               <h2 class="interest-zone-title" id="interest-space-title">SPACE &amp; AEROSPACE</h2>
               <p>Space is one of the reasons I chose Electrical and Electronics Engineering. My long-term ambition is to work in aerospace engineering — a direction, not a destination yet.</p>
-              <a class="future-coordinates" href="../pages/future.html">→ FUTURE COORDINATES</a>
+              <a class="future-coordinates" href="../pages/future.html">→ My future plans</a>
               <div class="scene-actions">
                 <button class="scene-back-action" type="button" data-back-sector="2">← BACK</button>
                 <button class="scene-action" type="button" data-travel-future>TRAVEL TO THE FUTURE →</button>
@@ -308,6 +310,49 @@
           <div class="record-viewer-copy" id="record-viewer-copy"></div>
         </div>
       </div>
+    </dialog>
+
+    <dialog class="chronos-duel-dialog" id="chronos-duel-dialog" aria-labelledby="chronos-duel-title">
+      <section class="arcade-panel chronos-duel-panel" id="arcade-panel" hidden>
+        <h2 id="chronos-duel-title">CHRONOS-9 · FINAL DUEL</h2>
+        <div class="duel-meters">
+          <div class="duel-meter core-meter">
+            <div class="duel-meter-label">
+              <span>CHRONOS-9 CORE</span>
+              <output id="duel-core-value">100%</output>
+            </div>
+            <div class="duel-meter-track" id="duel-core-track" role="progressbar" aria-label="CHRONOS-9 Core" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <span class="duel-meter-fill" id="duel-core-fill"></span>
+            </div>
+          </div>
+          <div class="duel-meter corruption-meter">
+            <div class="duel-meter-label">
+              <span>ARCHIVE CORRUPTION</span>
+              <output id="duel-corruption-value">0%</output>
+            </div>
+            <div class="duel-meter-track" id="duel-corruption-track" role="progressbar" aria-label="Archive Corruption" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="duel-meter-fill" id="duel-corruption-fill"></span>
+            </div>
+          </div>
+        </div>
+        <div class="arcade-bezel">
+          <canvas id="arcade-canvas" width="640" height="400" role="img" aria-label="Arcade duel: move left or right and fire at the CHRONOS-9 core"></canvas>
+          <div class="arcade-overlay" id="arcade-overlay">
+            <p id="arcade-overlay-message" role="status" aria-live="polite"></p>
+            <button class="arcade-action" id="arcade-start" type="button">START DUEL</button>
+            <button class="arcade-action" id="arcade-retry" type="button" hidden>RETRY</button>
+          </div>
+        </div>
+        <div class="arcade-controls">
+          <p class="arcade-controls-hint">ARROWS / A-D · MOVE · SPACE · FIRE</p>
+          <div class="arcade-touch-controls" aria-label="Touch controls">
+            <button type="button" data-control="left" aria-label="Move left">◀</button>
+            <button type="button" data-control="right" aria-label="Move right">▶</button>
+            <button type="button" data-control="fire" aria-label="Fire">FIRE</button>
+          </div>
+          <button class="arcade-action skip-duel" id="arcade-skip" type="button">SKIP DUEL</button>
+        </div>
+      </section>
     </dialog>
 
     <footer class="site-footer">

@@ -12,6 +12,8 @@
   const viewerGallery = document.querySelector("#record-gallery");
   const viewerCopy = document.querySelector("#record-viewer-copy");
   const viewerClose = recordViewer.querySelector(".record-viewer-close");
+  const chronosDuelDialog = document.querySelector("#chronos-duel-dialog");
+  const chronosDuelStart = document.querySelector("#arcade-start");
   const skillsStatus = document.querySelector("#skills-status");
   const artStudioImage = document.querySelector("#art-studio-image");
   const artStudioPlaceholder = document.querySelector("#art-studio-placeholder");
@@ -386,7 +388,7 @@
     viewerClose.focus();
   }
 
-  function startSkillsScan(scene) {
+  function startSkillsScan(scene, interrupted = false) {
     if (skillsScanTimer) window.clearTimeout(skillsScanTimer);
     scene.classList.remove("is-scanning", "modules-revealing");
 
@@ -401,10 +403,76 @@
     scene.classList.add("is-scanning");
     skillsScanTimer = window.setTimeout(() => {
       scene.classList.remove("is-scanning");
+      if (interrupted) {
+        skillsStatus.textContent = "SCAN INTERRUPTED… RESUMING";
+        skillsScanTimer = window.setTimeout(() => {
+          skillsStatus.textContent = "CAPABILITIES IDENTIFIED: 6";
+          scene.classList.add("modules-revealing");
+          skillsScanTimer = 0;
+        }, 500);
+        return;
+      }
       skillsStatus.textContent = "CAPABILITIES IDENTIFIED: 6";
       scene.classList.add("modules-revealing");
       skillsScanTimer = 0;
     }, 1200);
+  }
+
+  function isDuelCompleted() {
+    try {
+      return window.sessionStorage.getItem("timeArchiveDuelCompleted") === "true";
+    } catch (error) {
+      console.warn("Could not read the CHRONOS-9 duel state.", error);
+      return false;
+    }
+  }
+
+  async function runChronosFinale({ overlay, status }) {
+    // The arcade module owns the duel; this callback advances the Journey ending.
+    const ending = overlay.querySelector(".chronos-ending");
+    const endingMessage = ending.querySelector(".chronos-ending-message");
+    const continueButton = ending.querySelector(".chronos-continue-button");
+    let completed = false;
+
+    await new Promise((resolve, reject) => {
+      const onCancel = (event) => event.preventDefault();
+      const completeDuel = () => {
+        if (completed) return;
+        completed = true;
+        try {
+          window.sessionStorage.setItem("timeArchiveDuelCompleted", "true");
+        } catch (error) {
+          console.warn("Could not save the CHRONOS-9 duel state.", error);
+        }
+        chronosDuelDialog.removeEventListener("cancel", onCancel);
+        if (chronosDuelDialog.open) chronosDuelDialog.close();
+        status.textContent = "CORE DESTROYED · CONTROL RESTORED";
+        ending.hidden = false;
+        overlay.classList.add("is-chronos-ending");
+        if (!reducedMotion.matches) ending.classList.add("is-dissolving");
+        continueButton.addEventListener("click", resolve, { once: true });
+
+        window.setTimeout(() => {
+          endingMessage.hidden = false;
+          continueButton.hidden = false;
+          continueButton.focus({ preventScroll: true });
+        }, reducedMotion.matches ? 0 : 2000);
+      };
+
+      chronosDuelDialog.addEventListener("cancel", onCancel);
+      try {
+        chronosDuelDialog.showModal();
+        window.ArcadeDuel.start({
+          onWin: completeDuel,
+          onSkip: completeDuel
+        });
+        chronosDuelStart.focus({ preventScroll: true });
+      } catch (error) {
+        chronosDuelDialog.removeEventListener("cancel", onCancel);
+        if (chronosDuelDialog.open) chronosDuelDialog.close();
+        reject(error);
+      }
+    });
   }
 
   function sectorIndexFromHash(hash = window.location.hash) {
@@ -429,7 +497,7 @@
     if (opener) openRecord(records[index], opener);
   }
 
-  function showScene(index, focusHeading = true) {
+  function showScene(index, focusHeading = true, scanInterrupted = false) {
     if (currentSector === 2 && index !== 2 && skillsScanTimer) {
       window.clearTimeout(skillsScanTimer);
       skillsScanTimer = 0;
@@ -467,7 +535,7 @@
       });
       scene.scrollTop = 0;
     } else if (index === 2) {
-      startSkillsScan(scene);
+      startSkillsScan(scene, scanInterrupted);
     }
 
     if (focusHeading) {
@@ -487,17 +555,20 @@
     const reverse = typeof options.reverse === "boolean"
       ? options.reverse
       : index < currentSector;
+    const cameoBySector = ["shadow", "redlight", "glitch", "silhouette"];
+    const cameo = index > currentSector ? cameoBySector[index] : undefined;
     const shouldPushHistory = options.pushHistory !== false;
     transitionActive = true;
     journeyExperience.setAttribute("aria-busy", "true");
     if (currentSector === 3) window.Cinema.setActive(false);
     try {
-      await window.TimeMachine.travel({
+      const tripResult = await window.TimeMachine.travel({
         variant: "short",
         label: `SECTOR ${String(index + 1).padStart(2, "0")}`,
-        reverse
+        reverse,
+        cameo
       });
-      showScene(index);
+      showScene(index, true, index === 2 && tripResult?.cameoPlayed === true);
       if (shouldPushHistory && pendingPopstate === null) {
         window.history.pushState(
           { journeySector: index },
@@ -529,7 +600,9 @@
     transitionActive = true;
     journeyExperience.setAttribute("aria-busy", "true");
     try {
-      await window.TimeMachine.travel({ variant: "future", label: "FUTURE" });
+      const travelOptions = { variant: "future", label: "FUTURE" };
+      if (!isDuelCompleted()) travelOptions.onEncounter = runChronosFinale;
+      await window.TimeMachine.travel(travelOptions);
       window.location.assign("../pages/future.html");
     } finally {
       transitionActive = false;
@@ -561,7 +634,11 @@
     }
     window.location.assign("../index.html");
   });
-  document.querySelector("[data-travel-future]").addEventListener("click", travelToFuture);
+  document.querySelector("[data-travel-future]").addEventListener("click", () => {
+    travelToFuture().catch((error) => {
+      console.error("Could not complete the Future transition.", error);
+    });
+  });
   document.querySelectorAll("[data-open-record]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
@@ -603,7 +680,7 @@
     if (isDeparture) {
       transitionActive = true;
       journeyExperience.setAttribute("aria-busy", "true");
-      await window.TimeMachine.travel({ variant: "past", label: "ORIGIN" });
+      await window.TimeMachine.travel({ variant: "past", label: "ORIGIN", cameo: "shadow" });
       transitionActive = false;
       journeyExperience.removeAttribute("aria-busy");
       initialSector = 0;

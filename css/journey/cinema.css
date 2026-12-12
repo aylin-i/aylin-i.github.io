@@ -1,6 +1,7 @@
 /* Sector 04 blends a generated cinema, a bright studio, and a deep-space zone. */
 .env-interests {
   isolation: isolate;
+  --interest-scene-gutter: clamp(24px, 5vw, 52px);
   display: grid;
   height: calc(100vh - 175px);
   height: calc(100svh - 175px);
@@ -10,7 +11,7 @@
   justify-items: stretch;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: clamp(24px, 5vw, 52px);
+  padding: var(--interest-scene-gutter);
   scroll-behavior: smooth;
   scroll-padding-block: 24px;
   border-color: rgb(177 139 80 / 48%);
@@ -37,6 +38,9 @@
   overflow: visible;
   border-radius: 4px;
   background: linear-gradient(180deg, #09080c 0%, #171115 30%, #f8f7f3 51%, #09101c 73%, #03050b 100%);
+  width: calc(100% + var(--interest-scene-gutter) + var(--interest-scene-gutter));
+  max-width: none;
+  margin-inline: calc(0px - var(--interest-scene-gutter));
 }
 
 .interest-zone {
@@ -161,7 +165,7 @@
 }
 
 .cinema-screen-frame {
-  width: min(850px, 100%);
+  width: min(760px, 100%);
   margin-inline: auto;
   padding: clamp(5px, 1vw, 10px);
   border: 1px solid rgb(200 154 97 / 76%);
@@ -1075,6 +1079,7 @@
 
 @media (max-width: 600px) {
   .env-interests {
+    --interest-scene-gutter: 12px;
     height: calc(100vh - 148px);
     height: calc(100svh - 148px);
     min-height: calc(100vh - 148px);

@@ -154,6 +154,88 @@
   box-shadow: inset 0 0 28px rgb(0 0 0 / 88%);
 }
 
+.chronos-presence,
+.chronos-redlight {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.chronos-presence {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateX(-125%) scale(0.58);
+}
+
+.chronos-presence svg {
+  width: 78%;
+  height: 88%;
+  overflow: visible;
+  fill: #080a0f;
+  stroke: #1d222b;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.chronos-eye {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #21090d;
+  border-radius: 50%;
+  background: var(--color-warning-red);
+  box-shadow: 0 0 7px 2px rgb(184 60 60 / 52%);
+  transform: translate(-50%, -50%);
+}
+
+.chronos-eye::after {
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+  background: #10090d;
+  content: "";
+}
+
+.chronos-presence.is-shadow {
+  animation: chronos-shadow-pass 620ms ease-in-out both;
+}
+
+.chronos-presence.is-silhouette {
+  animation: chronos-silhouette-follow 760ms ease-out both;
+}
+
+.chronos-presence.is-final {
+  z-index: 3;
+  opacity: 1;
+  transform: scale(1.38);
+}
+
+.chronos-presence.is-final .chronos-eye {
+  width: 86%;
+  height: 86%;
+  border-width: clamp(7px, 2vmin, 18px);
+  box-shadow: 0 0 38px 16px rgb(184 60 60 / 62%);
+}
+
+.chronos-redlight {
+  top: 37%;
+  left: 72%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-warning-red);
+  box-shadow: 0 0 8px 3px rgb(184 60 60 / 55%);
+  opacity: 0;
+}
+
+.chronos-redlight.is-visible {
+  animation: chronos-redlight-hold 520ms ease-in-out both;
+}
+
 .porthole-glass::before,
 .porthole-glass::after {
   position: absolute;
@@ -175,9 +257,140 @@
 
 .streak-field {
   position: absolute;
+  z-index: 2;
   inset: 0;
   overflow: hidden;
   opacity: 0;
+}
+
+.time-machine-overlay.is-glitch .porthole-glass {
+  filter: drop-shadow(2px 0 rgb(184 60 60 / 38%)) drop-shadow(-2px 0 rgb(98 206 210 / 32%));
+  transform: translateX(1px);
+}
+
+.time-machine-overlay.is-glitch .travel-status {
+  animation: chronos-status-glitch 400ms steps(2, end);
+}
+
+.time-machine-overlay.is-chronos-takeover .time-machine-wall {
+  animation: chronos-stop-shudder 620ms steps(2, end) both;
+}
+
+.time-machine-overlay.is-chronos-takeover .light-streak {
+  animation-play-state: paused !important;
+}
+
+.time-machine-overlay.is-chronos-takeover .porthole-glass {
+  background:
+    radial-gradient(circle at center, rgb(184 60 60 / 28%), transparent 58%),
+    #10090d;
+  box-shadow:
+    inset 0 0 72px rgb(184 60 60 / 22%),
+    inset 0 0 28px rgb(0 0 0 / 88%);
+  transition: background 500ms ease, box-shadow 500ms ease;
+}
+
+.time-machine-overlay.is-chronos-ending .porthole-rim {
+  opacity: 0.18;
+  transition: opacity 800ms ease;
+}
+
+.chronos-ending[hidden] {
+  display: none;
+}
+
+.chronos-ending {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vh, 26px);
+  padding: clamp(24px, 6vw, 72px);
+  background: radial-gradient(ellipse at 50% 45%, rgb(8 10 14 / 90%), rgb(3 5 9 / 96%));
+}
+
+.chronos-log-panel {
+  position: relative;
+  width: min(560px, 100%);
+  overflow: hidden;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--color-warning-red);
+  background: #090a0e;
+  box-shadow: 0 0 12px rgb(184 60 60 / 19%), inset 0 0 18px rgb(184 60 60 / 7%);
+  color: var(--color-warning-red);
+  font: clamp(0.9rem, 2vw, 1.15rem)/1.35 var(--font-crt);
+  text-align: left;
+}
+
+.chronos-log-panel h2 {
+  margin: 0 0 10px;
+  font: 1.35em/1.1 var(--font-crt);
+  letter-spacing: 0.06em;
+}
+
+.chronos-log-panel p {
+  margin: 5px 0 0;
+}
+
+.chronos-ending.is-dissolving .chronos-log-panel {
+  animation: chronos-log-grey 2s ease-out both;
+}
+
+.chronos-ending.is-dissolving .chronos-log-panel::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0;
+  border-top: 1px solid #ed5a55;
+  background: linear-gradient(180deg, rgb(9 10 14 / 94%), #090a0e);
+  box-shadow: 0 -1px 7px rgb(237 90 85 / 44%);
+  content: "";
+  pointer-events: none;
+  animation: chronos-log-dissolve 2s ease-in forwards;
+}
+
+.chronos-ending-message {
+  margin: 0;
+  color: var(--color-cream);
+  font: clamp(1.1rem, 2.8vw, 1.55rem) var(--font-crt);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.chronos-ending-message[hidden] {
+  display: none;
+}
+
+.chronos-continue-button {
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid rgb(177 139 80 / 82%);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #17363b, #0b2028);
+  color: var(--color-cream);
+  font: 1.15rem var(--font-crt);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.chronos-continue-button[hidden] {
+  display: none;
+}
+
+.chronos-continue-button:hover,
+.chronos-continue-button:focus-visible {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.time-machine-overlay.is-glitch .porthole-rim,
+.time-machine-overlay.is-glitch .porthole-glass,
+.time-machine-overlay.is-glitch .travel-status {
+  will-change: filter, transform, text-shadow;
 }
 
 .variant-past .streak-field,
@@ -323,6 +536,48 @@
   100% { transform: translateY(0); }
 }
 
+@keyframes chronos-stop-shudder {
+  0%, 100% { transform: translate(0, 0); }
+  14% { transform: translate(-9px, 3px); }
+  30% { transform: translate(7px, -4px); }
+  47% { transform: translate(-5px, 2px); }
+  64% { transform: translate(3px, -2px); }
+  82% { transform: translate(-1px, 1px); }
+}
+
+@keyframes chronos-shadow-pass {
+  0% { opacity: 0; transform: translateX(-125%) scale(0.58); }
+  24% { opacity: 0.15; }
+  72% { opacity: 0.13; }
+  100% { opacity: 0; transform: translateX(125%) scale(0.58); }
+}
+
+@keyframes chronos-silhouette-follow {
+  0% { opacity: 0; transform: translate(-6%, 5%) scale(0.55); }
+  22%, 78% { opacity: 0.76; transform: translate(0, 0) scale(0.7); }
+  100% { opacity: 0; transform: translate(4%, -3%) scale(0.72); }
+}
+
+@keyframes chronos-redlight-hold {
+  0%, 100% { opacity: 0; transform: scale(0.55); }
+  18%, 78% { opacity: 0.58; transform: scale(1); }
+}
+
+@keyframes chronos-status-glitch {
+  0%, 100% { text-shadow: none; transform: translateX(0); }
+  35% { text-shadow: 2px 0 rgb(184 60 60 / 58%), -2px 0 rgb(98 206 210 / 50%); transform: translateX(1px); }
+  68% { text-shadow: -2px 0 rgb(184 60 60 / 44%), 2px 0 rgb(98 206 210 / 42%); transform: translateX(-1px); }
+}
+
+@keyframes chronos-log-dissolve {
+  to { height: 100%; }
+}
+
+@keyframes chronos-log-grey {
+  0%, 55% { border-color: #b83c3c; color: #b83c3c; box-shadow: 0 0 12px rgb(184 60 60 / 19%), inset 0 0 18px rgb(184 60 60 / 7%); }
+  100% { border-color: #777b82; color: #9da1a7; box-shadow: 0 0 4px rgb(150 155 164 / 10%); }
+}
+
 @keyframes porthole-streak-left {
   0% { transform: translateX(0); opacity: 0; }
   12% { opacity: var(--streak-brightness); }
@@ -368,6 +623,16 @@
     font-size: 1.05rem;
   }
 
+  .chronos-ending {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .chronos-log-panel {
+    padding: 14px;
+    font-size: 0.88rem;
+  }
+
   .analog-gauge {
     width: 48px;
     height: 48px;
@@ -397,5 +662,31 @@
 
   .streak-field {
     display: none;
+  }
+
+  .chronos-presence.is-shadow,
+  .chronos-presence.is-silhouette,
+  .chronos-redlight.is-visible {
+    animation: none !important;
+  }
+
+  .time-machine-overlay.is-glitch .porthole-glass,
+  .time-machine-overlay.is-glitch .travel-status {
+    filter: none;
+    text-shadow: none;
+    transform: none;
+  }
+
+  .time-machine-overlay.is-chronos-takeover .time-machine-wall {
+    animation: none !important;
+  }
+
+  .time-machine-overlay.is-chronos-ending .porthole-rim {
+    opacity: 0.18;
+  }
+
+  .chronos-ending.is-dissolving .chronos-log-panel,
+  .chronos-ending.is-dissolving .chronos-log-panel::after {
+    animation: none !important;
   }
 }
