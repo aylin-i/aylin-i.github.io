@@ -1,5 +1,6 @@
 (() => {
   const scenes = Array.from(document.querySelectorAll(".journey-experience .scene"));
+  const interestZones = Array.from(document.querySelectorAll("#sector-4 [data-interest-zone]"));
   const sectorButtons = Array.from(document.querySelectorAll("[data-sector-target]"));
   const journeyExperience = document.querySelector("#journey-experience");
   const locationLabel = document.querySelector("#journey-location");
@@ -12,7 +13,10 @@
   const viewerCopy = document.querySelector("#record-viewer-copy");
   const viewerClose = recordViewer.querySelector(".record-viewer-close");
   const skillsStatus = document.querySelector("#skills-status");
+  const artStudioImage = document.querySelector("#art-studio-image");
+  const artStudioPlaceholder = document.querySelector("#art-studio-placeholder");
   const sectorNames = ["ORIGINS", "ACADEMIC DATABASE", "SKILLS", "INTERESTS"];
+  const interestNames = ["CINEMA", "ART", "SPACE"];
   // Academic records are kept separate from their accessible DOM rendering.
   const records = [
     {
@@ -95,7 +99,9 @@
   const decryptWidgets = new Set();
   const finalDigits = ["2", "9", "3"];
   let currentSector = 0;
+  let currentInterest = 0;
   let transitionActive = false;
+  let pendingPopstate = null;
   let recordOpener = null;
   let decryptStarted = false;
   let decryptFinished = false;
@@ -103,10 +109,14 @@
   let currentDigits = ["—", "—", "—"];
   let decryptInterval = 0;
   let skillsScanTimer = 0;
+  const interestRatios = new Map(interestZones.map((zone) => [zone, 0]));
 
   function updateHud() {
     const sectorNumber = String(currentSector + 1).padStart(2, "0");
-    locationLabel.textContent = `DESTINATION: ORIGIN · SECTOR ${sectorNumber} / 04 · ${sectorNames[currentSector]}`;
+    const sectorName = currentSector === 3
+      ? `${sectorNames[currentSector]} · ${interestNames[currentInterest]}`
+      : sectorNames[currentSector];
+    locationLabel.textContent = `DESTINATION: ORIGIN · SECTOR ${sectorNumber} / 04 · ${sectorName}`;
 
     sectorButtons.forEach((button, index) => {
       if (index === currentSector) {
@@ -116,6 +126,36 @@
       }
     });
   }
+
+  artStudioImage.addEventListener("error", () => {
+    artStudioImage.hidden = true;
+    artStudioPlaceholder.hidden = false;
+  });
+
+  const interestObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+      interestRatios.set(entry.target, ratio);
+      if (ratio > 0) entry.target.classList.add("has-entered");
+    });
+
+    if (currentSector !== 3) return;
+
+    const activeZone = interestZones.reduce((best, zone, index) => (
+      interestRatios.get(zone) > best.ratio
+        ? { index, ratio: interestRatios.get(zone) }
+        : best
+    ), { index: currentInterest, ratio: 0 });
+
+    if (activeZone.ratio > 0 && activeZone.index !== currentInterest) {
+      currentInterest = activeZone.index;
+      updateHud();
+    }
+  }, {
+    root: scenes[3],
+    threshold: [0, 0.1, 0.25, 0.5, 0.75]
+  });
+  interestZones.forEach((zone) => interestObserver.observe(zone));
 
   function createImageSlot(image, className, loading = "lazy", viewerImage = false) {
     const slot = document.createElement("div");
@@ -367,6 +407,20 @@
     }, 1200);
   }
 
+  function sectorIndexFromHash(hash = window.location.hash) {
+    if (hash === "#depart") return 0;
+    const match = /^#sector-([1-4])$/.exec(hash);
+    return match ? Number(match[1]) - 1 : null;
+  }
+
+  function replaceSectorHistory(index) {
+    window.history.replaceState(
+      { journeySector: index },
+      "",
+      `#sector-${index + 1}`
+    );
+  }
+
   async function openAcademicRecord(index) {
     if (transitionActive || !records[index]) return;
     if (currentSector !== 1) await goToSector(1);
@@ -393,7 +447,12 @@
     });
 
     currentSector = index;
+    if (index === 3) {
+      scenes[3].scrollTop = 0;
+      currentInterest = 0;
+    }
     updateHud();
+    window.Cinema.setActive(index === 3);
 
     const scene = scenes[index];
     if (index === 0) {
@@ -416,7 +475,7 @@
     }
   }
 
-  async function goToSector(index) {
+  async function goToSector(index, options = {}) {
     if (
       !Number.isInteger(index)
       || transitionActive
@@ -425,17 +484,42 @@
       || index >= scenes.length
     ) return;
 
+    const reverse = typeof options.reverse === "boolean"
+      ? options.reverse
+      : index < currentSector;
+    const shouldPushHistory = options.pushHistory !== false;
     transitionActive = true;
     journeyExperience.setAttribute("aria-busy", "true");
+    if (currentSector === 3) window.Cinema.setActive(false);
     try {
       await window.TimeMachine.travel({
         variant: "short",
-        label: `SECTOR ${String(index + 1).padStart(2, "0")}`
+        label: `SECTOR ${String(index + 1).padStart(2, "0")}`,
+        reverse
       });
       showScene(index);
+      if (shouldPushHistory && pendingPopstate === null) {
+        window.history.pushState(
+          { journeySector: index },
+          "",
+          `#sector-${index + 1}`
+        );
+      }
     } finally {
+      if (currentSector === 3) window.Cinema.setActive(true);
       transitionActive = false;
       journeyExperience.removeAttribute("aria-busy");
+
+      if (pendingPopstate !== null) {
+        const target = pendingPopstate;
+        pendingPopstate = null;
+        if (target !== currentSector) {
+          goToSector(target, {
+            pushHistory: false,
+            reverse: target < currentSector
+          });
+        }
+      }
     }
   }
 
@@ -464,7 +548,19 @@
       goToSector(Number(button.dataset.nextSector));
     });
   });
-
+  document.querySelectorAll("[data-back-sector]").forEach((button) => {
+    button.addEventListener("click", () => {
+      goToSector(Number(button.dataset.backSector), { reverse: true });
+    });
+  });
+  document.querySelector("[data-back-mission]").addEventListener("click", () => {
+    try {
+      localStorage.setItem("ta-mode", "journey");
+    } catch (error) {
+      console.warn("Could not save Journey Mode before returning to the mission.", error);
+    }
+    window.location.assign("../index.html");
+  });
   document.querySelector("[data-travel-future]").addEventListener("click", travelToFuture);
   document.querySelectorAll("[data-open-record]").forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -486,17 +582,37 @@
 
   renderTimeline();
 
+  window.addEventListener("popstate", () => {
+    const target = sectorIndexFromHash();
+    if (target === null) return;
+    if (transitionActive) {
+      pendingPopstate = target;
+      return;
+    }
+    if (target !== currentSector) {
+      goToSector(target, {
+        pushHistory: false,
+        reverse: target < currentSector
+      });
+    }
+  });
+
   async function initializeJourney() {
-    if (window.location.hash === "#depart") {
+    const isDeparture = window.location.hash === "#depart";
+    let initialSector = sectorIndexFromHash();
+    if (isDeparture) {
       transitionActive = true;
       journeyExperience.setAttribute("aria-busy", "true");
       await window.TimeMachine.travel({ variant: "past", label: "ORIGIN" });
       transitionActive = false;
       journeyExperience.removeAttribute("aria-busy");
+      initialSector = 0;
     }
 
+    if (initialSector === null) initialSector = 0;
+    replaceSectorHistory(initialSector);
     document.documentElement.classList.remove("is-departing");
-    showScene(0, window.location.hash === "#depart");
+    showScene(initialSector, isDeparture);
   }
 
   initializeJourney();

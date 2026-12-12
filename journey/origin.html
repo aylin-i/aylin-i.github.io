@@ -21,8 +21,11 @@
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/journey/time-machine.css">
     <link rel="stylesheet" href="../css/journey/origin.css">
+    <link rel="stylesheet" href="../css/journey/cinema.css">
     <script src="../js/main.js" defer></script>
     <script src="../js/journey/time-machine.js" defer></script>
+    <script src="../js/journey/cinema-data.js" defer></script>
+    <script src="../js/journey/cinema.js" defer></script>
     <script src="../js/journey/origin.js" defer></script>
   </head>
   <body>
@@ -69,6 +72,7 @@
           <p class="memory-caption">ARCHIVED MEMORY · TÜRKIYE</p>
           <p class="scene-story">Born in Izmir, Türkiye — where I spent my first three years.</p>
           <div class="scene-actions">
+            <button class="scene-back-action" type="button" data-back-mission>← BACK TO MISSION</button>
             <button class="scene-action" type="button" data-next-sector="1">CONTINUE →</button>
           </div>
         </div>
@@ -81,6 +85,7 @@
         <div class="scene-content academic-content">
           <ol class="record-timeline" id="academic-record-list" aria-label="Academic records"></ol>
           <div class="scene-actions">
+            <button class="scene-back-action" type="button" data-back-sector="0">← BACK</button>
             <button class="scene-action" type="button" data-next-sector="2">CONTINUE →</button>
           </div>
         </div>
@@ -159,18 +164,131 @@
           </div>
           <p class="skills-operator-note">Operator note: I prefer to build a strong foundation first, and I'm patient with details.</p>
           <div class="scene-actions">
+            <button class="scene-back-action" type="button" data-back-sector="1">← BACK</button>
             <button class="scene-action" type="button" data-next-sector="3">CONTINUE →</button>
           </div>
         </div>
       </section>
 
-      <section class="scene env-interests" id="sector-4" aria-labelledby="sector-4-title" aria-hidden="true">
+      <section class="scene env-interests" id="sector-4" aria-labelledby="sector-4-title" aria-hidden="true" tabindex="0">
         <header class="scene-heading">
           <h1 class="scene-label" id="sector-4-title" tabindex="-1">SECTOR 04 · INTERESTS</h1>
-          <p class="scene-status">SCENE UNDER CONSTRUCTION</p>
         </header>
-        <div class="scene-actions">
-          <button class="scene-action" type="button" data-travel-future>TRAVEL TO THE FUTURE →</button>
+        <div class="interests-zones">
+          <section class="interest-zone cinema-zone" id="interest-cinema" data-interest-zone="cinema" aria-labelledby="interest-cinema-title">
+            <header class="interest-zone-heading">
+              <h2 class="interest-zone-title" id="interest-cinema-title">CINEMA</h2>
+            </header>
+            <div class="cinema-experience" id="cinema-experience">
+              <p class="cinema-marquee">NOW SHOWING · CINEMA DATABASE</p>
+              <div class="cinema-auditorium">
+                <div class="cinema-screen-frame">
+                  <div class="cinema-screen" id="cinema-screen" role="region" aria-label="Cinema screen" tabindex="0">
+                    <div class="cinema-film-stack" id="cinema-film-stack"></div>
+                  </div>
+                </div>
+                <div class="cinema-seat-rows" id="cinema-seat-rows" aria-hidden="true"></div>
+                <div class="cinema-floor-reflection" aria-hidden="true"></div>
+              </div>
+              <p class="cinema-announcement" id="cinema-announcement" aria-live="polite"></p>
+              <div class="cinema-controls">
+                <div class="cinema-control-row">
+                  <button class="cinema-control" type="button" data-cinema-previous aria-label="Previous film">◀</button>
+                  <button class="cinema-control" type="button" data-cinema-play aria-label="Pause playback" aria-pressed="false">⏸</button>
+                  <button class="cinema-control" type="button" data-cinema-next aria-label="Next film">▶</button>
+                  <span class="cinema-counter" id="cinema-counter">01 / 34</span>
+                  <a class="cinema-trailer" data-cinema-trailer href="https://www.youtube.com/results?search_query=Inception%202010%20official%20trailer" target="_blank" rel="noopener">▶ WATCH TRAILER</a>
+                  <button class="cinema-programme-open" type="button">FULL PROGRAMME (34)</button>
+                </div>
+                <div class="cinema-progress" aria-hidden="true">
+                  <span class="cinema-progress-fill" id="cinema-progress-fill"></span>
+                </div>
+              </div>
+
+              <dialog class="cinema-programme" id="cinema-programme" aria-labelledby="cinema-programme-title">
+                <div class="cinema-programme-panel">
+                  <header class="cinema-programme-header">
+                    <h2 id="cinema-programme-title">FULL PROGRAMME (34)</h2>
+                    <button class="cinema-programme-close" type="button" aria-label="Close full programme">✕</button>
+                  </header>
+                  <div class="cinema-filters" role="group" aria-label="Filter by category">
+                    <button type="button" data-cinema-filter="ALL" aria-pressed="true">ALL</button>
+                    <button type="button" data-cinema-filter="TIME TRAVEL" aria-pressed="false">TIME TRAVEL</button>
+                    <button type="button" data-cinema-filter="AI &amp; MACHINES" aria-pressed="false">AI &amp; MACHINES</button>
+                    <button type="button" data-cinema-filter="SPACE" aria-pressed="false">SPACE</button>
+                    <button type="button" data-cinema-filter="MIND &amp; REALITY" aria-pressed="false">MIND &amp; REALITY</button>
+                    <button type="button" data-cinema-filter="DYSTOPIA" aria-pressed="false">DYSTOPIA</button>
+                    <button type="button" data-cinema-filter="ALIENS" aria-pressed="false">ALIENS</button>
+                    <button type="button" data-cinema-filter="EARTH IN CRISIS" aria-pressed="false">EARTH IN CRISIS</button>
+                    <button type="button" data-cinema-filter="TV SERIES" aria-pressed="false">TV SERIES</button>
+                  </div>
+                  <label class="cinema-sort-label" for="cinema-sort">SORT BY</label>
+                  <select id="cinema-sort" class="cinema-sort">
+                    <option value="title">TITLE</option>
+                    <option value="year">YEAR</option>
+                  </select>
+                  <ol class="cinema-programme-list" id="cinema-programme-list"></ol>
+                </div>
+              </dialog>
+            </div>
+          </section>
+
+          <section class="interest-zone art-zone" id="interest-art" data-interest-zone="art" aria-labelledby="interest-art-title">
+            <figure class="art-photo">
+              <div class="art-photo-frame">
+                <img id="art-studio-image" src="../images/art-studio.jpg" alt="The art studio" loading="lazy">
+                <span class="art-photo-placeholder" id="art-studio-placeholder" role="img" aria-label="PHOTO NOT FOUND · images/art-studio.jpg" hidden>PHOTO NOT FOUND · images/art-studio.jpg</span>
+              </div>
+              <figcaption>In the studio</figcaption>
+            </figure>
+            <div class="art-zone-content">
+              <header class="interest-zone-heading">
+                <h2 class="interest-zone-title" id="interest-art-title">ART</h2>
+              </header>
+              <p class="art-intro">From watercolour, gouache, acrylic and oil as a child to pencil portraits later on.</p>
+            </div>
+            <ul class="art-materials" aria-label="Art materials">
+              <li class="art-material material-watercolour">
+                <span class="material-swatch" aria-hidden="true"></span>
+                <h3>Watercolour</h3>
+                <p>Transparent and unpredictable.</p>
+              </li>
+              <li class="art-material material-gouache">
+                <span class="material-swatch" aria-hidden="true"></span>
+                <h3>Gouache</h3>
+                <p>Flat, matte and bold.</p>
+              </li>
+              <li class="art-material material-acrylic">
+                <span class="material-swatch" aria-hidden="true"></span>
+                <h3>Acrylic</h3>
+                <p>Fast-drying and vivid.</p>
+              </li>
+              <li class="art-material material-oil">
+                <span class="material-swatch" aria-hidden="true"></span>
+                <h3>Oil</h3>
+                <p>Rich texture and depth.</p>
+              </li>
+              <li class="art-material material-pencil">
+                <span class="material-swatch" aria-hidden="true"></span>
+                <h3>Pencil</h3>
+                <p>Where the portraits began.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="interest-zone space-zone" id="interest-space" data-interest-zone="space" aria-labelledby="interest-space-title">
+            <div class="space-star-field" aria-hidden="true"></div>
+            <div class="space-horizon" aria-hidden="true"></div>
+            <div class="space-zone-content">
+              <h2 class="interest-zone-title" id="interest-space-title">SPACE &amp; AEROSPACE</h2>
+              <p>Space is one of the reasons I chose Electrical and Electronics Engineering. My long-term ambition is to work in aerospace engineering — a direction, not a destination yet.</p>
+              <a class="future-coordinates" href="../pages/future.html">→ FUTURE COORDINATES</a>
+              <div class="scene-actions">
+                <button class="scene-back-action" type="button" data-back-sector="2">← BACK</button>
+                <button class="scene-action" type="button" data-travel-future>TRAVEL TO THE FUTURE →</button>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
     </main>

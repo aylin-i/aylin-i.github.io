@@ -194,7 +194,10 @@
 
 .scene-actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 12px;
   margin-top: 25px;
 }
 
@@ -222,6 +225,41 @@
 .scene-action:disabled {
   opacity: 0.55;
   cursor: wait;
+}
+
+.scene-back-action {
+  min-height: 46px;
+  padding: 9px 15px;
+  border: 1px solid rgb(177 139 80 / 42%);
+  border-radius: 3px;
+  background: rgb(8 23 34 / 34%);
+  color: #b8c0c4;
+  font: 1.05rem var(--font-crt);
+  letter-spacing: 0.035em;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease, opacity 150ms ease;
+}
+
+.scene-back-action:hover,
+.scene-back-action:focus-visible {
+  border-color: rgb(177 139 80 / 78%);
+  background: rgb(8 23 34 / 72%);
+  color: var(--color-amber);
+  opacity: 1;
+}
+
+.env-childhood .scene-back-action {
+  border-color: rgb(91 62 37 / 42%);
+  background: rgb(255 246 225 / 42%);
+  color: #694c35;
+}
+
+.env-childhood .scene-back-action:hover,
+.env-childhood .scene-back-action:focus-visible {
+  border-color: #77512f;
+  background: rgb(255 246 225 / 75%);
+  color: #422d1e;
 }
 
 /* Sector 02: a quiet, grid-lined archive. */

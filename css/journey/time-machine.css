@@ -198,6 +198,11 @@
   opacity: var(--streak-brightness);
 }
 
+.time-machine-overlay.is-reverse.variant-past .light-streak,
+.time-machine-overlay.is-reverse.variant-short .light-streak {
+  left: -10%;
+}
+
 .light-streak-outward {
   top: 50%;
   left: 50%;
@@ -219,6 +224,11 @@
 .phase-travel.variant-past .light-streak,
 .phase-travel.variant-short .light-streak {
   animation: porthole-streak-left var(--streak-duration) linear var(--streak-delay) infinite;
+}
+
+.time-machine-overlay.is-reverse.phase-travel.variant-past .light-streak,
+.time-machine-overlay.is-reverse.phase-travel.variant-short .light-streak {
+  animation-name: porthole-streak-right;
 }
 
 .phase-travel.variant-future .light-streak-outward {
@@ -318,6 +328,13 @@
   12% { opacity: var(--streak-brightness); }
   82% { opacity: var(--streak-brightness); }
   100% { transform: translateX(calc(-1 * var(--streak-travel))); opacity: 0; }
+}
+
+@keyframes porthole-streak-right {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: var(--streak-brightness); }
+  82% { opacity: var(--streak-brightness); }
+  100% { transform: translateX(var(--streak-travel)); opacity: 0; }
 }
 
 @keyframes porthole-streak-outward {

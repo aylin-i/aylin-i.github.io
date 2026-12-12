@@ -13,6 +13,7 @@
     const variant = ["past", "future", "short"].includes(options.variant)
       ? options.variant
       : "past";
+    const reverse = options.reverse === true;
     const label = typeof options.label === "string" && options.label
       ? options.label
       : "DESTINATION";
@@ -28,7 +29,7 @@
       : null;
 
     const overlay = document.createElement("div");
-    overlay.className = `time-machine-overlay variant-${variant}`;
+    overlay.className = `time-machine-overlay variant-${variant}${reverse ? " is-reverse" : ""}`;
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", "Time travel in progress");
