@@ -2,9 +2,8 @@
   position: fixed;
   z-index: 1000;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 18px;
+  display: block;
+  overflow: hidden;
   background: rgb(2 8 12 / 94%);
   opacity: 0;
   transition: opacity 100ms ease;
@@ -21,21 +20,22 @@
 .time-machine-wall {
   position: relative;
   display: grid;
-  width: min(720px, 100%);
+  width: 100%;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   justify-items: center;
   gap: clamp(14px, 3vh, 24px);
-  padding: clamp(18px, 4vw, 34px);
+  padding: clamp(28px, 5vh, 64px) clamp(24px, 6vw, 80px);
   overflow: hidden;
-  border: 2px solid #80673e;
-  border-radius: 12px;
+  border: 0;
+  border-radius: 0;
   background:
-    linear-gradient(90deg, transparent 0 49.8%, rgb(240 229 206 / 5%) 50%, transparent 50.2%),
-    radial-gradient(ellipse at 50% 25%, rgb(16 52 58 / 75%), transparent 58%),
-    linear-gradient(160deg, #17323a, #081722 72%);
+    radial-gradient(ellipse at 50% 42%, rgb(16 52 58 / 60%), transparent 48%),
+    linear-gradient(145deg, #142e37, #07141e 68%, #102833);
   box-shadow:
-    inset 0 0 0 5px rgb(177 139 80 / 12%),
-    inset 0 16px 30px rgb(0 0 0 / 32%),
-    0 18px 58px rgb(0 0 0 / 54%);
+    inset 0 0 0 1px rgb(177 139 80 / 48%),
+    inset 0 0 0 9px rgb(177 139 80 / 7%),
+    inset 0 16px 54px rgb(0 0 0 / 42%);
   color: var(--color-cream);
   text-align: center;
 }
@@ -43,29 +43,31 @@
 .time-machine-wall::before,
 .time-machine-wall::after {
   position: absolute;
+  z-index: 0;
   pointer-events: none;
   content: "";
 }
 
 .time-machine-wall::before {
-  inset: 11px;
-  border: 1px solid rgb(177 139 80 / 28%);
-  border-radius: 7px;
+  inset: 20px;
+  border: 1px solid rgb(177 139 80 / 22%);
+  border-radius: 5px;
 }
 
 .time-machine-wall::after {
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: linear-gradient(transparent, rgb(177 139 80 / 14%), transparent);
+  inset: 0;
+  background:
+    radial-gradient(circle, #d6bd82 0 2px, #5e4d32 2.5px 4px, transparent 4.5px) 28px 28px / 10px 10px no-repeat,
+    radial-gradient(circle, #d6bd82 0 2px, #5e4d32 2.5px 4px, transparent 4.5px) calc(100% - 38px) 28px / 10px 10px no-repeat,
+    radial-gradient(circle, #d6bd82 0 2px, #5e4d32 2.5px 4px, transparent 4.5px) 28px calc(100% - 38px) / 10px 10px no-repeat,
+    radial-gradient(circle, #d6bd82 0 2px, #5e4d32 2.5px 4px, transparent 4.5px) calc(100% - 38px) calc(100% - 38px) / 10px 10px no-repeat;
 }
 
 .time-machine-header {
   position: relative;
   z-index: 1;
   display: flex;
-  width: 100%;
+  width: min(1440px, 100%);
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -93,11 +95,12 @@
 
 .porthole-rim {
   position: relative;
+  z-index: 1;
   display: grid;
-  width: clamp(230px, 52vw, 370px);
+  width: min(60vmin, 700px);
   aspect-ratio: 1;
   place-items: center;
-  padding: 13px;
+  padding: clamp(10px, 1.5vmin, 18px);
   border: 8px solid #80673e;
   border-radius: 50%;
   background: linear-gradient(145deg, #e0c17e, #8b6c3e 25%, #c3a064 54%, #5f4b31);
@@ -172,24 +175,30 @@
 
 .streak-field {
   position: absolute;
-  inset: -35%;
+  inset: 0;
+  overflow: hidden;
   opacity: 0;
 }
 
 .variant-past .streak-field,
 .variant-short .streak-field {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 24px,
-      rgb(255 189 89 / 12%) 25px,
-      rgb(255 226 175 / 78%) 27px,
-      transparent 30px 51px
-    );
+  background: radial-gradient(ellipse at 50% 50%, rgb(19 44 48 / 25%), transparent 70%);
+}
+
+.light-streak {
+  position: absolute;
+  top: var(--streak-top);
+  left: 110%;
+  width: var(--streak-length);
+  height: var(--streak-thickness);
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, rgb(255 189 89 / 35%), rgb(255 229 177 / 95%));
+  box-shadow: 0 0 8px rgb(255 189 89 / 58%);
+  filter: blur(0.7px);
+  opacity: var(--streak-brightness);
 }
 
 .variant-future .streak-field {
-  inset: -5%;
   background: repeating-conic-gradient(
     from 2deg,
     transparent 0deg 7deg,
@@ -202,11 +211,12 @@
 
 .phase-travel.variant-past .streak-field,
 .phase-travel.variant-short .streak-field {
-  animation: porthole-streak-left 900ms linear both;
+  opacity: 1;
 }
 
-.phase-travel.variant-short .streak-field {
-  animation-duration: 620ms;
+.phase-travel.variant-past .light-streak,
+.phase-travel.variant-short .light-streak {
+  animation: porthole-streak-left var(--streak-duration) linear var(--streak-delay) both;
 }
 
 .phase-travel.variant-future .streak-field {
@@ -273,15 +283,15 @@
   transform: rotate(-18deg);
 }
 
-.time-machine-overlay.phase-depart {
+.time-machine-overlay.phase-depart .time-machine-wall {
   animation: machine-depart-shudder 300ms steps(2, end) both;
 }
 
-.time-machine-overlay.phase-arrive {
+.time-machine-overlay.phase-arrive .time-machine-wall {
   animation: machine-arrive-shudder 300ms ease-out both;
 }
 
-.time-machine-overlay.variant-short.phase-arrive {
+.time-machine-overlay.variant-short.phase-arrive .time-machine-wall {
   animation-duration: 200ms;
 }
 
@@ -302,10 +312,10 @@
 }
 
 @keyframes porthole-streak-left {
-  0% { transform: translateX(150px); opacity: 0; }
-  12% { opacity: 0.95; }
-  85% { opacity: 0.8; }
-  100% { transform: translateX(-180px); opacity: 0; }
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: var(--streak-brightness); }
+  82% { opacity: var(--streak-brightness); }
+  100% { transform: translateX(calc(-1 * var(--streak-travel))); opacity: 0; }
 }
 
 @keyframes porthole-streak-outward {
@@ -317,8 +327,8 @@
 
 @media (max-width: 520px) {
   .time-machine-wall {
-    gap: 16px;
-    padding: 22px 14px;
+    gap: 12px;
+    padding: 28px 14px;
   }
 
   .time-machine-header {
@@ -326,8 +336,6 @@
   }
 
   .porthole-rim {
-    width: min(68vw, 290px);
-    padding: 10px;
     border-width: 6px;
   }
 
@@ -354,8 +362,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .time-machine-overlay {
-    animation: none !important;
     transition-duration: 150ms;
+  }
+
+  .time-machine-wall {
+    animation: none !important;
   }
 
   .time-machine-overlay *,

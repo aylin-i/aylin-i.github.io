@@ -77,10 +77,12 @@
       <section class="scene env-academic" id="sector-2" aria-labelledby="sector-2-title" aria-hidden="true">
         <header class="scene-heading">
           <h1 class="scene-label" id="sector-2-title" tabindex="-1">SECTOR 02 · ACADEMIC DATABASE</h1>
-          <p class="scene-status">SCENE UNDER CONSTRUCTION</p>
         </header>
-        <div class="scene-actions">
-          <button class="scene-action" type="button" data-next-sector="2">CONTINUE →</button>
+        <div class="scene-content academic-content">
+          <ol class="record-timeline" id="academic-record-list" aria-label="Academic records"></ol>
+          <div class="scene-actions">
+            <button class="scene-action" type="button" data-next-sector="2">CONTINUE →</button>
+          </div>
         </div>
       </section>
 
@@ -104,6 +106,23 @@
         </div>
       </section>
     </main>
+
+    <dialog class="record-viewer" id="record-viewer" aria-labelledby="record-viewer-title">
+      <div class="record-viewer-panel">
+        <header class="record-viewer-header">
+          <div>
+            <p class="record-viewer-code" id="record-viewer-code"></p>
+            <h2 id="record-viewer-title"></h2>
+            <p class="record-viewer-subtitle" id="record-viewer-subtitle" hidden></p>
+          </div>
+          <button class="record-viewer-close" type="button" aria-label="Close record viewer">✕</button>
+        </header>
+        <div class="record-viewer-body">
+          <div class="record-gallery" id="record-gallery"></div>
+          <div class="record-viewer-copy" id="record-viewer-copy"></div>
+        </div>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <p>© 2026 Aylin Isayeva — The Time Archive</p>

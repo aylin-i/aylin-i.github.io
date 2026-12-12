@@ -55,6 +55,25 @@
     `;
     overlay.querySelector(".travel-status").textContent = `IN TRANSIT · ${label}`;
 
+    // Past and short trips use independent horizontal streaks; Future keeps its radial field.
+    if (!motionReduced && variant !== "future") {
+      const streakField = overlay.querySelector(".streak-field");
+      const travelDuration = timing.travel;
+      for (let index = 0; index < 18; index += 1) {
+        const streak = document.createElement("span");
+        const duration = travelDuration * (0.55 + Math.random() * 0.65);
+        streak.className = "light-streak";
+        streak.style.setProperty("--streak-top", `${Math.random() * 100}%`);
+        streak.style.setProperty("--streak-length", `${14 + Math.random() * 50}%`);
+        streak.style.setProperty("--streak-duration", `${duration}ms`);
+        streak.style.setProperty("--streak-delay", `${-Math.random() * duration}ms`);
+        streak.style.setProperty("--streak-brightness", `${0.3 + Math.random() * 0.7}`);
+        streak.style.setProperty("--streak-thickness", `${1 + Math.random() * 1.4}px`);
+        streak.style.setProperty("--streak-travel", `${window.innerWidth + 160}px`);
+        streakField.append(streak);
+      }
+    }
+
     return new Promise((resolve) => {
       let completed = false;
       const timers = [];

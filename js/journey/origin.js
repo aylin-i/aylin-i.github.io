@@ -3,9 +3,102 @@
   const sectorButtons = Array.from(document.querySelectorAll("[data-sector-target]"));
   const journeyExperience = document.querySelector("#journey-experience");
   const locationLabel = document.querySelector("#journey-location");
+  const recordList = document.querySelector("#academic-record-list");
+  const recordViewer = document.querySelector("#record-viewer");
+  const viewerCode = document.querySelector("#record-viewer-code");
+  const viewerTitle = document.querySelector("#record-viewer-title");
+  const viewerSubtitle = document.querySelector("#record-viewer-subtitle");
+  const viewerGallery = document.querySelector("#record-gallery");
+  const viewerCopy = document.querySelector("#record-viewer-copy");
+  const viewerClose = recordViewer.querySelector(".record-viewer-close");
   const sectorNames = ["ORIGINS", "ACADEMIC DATABASE", "SKILLS", "INTERESTS"];
+  // Academic records are kept separate from their accessible DOM rendering.
+  const records = [
+    {
+      code: "REC-01",
+      title: "GRADE 5: NEW SCHOOL",
+      summary: "Joined the Young Talents Lyceum under Baku State University.",
+      viewerText: "Joined the Young Talents Lyceum under Baku State University.",
+      images: [
+        { file: "grade5.jpg", caption: "GRADE 5: NEW SCHOOL", alt: "GRADE 5: NEW SCHOOL" }
+      ]
+    },
+    {
+      code: "REC-02 · GRADE 9: SABAHIN ALİMLƏRİ",
+      title: "Hidden Laser Information Transmission System",
+      summary: "Republic final stage · Engineering nomination.",
+      viewerSubtitle: "Sabahın Alimləri 2024 · team of two",
+      viewerText: "A wireless system that transmits sound with a laser beam instead of radio. The transmitter used an audio amplifier and a laser diode; the receiver used a solar panel, an LM386 amplifier and a speaker. We modelled the circuits in Multisim, then built and tested a prototype that transmitted audio over up to 10 metres.",
+      contribution: "My part: research, building and assembling the circuits, testing and presenting.",
+      images: [
+        { file: "certificate-grade9.jpg", caption: "Certificates at the Republic final", alt: "Certificates at the Republic final" },
+        { file: "laser.jpg", caption: "The prototype in the lab", alt: "The prototype in the lab" },
+        { file: "laser-2.jpg", caption: "Transmitter and receiver", alt: "Transmitter and receiver" },
+        { file: "laser-simulation.png", caption: "Circuit simulation in Multisim", alt: "Circuit simulation in Multisim" }
+      ]
+    },
+    {
+      code: "REC-03",
+      title: "GRADE 10: SABAHIN ALİMLƏRİ",
+      summary: "A mathematics research project.",
+      viewerText: "A mathematics research project."
+    },
+    {
+      code: "REC-04 · GRADE 11: SABAHIN ALİMLƏRİ",
+      title: "Smart City / Smart University",
+      summary: "A sustainable campus concept, built as a physical model.",
+      viewerText: "A sustainable Smart University campus concept: solar panels, piezoelectric floors and staircases and thermoelectric generators for clean energy; silicon carbide (SiC) and barium titanate (BaTiO₃) for durability and efficiency; mesh Wi-Fi, fibre-optic connectivity and drones for smart infrastructure; vertical planting for sustainability. Our calculations estimated that the hybrid system could reduce the campus's energy consumption by up to 35–40%.",
+      contribution: "Developed with a teammate. My part: planning the Smart University concept, researching the technologies, preparing our presentation, helping build the model and presenting.",
+      images: [
+        { file: "smart-city-prototype.jpg", caption: "First prototype", alt: "First prototype" },
+        { file: "smart-city-final.jpg", caption: "Second model", alt: "Second model" },
+        { file: "smart-city-concept.jpg", caption: "Concept visualisation (AI-generated)", alt: "Concept visualisation (AI-generated)" }
+      ]
+    },
+    {
+      code: "REC-05",
+      title: "GRADUATION",
+      summary: "Graduated with a red attestat (distinction).",
+      viewerText: "Graduated with a red attestat (distinction).",
+      images: [
+        {
+          file: "attestat.jpg",
+          caption: "Attestat with distinction (personal data removed)",
+          alt: "Attestat with distinction (personal data removed)"
+        }
+      ]
+    },
+    {
+      code: "REC-06",
+      title: "SCHOOL-LEAVING EXAMINATION",
+      decryptResult: true
+    },
+    {
+      code: "REC-07",
+      title: "ADMISSION: ADA UNIVERSITY",
+      summary: "Bachelor of Science in Electrical and Electronics Engineering, Fall 2026. Admission score: 602 / 700. IELTS: 8.0.",
+      viewerText: "Bachelor of Science in Electrical and Electronics Engineering, Fall 2026. Admission score: 602 / 700. IELTS: 8.0.",
+      archiveStamp: "ARCHIVED ADMISSION RECORD",
+      images: [
+        {
+          file: "ada-admission.jpg",
+          caption: "ARCHIVED ADMISSION RECORD",
+          alt: "ARCHIVED ADMISSION RECORD"
+        }
+      ]
+    }
+  ];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const decryptWidgets = new Set();
+  const finalDigits = ["2", "9", "3"];
   let currentSector = 0;
   let transitionActive = false;
+  let recordOpener = null;
+  let decryptStarted = false;
+  let decryptFinished = false;
+  let settledDigits = 0;
+  let currentDigits = ["—", "—", "—"];
+  let decryptInterval = 0;
 
   function updateHud() {
     const sectorNumber = String(currentSector + 1).padStart(2, "0");
@@ -18,6 +111,238 @@
         button.removeAttribute("aria-current");
       }
     });
+  }
+
+  function createImageSlot(image, className, loading = "lazy") {
+    const slot = document.createElement("div");
+    slot.className = `record-image-slot ${className}`;
+    slot.setAttribute("aria-busy", "true");
+
+    const img = document.createElement("img");
+    img.alt = image.alt;
+    img.loading = loading;
+    img.onerror = () => {
+      if (img.dataset.rootFallback !== "true") {
+        img.dataset.rootFallback = "true";
+        img.src = `../images/${image.file}`;
+        return;
+      }
+
+      const pending = document.createElement("span");
+      pending.className = "document-pending";
+      pending.setAttribute("role", "img");
+      pending.setAttribute("aria-label", "DOCUMENT PENDING");
+      pending.textContent = "DOCUMENT PENDING";
+      slot.replaceChildren(pending);
+      slot.removeAttribute("aria-busy");
+    };
+    img.addEventListener("load", () => slot.removeAttribute("aria-busy"), { once: true });
+    slot.append(img);
+    img.src = `../images/records/${image.file}`;
+    return slot;
+  }
+
+  function updateDecryptWidgets() {
+    decryptWidgets.forEach((widget) => {
+      widget.button.disabled = decryptStarted && !decryptFinished;
+      widget.button.hidden = decryptFinished;
+      widget.score.hidden = !decryptStarted && !decryptFinished;
+      widget.score.textContent = decryptStarted || decryptFinished
+        ? `${currentDigits.join("")} / 300`
+        : "";
+      widget.lines.hidden = !decryptFinished;
+      widget.lines.classList.toggle("is-visible", decryptFinished);
+      widget.announcement.textContent = decryptFinished
+        ? "293 / 300. The highest result in my school. Mathematics 100 · English 100 · Russian 93"
+        : "";
+    });
+  }
+
+  function finishDecryption() {
+    window.clearInterval(decryptInterval);
+    currentDigits = finalDigits.slice();
+    settledDigits = finalDigits.length;
+    decryptStarted = true;
+    decryptFinished = true;
+    updateDecryptWidgets();
+  }
+
+  function startDecryption() {
+    if (decryptStarted) return;
+
+    decryptStarted = true;
+    settledDigits = 0;
+    currentDigits = ["0", "0", "0"];
+    updateDecryptWidgets();
+
+    if (reducedMotion.matches) {
+      finishDecryption();
+      return;
+    }
+
+    decryptInterval = window.setInterval(() => {
+      currentDigits = currentDigits.map((digit, index) => (
+        index < settledDigits ? digit : String(Math.floor(Math.random() * 10))
+      ));
+      updateDecryptWidgets();
+    }, 48);
+
+    [620, 1240, 1860].forEach((delay, index) => {
+      window.setTimeout(() => {
+        currentDigits[index] = finalDigits[index];
+        settledDigits = index + 1;
+        if (index === finalDigits.length - 1) {
+          finishDecryption();
+        } else {
+          updateDecryptWidgets();
+        }
+      }, delay);
+    });
+  }
+
+  function createDecryptWidget() {
+    const widget = {
+      button: document.createElement("button"),
+      score: document.createElement("span"),
+      lines: document.createElement("div"),
+      announcement: document.createElement("span")
+    };
+    const container = document.createElement("div");
+    container.className = "record-decrypt-widget";
+    widget.button.type = "button";
+    widget.button.className = "record-decrypt-button";
+    widget.button.textContent = "DECRYPT RESULT";
+    widget.button.addEventListener("click", startDecryption);
+
+    widget.score.className = "record-score";
+    widget.score.setAttribute("aria-hidden", "true");
+
+    widget.lines.className = "record-result-lines";
+    const firstLine = document.createElement("p");
+    firstLine.textContent = "The highest result in my school.";
+    const secondLine = document.createElement("p");
+    secondLine.textContent = "Mathematics 100 · English 100 · Russian 93";
+    widget.lines.append(firstLine, secondLine);
+
+    widget.announcement.className = "record-screen-reader";
+    widget.announcement.setAttribute("aria-live", "polite");
+    container.append(widget.button, widget.score, widget.lines, widget.announcement);
+    decryptWidgets.add(widget);
+    updateDecryptWidgets();
+    return container;
+  }
+
+  function renderTimeline() {
+    records.forEach((record, index) => {
+      const entry = document.createElement("li");
+      entry.className = "record-entry";
+      entry.style.setProperty("--record-delay", `${index * 120}ms`);
+
+      const card = document.createElement("article");
+      card.className = "record-card";
+      const openButton = document.createElement("button");
+      openButton.type = "button";
+      openButton.className = "record-open";
+      openButton.setAttribute("aria-label", `${record.code} · ${record.title}${record.summary ? ` · ${record.summary}` : ""}`);
+      openButton.addEventListener("click", () => openRecord(record, openButton));
+
+      const code = document.createElement("span");
+      code.className = "record-code";
+      code.textContent = record.code;
+      const title = document.createElement("span");
+      title.className = "record-title";
+      title.textContent = record.title;
+      openButton.append(code, title);
+
+      if (record.summary) {
+        const summary = document.createElement("span");
+        summary.className = "record-summary";
+        summary.textContent = record.summary;
+        openButton.append(summary);
+      }
+
+      if (record.images?.length) {
+        openButton.append(createImageSlot(record.images[0], "record-thumbnail"));
+      }
+
+      card.append(openButton);
+      if (record.decryptResult) card.append(createDecryptWidget());
+      entry.append(card);
+      recordList.append(entry);
+    });
+  }
+
+  function renderGallery(record) {
+    viewerGallery.replaceChildren();
+    viewerGallery.hidden = !record.images?.length;
+    viewerGallery.classList.toggle("is-archived", Boolean(record.archiveStamp));
+    if (!record.images?.length) return;
+
+    const selectedImage = document.createElement("figure");
+    selectedImage.className = "record-selected-image";
+    const thumbnails = document.createElement("div");
+    thumbnails.className = "record-thumbnails";
+    thumbnails.setAttribute("role", "group");
+    thumbnails.setAttribute("aria-label", "Record images");
+
+    function selectImage(index) {
+      const image = record.images[index];
+      selectedImage.replaceChildren(createImageSlot(image, "record-viewer-image", "eager"));
+      if (record.archiveStamp) {
+        const stamp = document.createElement("span");
+        stamp.className = "record-archive-stamp";
+        stamp.textContent = record.archiveStamp;
+        selectedImage.append(stamp);
+      }
+      const caption = document.createElement("figcaption");
+      caption.textContent = image.caption;
+      selectedImage.append(caption);
+
+      Array.from(thumbnails.children).forEach((button, buttonIndex) => {
+        button.setAttribute("aria-pressed", String(buttonIndex === index));
+      });
+    }
+
+    record.images.forEach((image, index) => {
+      const thumbnail = document.createElement("button");
+      thumbnail.type = "button";
+      thumbnail.className = "record-thumbnail-button";
+      thumbnail.setAttribute("aria-label", image.caption);
+      thumbnail.setAttribute("aria-pressed", "false");
+      thumbnail.append(createImageSlot(image, "record-thumbnail-image"));
+      thumbnail.addEventListener("click", () => selectImage(index));
+      thumbnails.append(thumbnail);
+    });
+
+    viewerGallery.append(selectedImage, thumbnails);
+    selectImage(0);
+  }
+
+  function openRecord(record, opener) {
+    recordOpener = opener;
+    viewerCode.textContent = record.code;
+    viewerTitle.textContent = record.viewerTitle || record.title;
+    viewerSubtitle.textContent = record.viewerSubtitle || "";
+    viewerSubtitle.hidden = !record.viewerSubtitle;
+    viewerCopy.replaceChildren();
+    renderGallery(record);
+
+    if (record.viewerText) {
+      const text = document.createElement("p");
+      text.className = "record-full-text";
+      text.textContent = record.viewerText;
+      viewerCopy.append(text);
+    }
+    if (record.contribution) {
+      const contribution = document.createElement("p");
+      contribution.className = "record-contribution";
+      contribution.textContent = record.contribution;
+      viewerCopy.append(contribution);
+    }
+    if (record.decryptResult) viewerCopy.append(createDecryptWidget());
+
+    recordViewer.showModal();
+    viewerClose.focus();
   }
 
   function showScene(index, focusHeading = true) {
@@ -40,6 +365,12 @@
       window.requestAnimationFrame(() => {
         if (scene.classList.contains("is-active")) scene.classList.add("has-developed");
       });
+    } else if (index === 1) {
+      scene.classList.remove("has-records");
+      window.requestAnimationFrame(() => {
+        if (scene.classList.contains("is-active")) scene.classList.add("has-records");
+      });
+      scene.scrollTop = 0;
     }
 
     if (focusHeading) {
@@ -97,6 +428,19 @@
   });
 
   document.querySelector("[data-travel-future]").addEventListener("click", travelToFuture);
+  viewerClose.addEventListener("click", () => recordViewer.close());
+  recordViewer.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      recordViewer.close();
+    }
+  });
+  recordViewer.addEventListener("close", () => {
+    if (recordOpener?.isConnected) recordOpener.focus({ preventScroll: true });
+  });
+
+  renderTimeline();
 
   async function initializeJourney() {
     if (window.location.hash === "#depart") {
