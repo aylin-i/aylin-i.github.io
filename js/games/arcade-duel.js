@@ -48,6 +48,14 @@
     updateSoundToggle();
     sound.play("ui");
   });
+  function focusGameArea() {
+    canvas.focus({ preventScroll: true });
+  }
+
+  // Mouse/touch clicks report detail > 0; keyboard activation keeps focus on the button.
+  soundToggle.addEventListener("click", (event) => {
+    if (event.detail > 0) focusGameArea();
+  });
   window.addEventListener("time-archive-sound-change", updateSoundToggle);
   window.addEventListener("storage", (event) => {
     if (event.key === "timeArchiveCinemaSound") updateSoundToggle();
@@ -182,7 +190,9 @@
       return;
     }
 
-    if (isSpace && event.target instanceof HTMLButtonElement) return;
+    // While the duel runs, Space and movement keys always control the game, even on a focused button.
+    // Outside a run, Space keeps activating focused buttons.
+    if (isSpace && !isRunning() && event.target instanceof HTMLButtonElement) return;
 
     if (isSpace || isMovementKey) {
       event.preventDefault();
@@ -202,8 +212,14 @@
     if (isSpace) input.fire = true;
   }
 
+  function isRunning() {
+    return state === "countdown" || state === "playing";
+  }
+
   function handleKeyUp(event) {
     const key = event.key.toLowerCase();
+    // Buttons activate on Space keyup, so block that too while the duel runs.
+    if (event.code === "Space" && isRunning() && event.target instanceof HTMLButtonElement) event.preventDefault();
     if (event.code === "Space") input.fire = false;
     if (key === "arrowleft" || key === "a") input.left = false;
     if (key === "arrowright" || key === "d") input.right = false;
@@ -624,7 +640,10 @@
     panel.hidden = false;
     setOverlay("FINAL SYSTEM OVERRIDE — PRESS SPACE OR TAP START", true, false);
     bindInput();
-    startButton.addEventListener("click", beginCountdown);
+    startButton.addEventListener("click", () => {
+      beginCountdown();
+      focusGameArea();
+    });
     retryButton.addEventListener("click", retryDuel);
     skipButton.addEventListener("click", skipDuel);
     draw();
