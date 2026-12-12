@@ -242,10 +242,6 @@
   opacity: 0.65;
 }
 
-.cinema-screen.is-powered::before {
-  animation: projector-flicker 7s ease-in-out infinite;
-}
-
 .cinema-screen::after {
   border: 1px solid rgb(245 225 193 / 9%);
   box-shadow: inset 0 0 35px rgb(0 0 0 / 24%);
@@ -1031,11 +1027,11 @@
 }
 
 @keyframes projector-flicker {
-  0%, 100% { opacity: 0.63; }
-  37% { opacity: 0.6; }
-  39% { opacity: 0.56; }
-  41% { opacity: 0.62; }
-  78% { opacity: 0.64; }
+  0%, 100% { opacity: 1; }
+  37% { opacity: 0.97; }
+  39% { opacity: 0.93; }
+  41% { opacity: 0.99; }
+  78% { opacity: 1; }
 }
 
 @keyframes ring-rotation {
@@ -1284,11 +1280,12 @@
     radial-gradient(ellipse at 50% 2%, rgb(215 227 239 / 10%), transparent 52%),
     radial-gradient(ellipse at 50% 100%, rgb(172 103 83 / 8%), transparent 58%);
   opacity: 1;
-  animation: none;
+  animation: projector-flicker 7s ease-in-out infinite paused;
+  will-change: opacity;
 }
 
-.cinema-screen.is-powered::before {
-  animation: none;
+.cinema-zone.is-cinema-active.is-cinema-visible .cinema-experience:not(.is-archive) .cinema-screen:not(.has-info)::before {
+  animation-play-state: running;
 }
 
 .cinema-screen::after {
@@ -1407,6 +1404,7 @@
 
 .cinema-film-tile {
   position: relative;
+  contain: layout paint;
   display: block;
   width: min(100%, 184px);
   aspect-ratio: 4 / 3;
@@ -1421,7 +1419,7 @@
   text-align: left;
   cursor: pointer;
   transform: translateY(0);
-  transition: filter 180ms ease, box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .cinema-motif-svg {
@@ -1482,9 +1480,21 @@
   letter-spacing: 0.04em;
 }
 
-.cinema-film-tile::after {
+.cinema-film-tile::before {
   position: absolute;
   z-index: 3;
+  inset: 0;
+  background: rgb(255 255 255 / 8%);
+  box-shadow: inset 0 0 0 1px var(--tile-highlight);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.cinema-film-tile::after {
+  position: absolute;
+  z-index: 4;
   inset: -35% auto -35% -55%;
   width: 36%;
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 28%), transparent);
@@ -1497,10 +1507,12 @@
 .cinema-film-tile:hover,
 .cinema-film-tile:focus-visible {
   z-index: 4;
-  border-color: var(--tile-highlight);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--tile-highlight) 45%, transparent);
-  filter: brightness(1.2);
   transform: translateY(-2px);
+}
+
+.cinema-film-tile:hover::before,
+.cinema-film-tile:focus-visible::before {
+  opacity: 1;
 }
 
 .cinema-film-tile:hover::after,
@@ -1578,7 +1590,6 @@
   padding: 10px 16px;
   border-bottom: 1px solid rgb(196 213 229 / 20%);
   background: rgb(9 13 19 / 96%);
-  backdrop-filter: blur(8px);
 }
 
 .cinema-archive-header h3 {
@@ -1589,6 +1600,8 @@
 }
 
 .cinema-archive-group {
+  contain-intrinsic-size: auto 220px;
+  content-visibility: auto;
   margin: 0 0 18px;
 }
 
@@ -1626,10 +1639,31 @@
   max-width: none;
 }
 
+.cinema-archive-tile .cinema-motif-svg,
+.cinema-archive-tile .cinema-motif-svg * {
+  animation: none;
+}
+
 .cinema-screen[hidden],
 .cinema-info-layer[hidden],
-.cinema-category-tabs[hidden] {
+.cinema-category-tabs[hidden],
+.cinema-screening-view[hidden],
+.cinema-archive-view[hidden] {
   display: none !important;
+}
+
+.cinema-info-dim {
+  position: absolute;
+  z-index: 4;
+  inset: 32px 0 0;
+  background: rgb(0 0 0 / 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.cinema-screen.has-info .cinema-info-dim {
+  opacity: 1;
 }
 
 .cinema-info-layer {
@@ -1677,10 +1711,6 @@
 
 .cinema-screen.has-info .cinema-info-panel {
   transform: translateX(0);
-}
-
-.cinema-screen.has-info .cinema-screen-content {
-  filter: brightness(0.32);
 }
 
 .cinema-info-close {
@@ -1974,7 +2004,9 @@
 @media (prefers-reduced-motion: reduce) {
   .cinema-screen-content,
   .cinema-film-tile,
+  .cinema-film-tile::before,
   .cinema-film-tile::after,
+  .cinema-info-dim,
   .cinema-info-panel,
   .cinema-archive-open,
   .cinema-screening-return,
@@ -2062,6 +2094,10 @@
   }
 
   .cinema-info-layer {
+    inset: 24px 0 0;
+  }
+
+  .cinema-info-dim {
     inset: 24px 0 0;
   }
 

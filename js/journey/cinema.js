@@ -20,12 +20,19 @@
   const infoBackdrop = document.querySelector("#cinema-info-backdrop");
   const infoPosition = document.querySelector("#cinema-info-position");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motifCache = new Map();
+  const infoDim = document.createElement("div");
+  infoDim.className = "cinema-info-dim";
+  infoDim.setAttribute("aria-hidden", "true");
+  screen.insertBefore(infoDim, infoLayer);
 
   let selectedCategoryId = categories[0].id;
   let currentView = "screening";
   let currentFilm = null;
   let infoOpener = null;
   let viewTransitionTimer = 0;
+  let screeningView = null;
+  let archiveView = null;
 
   // Keep each title's visual variation stable between renders.
   function hashTitle(title) {
@@ -286,7 +293,10 @@
     tile.style.setProperty("--tile-base", category.palette[0]);
     tile.style.setProperty("--tile-accent", category.palette[1]);
     tile.style.setProperty("--tile-highlight", category.palette[category.palette.length - 1]);
-    tile.append(createMotifSVG(film, category));
+    if (!motifCache.has(film.title)) {
+      motifCache.set(film.title, createMotifSVG(film, category).outerHTML);
+    }
+    tile.insertAdjacentHTML("beforeend", motifCache.get(film.title));
 
     const copy = document.createElement("span");
     copy.className = "cinema-film-tile-copy";
@@ -434,7 +444,10 @@
     });
 
     view.append(columns, mobilePanel, archiveButton);
-    screenContent.replaceChildren(view);
+    if (archiveView) archiveView.hidden = true;
+    if (screeningView) screeningView.replaceWith(view);
+    else screenContent.prepend(view);
+    screeningView = view;
   }
 
   // Group every title by category for the scrollable archive view.
@@ -442,6 +455,12 @@
     currentView = "archive";
     experience.classList.add("is-archive");
     categoryTabs.hidden = true;
+    screeningView.hidden = true;
+    if (archiveView) {
+      archiveView.hidden = false;
+      archiveView.scrollTop = 0;
+      return;
+    }
     const archive = document.createElement("div");
     archive.className = "cinema-archive-view";
 
@@ -484,7 +503,8 @@
       archive.append(group);
     });
 
-    screenContent.replaceChildren(archive);
+    archiveView = archive;
+    screenContent.append(archiveView);
   }
 
   function switchView(viewName, focusSelector) {
@@ -631,6 +651,10 @@
     window.CinemaSound.setSceneActive(isActive);
     if (!isActive && currentFilm) closeInfo();
   }
+
+  new IntersectionObserver((entries) => {
+    cinemaZone.classList.toggle("is-cinema-visible", entries[0].isIntersecting);
+  }).observe(cinemaZone);
 
   screenTopline.textContent = `THE TIME ARCHIVE · CINEMA DATABASE · ${films.length} TITLES`;
   renderSeatRows();
