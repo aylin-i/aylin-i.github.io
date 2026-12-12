@@ -31,6 +31,7 @@
   let zoneVisible = false;
   let pageAvailable = true;
   let resumePending = false;
+  let resumeAttempt = 0;
   let schedulerTimer = 0;
   let currentLayer = null;
   let errorMessage = "";
@@ -47,7 +48,7 @@
   function updateControls() {
     toggle.textContent = `🔊 SOUND: ${enabled ? "ON" : "OFF"}`;
     toggle.setAttribute("aria-pressed", String(enabled));
-    status.textContent = errorMessage || (enabled && !context ? "INTERACT TO START SOUND" : "");
+    status.textContent = errorMessage || (enabled && (!context || context.state !== "running") ? "INTERACT TO START SOUND" : "");
   }
 
   function isEligible() {
@@ -109,6 +110,10 @@
 
   function createContext() {
     context = new AudioContextClass();
+    context.addEventListener("statechange", () => {
+      updateControls();
+      if (context.state === "running") refresh();
+    });
     master = context.createGain();
     master.gain.value = Number(volume.value) / 100 * 0.4;
     master.connect(context.destination);
@@ -382,13 +387,16 @@
     updateControls();
   }
 
-  function resumeContext() {
-    if (resumePending) return;
+  function resumeContext(fromGesture = false) {
+    if (resumePending && !fromGesture) return;
     resumePending = true;
+    const attempt = ++resumeAttempt;
     context.resume().then(() => {
+      if (attempt !== resumeAttempt) return;
       resumePending = false;
       refresh();
     }).catch((error) => {
+      if (attempt !== resumeAttempt) return;
       resumePending = false;
       reportAudioError(error);
     });
@@ -418,7 +426,7 @@
     try {
       if (!context) createContext();
       if (context.state === "running") refresh();
-      else resumeContext();
+      else resumeContext(true);
     } catch (error) {
       reportAudioError(error);
     }
@@ -430,14 +438,18 @@
     savePreference();
     updateControls();
     if (enabled) unlockAudio(true);
-    else refresh();
+    else {
+      resumeAttempt += 1;
+      resumePending = false;
+      refresh();
+    }
   });
   volume.addEventListener("input", setVolume);
-  document.addEventListener("click", () => {
-    if (enabled && !context) unlockAudio();
+  document.addEventListener("click", (event) => {
+    if (enabled && !toggle.contains(event.target) && (!context || context.state !== "running")) unlockAudio();
   });
   document.addEventListener("keydown", (event) => {
-    if (enabled && !context && !event.repeat) unlockAudio();
+    if (enabled && !toggle.contains(event.target) && (!context || context.state !== "running") && !event.repeat) unlockAudio();
   });
   document.addEventListener("visibilitychange", refresh);
   window.addEventListener("pagehide", () => {
