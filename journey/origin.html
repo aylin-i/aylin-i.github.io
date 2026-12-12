@@ -28,9 +28,10 @@
     <script src="../js/journey/cinema-data.js" defer></script>
     <script src="../js/journey/cinema.js" defer></script>
     <script src="../js/games/arcade-duel.js" defer></script>
+    <script src="../js/journey/arcade-replay.js" defer></script>
     <script src="../js/journey/origin.js" defer></script>
   </head>
-  <body>
+  <body class="journey-page">
     <header class="site-header">
       <a class="wordmark" href="../index.html">THE TIME ARCHIVE</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
@@ -80,7 +81,7 @@
         </div>
       </section>
 
-      <section class="scene env-academic" id="sector-2" aria-labelledby="sector-2-title" aria-hidden="true">
+      <section class="scene env-academic" id="sector-2" aria-labelledby="sector-2-title" aria-hidden="true" hidden>
         <header class="scene-heading">
           <h1 class="scene-label" id="sector-2-title" tabindex="-1">SECTOR 02 · ACADEMIC DATABASE</h1>
         </header>
@@ -93,7 +94,7 @@
         </div>
       </section>
 
-      <section class="scene env-skills" id="sector-3" aria-labelledby="sector-3-title" aria-hidden="true">
+      <section class="scene env-skills" id="sector-3" aria-labelledby="sector-3-title" aria-hidden="true" hidden>
         <header class="scene-heading">
           <h1 class="scene-label" id="sector-3-title" tabindex="-1">SECTOR 03 · SKILLS</h1>
         </header>
@@ -172,7 +173,7 @@
         </div>
       </section>
 
-      <section class="scene env-interests" id="sector-4" aria-labelledby="sector-4-title" aria-hidden="true" tabindex="0">
+      <section class="scene env-interests" id="sector-4" aria-labelledby="sector-4-title" aria-hidden="true" tabindex="0" hidden>
         <header class="scene-heading">
           <h1 class="scene-label" id="sector-4-title" tabindex="-1">SECTOR 04 · INTERESTS</h1>
         </header>
@@ -288,6 +289,7 @@
               <div class="scene-actions">
                 <button class="scene-back-action" type="button" data-back-sector="2">← BACK</button>
                 <button class="scene-action" type="button" data-travel-future>TRAVEL TO THE FUTURE →</button>
+                <button class="chronos-replay-action" type="button" data-chronos-replay data-replay-duel-sector hidden>⟲ REPLAY THE FINAL DUEL</button>
               </div>
             </div>
           </section>

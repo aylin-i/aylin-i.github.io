@@ -4,6 +4,9 @@
   const sectorButtons = Array.from(document.querySelectorAll("[data-sector-target]"));
   const journeyExperience = document.querySelector("#journey-experience");
   const locationLabel = document.querySelector("#journey-location");
+  const siteHeader = document.querySelector(".site-header");
+  const journeyHud = document.querySelector(".journey-hud");
+  const sectorReplayButton = document.querySelector("[data-replay-duel-sector]");
   const recordList = document.querySelector("#academic-record-list");
   const recordViewer = document.querySelector("#record-viewer");
   const viewerCode = document.querySelector("#record-viewer-code");
@@ -113,6 +116,33 @@
   let skillsScanTimer = 0;
   const interestRatios = new Map(interestZones.map((zone) => [zone, 0]));
 
+  function updateStickyOffsets() {
+    const headerStyle = window.getComputedStyle(siteHeader);
+    const headerMargin = Number.parseFloat(headerStyle.marginTop) || 0;
+    const headerSpace = siteHeader.getBoundingClientRect().height + headerMargin;
+    const hudSpace = journeyHud.getBoundingClientRect().height;
+    document.body.style.setProperty("--journey-header-space", `${headerSpace}px`);
+    document.body.style.setProperty("--journey-hud-space", `${hudSpace}px`);
+  }
+
+  updateStickyOffsets();
+  if ("ResizeObserver" in window) {
+    const stickyLayoutObserver = new ResizeObserver(updateStickyOffsets);
+    stickyLayoutObserver.observe(siteHeader);
+    stickyLayoutObserver.observe(journeyHud);
+  } else {
+    window.addEventListener("resize", updateStickyOffsets);
+  }
+
+  function scrollSceneToTop(scene) {
+    updateStickyOffsets();
+    const headerSpace = siteHeader.getBoundingClientRect().height
+      + (Number.parseFloat(window.getComputedStyle(siteHeader).marginTop) || 0);
+    const top = window.scrollY + scene.getBoundingClientRect().top
+      - headerSpace - journeyHud.getBoundingClientRect().height;
+    window.scrollTo(0, Math.max(0, top));
+  }
+
   function updateHud() {
     const sectorNumber = String(currentSector + 1).padStart(2, "0");
     const sectorName = currentSector === 3
@@ -154,7 +184,6 @@
       updateHud();
     }
   }, {
-    root: scenes[3],
     threshold: [0, 0.1, 0.25, 0.5, 0.75]
   });
   interestZones.forEach((zone) => interestObserver.observe(zone));
@@ -427,6 +456,12 @@
     }
   }
 
+  function updateReplayAvailability() {
+    sectorReplayButton.hidden = !isDuelCompleted();
+  }
+
+  updateReplayAvailability();
+
   async function runChronosFinale({ overlay, status }) {
     // The arcade module owns the duel; this callback advances the Journey ending.
     const ending = overlay.querySelector(".chronos-ending");
@@ -444,6 +479,7 @@
         } catch (error) {
           console.warn("Could not save the CHRONOS-9 duel state.", error);
         }
+        updateReplayAvailability();
         chronosDuelDialog.removeEventListener("cancel", onCancel);
         if (chronosDuelDialog.open) chronosDuelDialog.close();
         status.textContent = "CORE DESTROYED · CONTROL RESTORED";
@@ -510,13 +546,13 @@
 
     scenes.forEach((scene, sceneIndex) => {
       const isActive = sceneIndex === index;
+      scene.hidden = !isActive;
       scene.classList.toggle("is-active", isActive);
       scene.setAttribute("aria-hidden", String(!isActive));
     });
 
     currentSector = index;
     if (index === 3) {
-      scenes[3].scrollTop = 0;
       currentInterest = 0;
     }
     updateHud();
@@ -533,7 +569,6 @@
       window.requestAnimationFrame(() => {
         if (scene.classList.contains("is-active")) scene.classList.add("has-records");
       });
-      scene.scrollTop = 0;
     } else if (index === 2) {
       startSkillsScan(scene, scanInterrupted);
     }
@@ -541,6 +576,7 @@
     if (focusHeading) {
       scene.querySelector(".scene-label").focus({ preventScroll: true });
     }
+    scrollSceneToTop(scene);
   }
 
   async function goToSector(index, options = {}) {

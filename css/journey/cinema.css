@@ -3,17 +3,11 @@
   isolation: isolate;
   --interest-scene-gutter: clamp(24px, 5vw, 52px);
   display: grid;
-  height: calc(100vh - 175px);
-  height: calc(100svh - 175px);
-  min-height: calc(100vh - 175px);
-  min-height: calc(100svh - 175px);
+  height: auto;
   align-content: start;
   justify-items: stretch;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: visible;
   padding: var(--interest-scene-gutter);
-  scroll-behavior: smooth;
-  scroll-padding-block: 24px;
   border-color: rgb(177 139 80 / 48%);
   background: #07080d;
   text-align: left;
@@ -1058,10 +1052,7 @@
 
 @media (max-width: 800px) {
   .env-interests {
-    height: calc(100vh - 160px);
-    height: calc(100svh - 160px);
-    min-height: calc(100vh - 160px);
-    min-height: calc(100svh - 160px);
+    height: auto;
   }
 
   .art-zone {
@@ -1080,10 +1071,7 @@
 @media (max-width: 600px) {
   .env-interests {
     --interest-scene-gutter: 12px;
-    height: calc(100vh - 148px);
-    height: calc(100svh - 148px);
-    min-height: calc(100vh - 148px);
-    min-height: calc(100svh - 148px);
+    height: auto;
     padding: 24px 12px;
   }
 
@@ -1189,10 +1177,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .env-interests {
-    scroll-behavior: auto;
-  }
-
   .cinema-film-card {
     transition: none;
   }

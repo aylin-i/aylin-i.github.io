@@ -18,8 +18,12 @@
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/home.css">
     <link rel="stylesheet" href="css/reading-theme.css">
+    <link rel="stylesheet" href="css/journey/origin.css">
+    <link rel="stylesheet" href="css/games/arcade-duel.css">
     <script src="js/main.js" defer></script>
     <script src="js/home.js" defer></script>
+    <script src="js/games/arcade-duel.js" defer></script>
+    <script src="js/journey/arcade-replay.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -115,10 +119,13 @@
         </div>
 
         <nav class="travel-mode-choices" aria-label="Choose a travel mode">
-          <a class="travel-mode-choice" href="journey/origin.html#depart" data-mode-choice="journey" data-mode-action="depart">
-            <span>▶ BEGIN JOURNEY</span>
-            <small>Animated time travel through my story, with a final arcade mission</small>
-          </a>
+          <div class="mission-journey-entry">
+            <a class="travel-mode-choice" href="journey/origin.html#depart" data-mode-choice="journey" data-mode-action="depart">
+              <span>▶ BEGIN JOURNEY</span>
+              <small>Animated time travel through my story, with a final arcade mission</small>
+            </a>
+            <button class="chronos-replay-action" type="button" data-chronos-replay>▶ CHRONOS-9 ARCADE</button>
+          </div>
           <a class="travel-mode-choice" href="index.html" data-mode-choice="reading" data-mode-action="switch-layout">
             <span>☰ BACK TO READING MODE</span>
             <small>A clear, professional overview of my education, projects and goals</small>
@@ -127,6 +134,49 @@
       </section>
       </section>
     </main>
+
+    <dialog class="chronos-duel-dialog" id="chronos-duel-dialog" aria-labelledby="chronos-duel-title">
+      <section class="arcade-panel chronos-duel-panel" id="arcade-panel" hidden>
+        <h2 id="chronos-duel-title">CHRONOS-9 · FINAL DUEL</h2>
+        <div class="duel-meters">
+          <div class="duel-meter core-meter">
+            <div class="duel-meter-label">
+              <span>CHRONOS-9 CORE</span>
+              <output id="duel-core-value">100%</output>
+            </div>
+            <div class="duel-meter-track" id="duel-core-track" role="progressbar" aria-label="CHRONOS-9 Core" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <span class="duel-meter-fill" id="duel-core-fill"></span>
+            </div>
+          </div>
+          <div class="duel-meter corruption-meter">
+            <div class="duel-meter-label">
+              <span>ARCHIVE CORRUPTION</span>
+              <output id="duel-corruption-value">0%</output>
+            </div>
+            <div class="duel-meter-track" id="duel-corruption-track" role="progressbar" aria-label="Archive Corruption" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="duel-meter-fill" id="duel-corruption-fill"></span>
+            </div>
+          </div>
+        </div>
+        <div class="arcade-bezel">
+          <canvas id="arcade-canvas" width="640" height="400" role="img" aria-label="Arcade duel: move left or right and fire at the CHRONOS-9 core"></canvas>
+          <div class="arcade-overlay" id="arcade-overlay">
+            <p id="arcade-overlay-message" role="status" aria-live="polite"></p>
+            <button class="arcade-action" id="arcade-start" type="button">START DUEL</button>
+            <button class="arcade-action" id="arcade-retry" type="button" hidden>RETRY</button>
+          </div>
+        </div>
+        <div class="arcade-controls">
+          <p class="arcade-controls-hint">ARROWS / A-D · MOVE · SPACE · FIRE</p>
+          <div class="arcade-touch-controls" aria-label="Touch controls">
+            <button type="button" data-control="left" aria-label="Move left">◀</button>
+            <button type="button" data-control="right" aria-label="Move right">▶</button>
+            <button type="button" data-control="fire" aria-label="Fire">FIRE</button>
+          </div>
+          <button class="arcade-action skip-duel" id="arcade-skip" type="button">SKIP DUEL</button>
+        </div>
+      </section>
+    </dialog>
 
     <footer class="site-footer">
       <p>© 2026 Aylin Isayeva — The Time Archive</p>

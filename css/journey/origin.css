@@ -1,7 +1,18 @@
+.journey-page {
+  --journey-header-space: 102px;
+  --journey-hud-space: 54px;
+}
+
+.journey-page .site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+}
+
 .journey-hud {
   position: sticky;
   z-index: 5;
-  top: 0;
+  top: var(--journey-header-space, 0px);
   display: flex;
   width: min(1280px, calc(100% - 48px));
   min-height: 54px;
@@ -56,20 +67,26 @@
 .scene {
   position: relative;
   display: none;
-  min-height: calc(100vh - 175px);
-  min-height: calc(100svh - 175px);
+  height: auto;
+  min-height: calc(100vh - var(--journey-header-space, 102px) - var(--journey-hud-space, 54px));
+  min-height: calc(100svh - var(--journey-header-space, 102px) - var(--journey-hud-space, 54px));
   width: 100%;
   align-content: center;
   justify-items: center;
-  overflow: hidden;
+  overflow: visible;
   padding: clamp(24px, 5vw, 52px);
   border: 1px solid rgb(177 139 80 / 48%);
   border-top: 0;
   text-align: center;
+  scroll-margin-top: calc(var(--journey-header-space, 102px) + var(--journey-hud-space, 54px));
 }
 
 .scene.is-active {
   display: grid;
+}
+
+.scene[hidden] {
+  display: none !important;
 }
 
 .scene[aria-hidden="true"] {
@@ -262,16 +279,51 @@
   color: #422d1e;
 }
 
+.chronos-replay-action {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid rgb(177 139 80 / 56%);
+  border-radius: 3px;
+  background: rgb(8 23 34 / 72%);
+  color: var(--color-silver);
+  font: 0.95rem/1.2 var(--font-crt);
+  letter-spacing: 0.025em;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.chronos-replay-action:hover,
+.chronos-replay-action:focus-visible {
+  border-color: var(--color-brass);
+  background: rgb(177 139 80 / 14%);
+  color: var(--color-amber);
+}
+
+.chronos-replay-action[hidden] {
+  display: none;
+}
+
+.mission-journey-entry {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.mission-journey-entry .chronos-replay-action {
+  width: 100%;
+}
+
 /* Sector 02: a quiet, grid-lined archive. */
 .env-academic {
   isolation: isolate;
-  height: calc(100vh - 175px);
-  height: calc(100svh - 175px);
-  min-height: calc(100vh - 175px);
-  min-height: calc(100svh - 175px);
+  height: auto;
   align-content: start;
   justify-items: stretch;
-  overflow: auto;
+  overflow: visible;
   border-color: rgb(78 190 194 / 42%);
   background:
     linear-gradient(rgb(73 174 181 / 9%) 1px, transparent 1px),
@@ -934,16 +986,11 @@ html.is-departing .journey-experience .scene.is-active {
   }
 
   .scene {
-    min-height: calc(100vh - 210px);
-    min-height: calc(100svh - 210px);
     padding: 26px 18px;
   }
 
   .env-academic {
-    height: calc(100vh - 210px);
-    height: calc(100svh - 210px);
-    min-height: calc(100vh - 210px);
-    min-height: calc(100svh - 210px);
+    height: auto;
     padding: 26px 18px;
   }
 
@@ -981,16 +1028,11 @@ html.is-departing .journey-experience .scene.is-active {
   }
 
   .scene {
-    min-height: calc(100vh - 220px);
-    min-height: calc(100svh - 220px);
     padding: 24px 12px;
   }
 
   .env-academic {
-    height: calc(100vh - 220px);
-    height: calc(100svh - 220px);
-    min-height: calc(100vh - 220px);
-    min-height: calc(100svh - 220px);
+    height: auto;
     padding: 24px 12px;
   }
 
@@ -1104,6 +1146,7 @@ html.is-departing .journey-experience .scene.is-active {
   }
 
   .scene-action,
+  .chronos-replay-action,
   .journey-index button,
   .record-card {
     transition: none;

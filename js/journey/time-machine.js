@@ -119,7 +119,10 @@
             <p>CORE DESTROYED · CONTROL RESTORED</p>
           </div>
           <p class="chronos-ending-message" hidden>THE FUTURE IS STILL UNWRITTEN.</p>
-          <button class="chronos-continue-button" type="button" hidden>CONTINUE TO THE FUTURE →</button>
+          <div class="chronos-ending-actions">
+            <button class="chronos-replay-action" type="button" data-chronos-replay>⟲ REPLAY THE FINAL DUEL</button>
+            <button class="chronos-continue-button" type="button" hidden>CONTINUE TO THE FUTURE →</button>
+          </div>
         </section>
       </div>
     `;
