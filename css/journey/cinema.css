@@ -1522,14 +1522,14 @@
 
 .cinema-film-tile:focus-visible,
 .cinema-category-tab:focus-visible,
-.cinema-archive-open:focus-visible,
+button.cinema-archive-open:focus-visible,
 .cinema-screening-return:focus-visible,
 .cinema-info-panel button:focus-visible {
   outline: 2px solid #f1d7a5;
   outline-offset: 2px;
 }
 
-.cinema-archive-open,
+button.cinema-archive-open,
 .cinema-screening-return,
 .cinema-info-panel button {
   min-height: 34px;
@@ -1544,13 +1544,13 @@
   transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
 
-.cinema-archive-open {
+button.cinema-archive-open {
   justify-self: center;
   min-width: min(270px, 100%);
   color: #f0d8a8;
 }
 
-.cinema-archive-open:hover,
+button.cinema-archive-open:hover,
 .cinema-screening-return:hover,
 .cinema-info-panel button:hover {
   border-color: #f1d7a5;
@@ -1576,6 +1576,7 @@
     #0a0d13;
   scrollbar-color: #778798 #0b1017;
   scrollbar-width: thin;
+  transform: translateZ(0);
 }
 
 .cinema-archive-header {
@@ -1635,13 +1636,43 @@
 }
 
 .cinema-archive-tile {
+  contain: content;
   width: 100%;
   max-width: none;
+}
+
+.cinema-archive-tile[data-category="beyond-stars"] {
+  background: linear-gradient(180deg, #07172e, #0b2340 40%, #07172e);
+}
+
+.cinema-archive-tile[data-category="time-reality"] {
+  background: linear-gradient(180deg, #21172a, #311f36 40%, #21172a);
+}
+
+.cinema-archive-tile[data-category="future-humanity"] {
+  background: linear-gradient(180deg, #081c25, #0b2c39 40%, #081c25);
+}
+
+.cinema-archive-tile[data-category="unknown"] {
+  background: linear-gradient(180deg, #1a171d, #281d25 40%, #1a171d);
+}
+
+.cinema-archive-view.is-scrolling .cinema-archive-tile {
+  pointer-events: none;
 }
 
 .cinema-archive-tile .cinema-motif-svg,
 .cinema-archive-tile .cinema-motif-svg * {
   animation: none;
+}
+
+body.cinema-archive-open .env-interests,
+body.cinema-archive-open .env-interests::before,
+body.cinema-archive-open .env-interests::after,
+body.cinema-archive-open .env-interests :not(.cinema-archive-view, .cinema-archive-view *, .cinema-info-layer, .cinema-info-layer *),
+body.cinema-archive-open .env-interests :not(.cinema-archive-view, .cinema-archive-view *, .cinema-info-layer, .cinema-info-layer *)::before,
+body.cinema-archive-open .env-interests :not(.cinema-archive-view, .cinema-archive-view *, .cinema-info-layer, .cinema-info-layer *)::after {
+  animation-play-state: paused !important;
 }
 
 .cinema-screen[hidden],
@@ -2008,7 +2039,7 @@
   .cinema-film-tile::after,
   .cinema-info-dim,
   .cinema-info-panel,
-  .cinema-archive-open,
+  button.cinema-archive-open,
   .cinema-screening-return,
   .cinema-info-panel button {
     animation: none !important;

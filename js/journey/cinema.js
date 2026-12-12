@@ -21,6 +21,7 @@
   const infoPosition = document.querySelector("#cinema-info-position");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const motifCache = new Map();
+  const motifImageCache = new Map();
   const infoDim = document.createElement("div");
   infoDim.className = "cinema-info-dim";
   infoDim.setAttribute("aria-hidden", "true");
@@ -31,8 +32,14 @@
   let currentFilm = null;
   let infoOpener = null;
   let viewTransitionTimer = 0;
+  let archiveScrollTimer = 0;
   let screeningView = null;
   let archiveView = null;
+
+  function updateBackgroundAnimations() {
+    const active = cinemaZone.classList.contains("is-cinema-active");
+    document.body.classList.toggle("cinema-archive-open", active && (currentView === "archive" || !!currentFilm));
+  }
 
   // Keep each title's visual variation stable between renders.
   function hashTitle(title) {
@@ -71,6 +78,7 @@
       ? palette[palette.length - 1]
       : palette[1 + ((titleHash >>> 5) % (palette.length - 1))];
     const svg = svgElement("svg", {
+      xmlns: "http://www.w3.org/2000/svg",
       class: "cinema-motif-svg",
       viewBox: "0 0 320 240",
       preserveAspectRatio: "xMidYMid slice",
@@ -281,7 +289,7 @@
   }
 
   // Build an accessible tile and connect it to the in-screen details panel.
-  function createTile(film) {
+  function createTile(film, isArchive = false) {
     const category = categoryById.get(film.category);
     if (!category) throw new Error(`Unknown Cinema category: ${film.category}`);
 
@@ -296,7 +304,19 @@
     if (!motifCache.has(film.title)) {
       motifCache.set(film.title, createMotifSVG(film, category).outerHTML);
     }
-    tile.insertAdjacentHTML("beforeend", motifCache.get(film.title));
+    if (isArchive) {
+      if (!motifImageCache.has(film)) {
+        motifImageCache.set(film, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(motifCache.get(film.title))}`);
+      }
+      const motif = document.createElement("img");
+      motif.className = "cinema-motif-svg";
+      motif.alt = "";
+      motif.decoding = "async";
+      motif.src = motifImageCache.get(film);
+      tile.append(motif);
+    } else {
+      tile.insertAdjacentHTML("beforeend", motifCache.get(film.title));
+    }
 
     const copy = document.createElement("span");
     copy.className = "cinema-film-tile-copy";
@@ -404,6 +424,7 @@
   // Render featured titles from the shared data for both responsive layouts.
   function renderScreen() {
     currentView = "screening";
+    updateBackgroundAnimations();
     experience.classList.remove("is-archive");
     categoryTabs.hidden = false;
     const view = document.createElement("div");
@@ -453,6 +474,7 @@
   // Group every title by category for the scrollable archive view.
   function renderArchive() {
     currentView = "archive";
+    updateBackgroundAnimations();
     experience.classList.add("is-archive");
     categoryTabs.hidden = true;
     screeningView.hidden = true;
@@ -463,6 +485,13 @@
     }
     const archive = document.createElement("div");
     archive.className = "cinema-archive-view";
+    archive.addEventListener("scroll", () => {
+      archive.classList.add("is-scrolling");
+      window.clearTimeout(archiveScrollTimer);
+      archiveScrollTimer = window.setTimeout(() => {
+        archive.classList.remove("is-scrolling");
+      }, 150);
+    }, { passive: true });
 
     const header = document.createElement("header");
     header.className = "cinema-archive-header";
@@ -495,7 +524,7 @@
       const tiles = document.createElement("div");
       tiles.className = "cinema-archive-tiles";
       categoryFilms.forEach((film) => {
-        const tile = createTile(film);
+        const tile = createTile(film, true);
         tile.classList.add("cinema-archive-tile");
         tiles.append(tile);
       });
@@ -566,6 +595,7 @@
   // Open the modal-like panel and move focus into it.
   function openInfo(film) {
     currentFilm = film;
+    updateBackgroundAnimations();
     screenContent.inert = true;
     categoryTabs.inert = true;
     infoLayer.hidden = false;
@@ -586,6 +616,7 @@
   function closeInfo() {
     if (!currentFilm) return;
     currentFilm = null;
+    updateBackgroundAnimations();
     window.CinemaSound.setFilm(null);
     infoLayer.hidden = true;
     screen.classList.remove("has-info");
@@ -650,6 +681,7 @@
     cinemaZone.classList.toggle("is-cinema-active", isActive);
     window.CinemaSound.setSceneActive(isActive);
     if (!isActive && currentFilm) closeInfo();
+    updateBackgroundAnimations();
   }
 
   new IntersectionObserver((entries) => {
