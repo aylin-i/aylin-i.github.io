@@ -1150,7 +1150,7 @@ html.is-departing .journey-experience .scene.is-active {
   }
 
   .memory-photo:first-child {
-    width: 76%;
+    width: 62%;
     justify-self: start;
   }
 
@@ -1160,7 +1160,7 @@ html.is-departing .journey-experience .scene.is-active {
   }
 
   .memory-photo:first-child img {
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 4 / 5;
   }
 
   .memory-photo:last-child img {

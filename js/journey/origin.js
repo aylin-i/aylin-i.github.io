@@ -40,7 +40,7 @@
       viewerText: "A wireless system that transmits sound with a laser beam instead of radio. The transmitter used an audio amplifier and a laser diode; the receiver used a solar panel, an LM386 amplifier and a speaker. We modelled the circuits in Multisim, then built and tested a prototype that transmitted audio over up to 10 metres.",
       contribution: "My part: research, building and assembling the circuits, testing and presenting.",
       images: [
-        { file: "certificate-grade9.jpg", focus: "30% 40%", caption: "Certificates at the Republic final", alt: "Certificates at the Republic final" },
+        { file: "certificate-grade9.jpg", focus: "40% 50%", caption: "Certificates at the Republic final", alt: "Certificates at the Republic final" },
         { file: "laser.jpg", focus: "60% 65%", caption: "The prototype in the lab", alt: "The prototype in the lab" },
         { file: "laser-2.jpg", focus: "50% 50%", caption: "Transmitter and receiver", alt: "Transmitter and receiver" },
         { file: "laser-simulation.png", fit: "contain", caption: "Circuit simulation in Multisim", alt: "Circuit simulation in Multisim" }
