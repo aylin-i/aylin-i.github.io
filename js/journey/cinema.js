@@ -540,6 +540,7 @@
       infoCopy.append(note);
     }
     infoPosition.textContent = `${filmIndex + 1} / ${categoryFilms.length}`;
+    window.CinemaSound.setFilm(film, hashTitle(film.title));
   }
 
   // Open the modal-like panel and move focus into it.
@@ -565,6 +566,7 @@
   function closeInfo() {
     if (!currentFilm) return;
     currentFilm = null;
+    window.CinemaSound.setFilm(null);
     infoLayer.hidden = true;
     screen.classList.remove("has-info");
     screenContent.inert = false;
@@ -626,6 +628,7 @@
 
   function setActive(isActive) {
     cinemaZone.classList.toggle("is-cinema-active", isActive);
+    window.CinemaSound.setSceneActive(isActive);
     if (!isActive && currentFilm) closeInfo();
   }
 

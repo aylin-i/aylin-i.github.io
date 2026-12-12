@@ -27,6 +27,7 @@
     <script src="../js/journey/control-strip.js" defer></script>
     <script src="../js/journey/time-machine.js" defer></script>
     <script src="../js/journey/cinema-data.js" defer></script>
+    <script src="../js/journey/cinema-sound.js" defer></script>
     <script src="../js/journey/cinema.js" defer></script>
     <script src="../js/games/arcade-duel.js" defer></script>
     <script src="../js/journey/arcade-replay.js" defer></script>
@@ -184,6 +185,12 @@
             </header>
             <div class="cinema-experience" id="cinema-experience">
               <p class="cinema-marquee">NOW SHOWING · CINEMA DATABASE</p>
+              <div class="cinema-sound-controls" id="cinema-sound-controls" hidden>
+                <button class="cinema-sound-toggle" id="cinema-sound-toggle" type="button" aria-pressed="false">🔊 SOUND: OFF</button>
+                <label for="cinema-sound-volume">VOLUME</label>
+                <input id="cinema-sound-volume" type="range" min="0" max="100" value="50">
+                <span class="cinema-sound-status" id="cinema-sound-status" role="status"></span>
+              </div>
               <div class="cinema-category-tabs" id="cinema-tabs" role="tablist" aria-label="Cinema categories"></div>
               <div class="cinema-auditorium">
                 <div class="cinema-screen-frame">
