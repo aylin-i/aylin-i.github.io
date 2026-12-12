@@ -31,10 +31,10 @@
       viewerText: "A wireless system that transmits sound with a laser beam instead of radio. The transmitter used an audio amplifier and a laser diode; the receiver used a solar panel, an LM386 amplifier and a speaker. We modelled the circuits in Multisim, then built and tested a prototype that transmitted audio over up to 10 metres.",
       contribution: "My part: research, building and assembling the circuits, testing and presenting.",
       images: [
-        { file: "certificate-grade9.jpg", caption: "Certificates at the Republic final", alt: "Certificates at the Republic final" },
-        { file: "laser.jpg", caption: "The prototype in the lab", alt: "The prototype in the lab" },
-        { file: "laser-2.jpg", caption: "Transmitter and receiver", alt: "Transmitter and receiver" },
-        { file: "laser-simulation.png", caption: "Circuit simulation in Multisim", alt: "Circuit simulation in Multisim" }
+        { file: "certificate-grade9.jpg", focus: "30% 40%", caption: "Certificates at the Republic final", alt: "Certificates at the Republic final" },
+        { file: "laser.jpg", focus: "60% 65%", caption: "The prototype in the lab", alt: "The prototype in the lab" },
+        { file: "laser-2.jpg", focus: "50% 50%", caption: "Transmitter and receiver", alt: "Transmitter and receiver" },
+        { file: "laser-simulation.png", fit: "contain", caption: "Circuit simulation in Multisim", alt: "Circuit simulation in Multisim" }
       ]
     },
     {
@@ -50,9 +50,9 @@
       viewerText: "A sustainable Smart University campus concept: solar panels, piezoelectric floors and staircases and thermoelectric generators for clean energy; silicon carbide (SiC) and barium titanate (BaTiO₃) for durability and efficiency; mesh Wi-Fi, fibre-optic connectivity and drones for smart infrastructure; vertical planting for sustainability. Our calculations estimated that the hybrid system could reduce the campus's energy consumption by up to 35–40%.",
       contribution: "Developed with a teammate. My part: planning the Smart University concept, researching the technologies, preparing our presentation, helping build the model and presenting.",
       images: [
-        { file: "smart-city-prototype.jpg", caption: "First prototype", alt: "First prototype" },
-        { file: "smart-city-final.jpg", caption: "Second model", alt: "Second model" },
-        { file: "smart-city-concept.jpg", caption: "Concept visualisation (AI-generated)", alt: "Concept visualisation (AI-generated)" }
+        { file: "smart-city-prototype.jpg", focus: "50% 55%", caption: "First prototype", alt: "First prototype" },
+        { file: "smart-city-final.jpg", focus: "50% 45%", caption: "Second model", alt: "Second model" },
+        { file: "smart-city-concept.jpg", focus: "50% 45%", caption: "Concept visualisation (AI-generated)", alt: "Concept visualisation (AI-generated)" }
       ]
     },
     {
@@ -63,6 +63,7 @@
       images: [
         {
           file: "attestat.jpg",
+          fit: "contain",
           caption: "Attestat with distinction (personal data removed)",
           alt: "Attestat with distinction (personal data removed)"
         }
@@ -82,6 +83,7 @@
       images: [
         {
           file: "ada-admission.jpg",
+          focus: "50% 35%",
           caption: "ARCHIVED ADMISSION RECORD",
           alt: "ARCHIVED ADMISSION RECORD"
         }
@@ -113,14 +115,17 @@
     });
   }
 
-  function createImageSlot(image, className, loading = "lazy") {
+  function createImageSlot(image, className, loading = "lazy", viewerImage = false) {
     const slot = document.createElement("div");
     slot.className = `record-image-slot ${className}`;
+    slot.classList.toggle("is-contained", image.fit === "contain");
     slot.setAttribute("aria-busy", "true");
 
     const img = document.createElement("img");
     img.alt = image.alt;
     img.loading = loading;
+    img.style.objectFit = viewerImage ? "contain" : image.fit || "cover";
+    img.style.objectPosition = viewerImage ? "50% 50%" : image.focus || "50% 50%";
     img.onerror = () => {
       if (img.dataset.rootFallback !== "true") {
         img.dataset.rootFallback = "true";
@@ -287,7 +292,7 @@
 
     function selectImage(index) {
       const image = record.images[index];
-      selectedImage.replaceChildren(createImageSlot(image, "record-viewer-image", "eager"));
+      selectedImage.replaceChildren(createImageSlot(image, "record-viewer-image", "eager", true));
       if (record.archiveStamp) {
         const stamp = document.createElement("span");
         stamp.className = "record-archive-stamp";

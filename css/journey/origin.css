@@ -377,6 +377,10 @@
   background: #07131d;
 }
 
+.record-image-slot.is-contained {
+  background: #fff;
+}
+
 .record-image-slot img {
   display: block;
   width: 100%;
@@ -564,17 +568,20 @@
 .record-viewer-image {
   width: 100%;
   aspect-ratio: 4 / 3;
+  max-height: 60vh;
+  max-height: 60svh;
   background: #06121b;
 }
 
 .record-viewer-image img {
   object-fit: contain;
+  object-position: 50% 50%;
 }
 
 .record-gallery.is-archived .record-viewer-image {
   overflow: visible;
   border: 0;
-  background: transparent;
+  background: #06121b;
 }
 
 .record-gallery.is-archived .record-viewer-image img {
