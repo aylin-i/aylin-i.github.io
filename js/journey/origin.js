@@ -5,7 +5,6 @@
   const journeyExperience = document.querySelector("#journey-experience");
   const locationLabel = document.querySelector("#journey-location");
   const siteHeader = document.querySelector(".site-header");
-  const journeyHud = document.querySelector(".journey-hud");
   const sectorReplayButton = document.querySelector("[data-replay-duel-sector]");
   const recordList = document.querySelector("#academic-record-list");
   const recordViewer = document.querySelector("#record-viewer");
@@ -120,16 +119,14 @@
     const headerStyle = window.getComputedStyle(siteHeader);
     const headerMargin = Number.parseFloat(headerStyle.marginTop) || 0;
     const headerSpace = siteHeader.getBoundingClientRect().height + headerMargin;
-    const hudSpace = journeyHud.getBoundingClientRect().height;
     document.body.style.setProperty("--journey-header-space", `${headerSpace}px`);
-    document.body.style.setProperty("--journey-hud-space", `${hudSpace}px`);
+    document.body.style.setProperty("--journey-hud-space", "0px");
   }
 
   updateStickyOffsets();
   if ("ResizeObserver" in window) {
     const stickyLayoutObserver = new ResizeObserver(updateStickyOffsets);
     stickyLayoutObserver.observe(siteHeader);
-    stickyLayoutObserver.observe(journeyHud);
   } else {
     window.addEventListener("resize", updateStickyOffsets);
   }
@@ -138,17 +135,14 @@
     updateStickyOffsets();
     const headerSpace = siteHeader.getBoundingClientRect().height
       + (Number.parseFloat(window.getComputedStyle(siteHeader).marginTop) || 0);
-    const top = window.scrollY + scene.getBoundingClientRect().top
-      - headerSpace - journeyHud.getBoundingClientRect().height;
+    const top = window.scrollY + scene.getBoundingClientRect().top - headerSpace;
     window.scrollTo(0, Math.max(0, top));
   }
 
   function updateHud() {
     const sectorNumber = String(currentSector + 1).padStart(2, "0");
-    const sectorName = currentSector === 3
-      ? `${sectorNames[currentSector]} · ${interestNames[currentInterest]}`
-      : sectorNames[currentSector];
-    locationLabel.textContent = `DESTINATION: ORIGIN · SECTOR ${sectorNumber} / 04 · ${sectorName}`;
+    const sectorName = currentSector === 3 ? interestNames[currentInterest] : sectorNames[currentSector];
+    locationLabel.textContent = `ORIGIN · ${sectorNumber} / 04 · ${sectorName}`;
 
     sectorButtons.forEach((button, index) => {
       if (index === currentSector) {
@@ -577,6 +571,7 @@
       scene.querySelector(".scene-label").focus({ preventScroll: true });
     }
     scrollSceneToTop(scene);
+    document.dispatchEvent(new Event("journey:scenechange"));
   }
 
   async function goToSector(index, options = {}) {

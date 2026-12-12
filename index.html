@@ -21,17 +21,27 @@
     <link rel="stylesheet" href="css/journey/origin.css">
     <link rel="stylesheet" href="css/games/arcade-duel.css">
     <script src="js/main.js" defer></script>
+    <script src="js/journey/control-strip.js" defer></script>
     <script src="js/home.js" defer></script>
     <script src="js/games/arcade-duel.js" defer></script>
     <script src="js/journey/arcade-replay.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header journey-control-strip">
       <a class="wordmark" href="index.html">THE TIME ARCHIVE</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation journey-sector-navigation">
         <span>MENU</span>
         <span class="menu-toggle-icon" aria-hidden="true"></span>
       </button>
+      <div class="journey-hud">
+        <p class="journey-location" id="mission-journey-location">MISSION · ENTRY POINT</p>
+        <nav class="journey-index" id="journey-sector-navigation" aria-label="Journey sectors">
+          <a href="journey/origin.html#sector-1" aria-label="Go to sector 01: Origins">01</a>
+          <a href="journey/origin.html#sector-2" aria-label="Go to sector 02: Academic Database">02</a>
+          <a href="journey/origin.html#sector-3" aria-label="Go to sector 03: Skills">03</a>
+          <a href="journey/origin.html#sector-4" aria-label="Go to sector 04: Interests">04</a>
+        </nav>
+      </div>
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
         <a href="index.html" aria-current="page"><span class="nav-label-reading">HOME</span><span class="nav-label-journey">MISSION</span></a>
         <a href="pages/about.html" data-origin-link data-reading-href="pages/about.html" data-journey-href="journey/origin.html"><span class="nav-label-reading">ABOUT</span><span class="nav-label-journey">ORIGIN</span></a>

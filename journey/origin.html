@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="../css/journey/cinema.css">
     <link rel="stylesheet" href="../css/games/arcade-duel.css">
     <script src="../js/main.js" defer></script>
+    <script src="../js/journey/control-strip.js" defer></script>
     <script src="../js/journey/time-machine.js" defer></script>
     <script src="../js/journey/cinema-data.js" defer></script>
     <script src="../js/journey/cinema.js" defer></script>
@@ -32,12 +33,21 @@
     <script src="../js/journey/origin.js" defer></script>
   </head>
   <body class="journey-page">
-    <header class="site-header">
+    <header class="site-header journey-control-strip">
       <a class="wordmark" href="../index.html">THE TIME ARCHIVE</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation journey-sector-navigation">
         <span>MENU</span>
         <span class="menu-toggle-icon" aria-hidden="true"></span>
       </button>
+      <div class="journey-hud">
+        <p class="journey-location" id="journey-location" aria-live="polite">ORIGIN · 01 / 04 · ORIGINS</p>
+        <nav class="journey-index" id="journey-sector-navigation" aria-label="Journey sectors">
+          <button type="button" data-sector-target="0" aria-label="Go to sector 01: Origins" aria-current="step">01</button>
+          <button type="button" data-sector-target="1" aria-label="Go to sector 02: Academic Database">02</button>
+          <button type="button" data-sector-target="2" aria-label="Go to sector 03: Skills">03</button>
+          <button type="button" data-sector-target="3" aria-label="Go to sector 04: Interests">04</button>
+        </nav>
+      </div>
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
         <a href="../index.html">MISSION</a>
         <a href="../pages/about.html" data-origin-link data-reading-href="../pages/about.html" data-journey-href="origin.html" aria-current="page">ORIGIN</a>
@@ -47,16 +57,6 @@
         <button class="mode-switch" type="button" aria-pressed="true">◑ JOURNEY</button>
       </nav>
     </header>
-
-    <div class="journey-hud" role="region" aria-label="Journey navigation">
-      <p class="journey-location" id="journey-location" aria-live="polite">DESTINATION: ORIGIN · SECTOR 01 / 04 · ORIGINS</p>
-      <nav class="journey-index" aria-label="Journey sectors">
-        <button type="button" data-sector-target="0" aria-label="Go to sector 01: Origins" aria-current="step">01</button>
-        <button type="button" data-sector-target="1" aria-label="Go to sector 02: Academic Database">02</button>
-        <button type="button" data-sector-target="2" aria-label="Go to sector 03: Skills">03</button>
-        <button type="button" data-sector-target="3" aria-label="Go to sector 04: Interests">04</button>
-      </nav>
-    </div>
 
     <main class="journey-experience" id="journey-experience">
       <section class="scene env-childhood is-active" id="sector-1" aria-labelledby="sector-1-title" aria-hidden="false">

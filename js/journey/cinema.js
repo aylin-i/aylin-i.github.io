@@ -58,8 +58,11 @@
       return seed / 4294967296;
     };
     const palette = category.palette;
-    const accent = palette[1 + (hashTitle(film.title) % (palette.length - 1))];
-    const highlight = palette[1 + ((hashTitle(film.title) >>> 5) % (palette.length - 1))];
+    const titleHash = hashTitle(film.title);
+    const accent = palette[1 + (titleHash % (palette.length - 1))];
+    const highlight = category.motif === "unknown"
+      ? palette[palette.length - 1]
+      : palette[1 + ((titleHash >>> 5) % (palette.length - 1))];
     const svg = svgElement("svg", {
       class: "cinema-motif-svg",
       viewBox: "0 0 320 240",
@@ -223,8 +226,8 @@
       const gradientId = `unknown-glow-${hashTitle(film.title)}`;
       const defs = addSvgElement(svg, "defs");
       const gradient = addSvgElement(defs, "radialGradient", { id: gradientId });
-      addSvgElement(gradient, "stop", { offset: "0%", "stop-color": highlight, "stop-opacity": 0.75 });
-      addSvgElement(gradient, "stop", { offset: "46%", "stop-color": accent, "stop-opacity": 0.24 });
+      addSvgElement(gradient, "stop", { offset: "0%", "stop-color": highlight, "stop-opacity": 0.94 });
+      addSvgElement(gradient, "stop", { offset: "46%", "stop-color": accent, "stop-opacity": 0.42 });
       addSvgElement(gradient, "stop", { offset: "100%", "stop-color": palette[0], "stop-opacity": 0 });
 
       const centerX = 126 + Math.round(random() * 68);
@@ -246,7 +249,7 @@
           fill: "none",
           stroke: index === 1 ? highlight : accent,
           "stroke-width": index === 1 ? 2 : 1,
-          opacity: 0.7 - index * 0.12
+          opacity: 0.9 - index * 0.1
         });
       });
       addSvgElement(composition, "path", {
@@ -254,7 +257,7 @@
         fill: "none",
         stroke: highlight,
         "stroke-width": 1.5,
-        opacity: 0.7
+        opacity: 0.9
       });
       for (let index = 0; index < 10; index += 1) {
         addSvgElement(composition, "circle", {
@@ -262,7 +265,7 @@
           cy: Math.round(random() * 240),
           r: 1 + random() * 2,
           fill: index % 3 ? accent : highlight,
-          opacity: 0.45 + random() * 0.4
+          opacity: 0.72 + random() * 0.28
         });
       }
     }
@@ -278,6 +281,7 @@
     const tile = document.createElement("button");
     tile.type = "button";
     tile.className = "cinema-film-tile";
+    tile.dataset.category = film.category;
     tile.setAttribute("aria-label", `${film.title} (${film.year})`);
     tile.style.setProperty("--tile-base", category.palette[0]);
     tile.style.setProperty("--tile-accent", category.palette[1]);

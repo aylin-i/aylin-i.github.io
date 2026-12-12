@@ -4,34 +4,34 @@ Personal portfolio website for **SITE 1101: Principles of Information Systems** 
 
 🔗 Live site: https://aylin-i.github.io
 
-## Concept
-The Time Archive offers two ways to explore the portfolio: a clear Reading Mode profile and an Interactive Journey, whose sector scenes are under construction.
+## Two ways to explore
+- **Reading Mode (default)** — a clean, professional portfolio: Home, About, Projects, Future and Contact.
+- **Interactive Journey** — a retro-futuristic time machine that travels through my story, sector by sector, with a final arcade mission.
+
+The mode switch is in the navigation bar on every page.
 
 ## Pages
-- **Mission (Home)** — the Control Room: introduction, profile photo and mode selection.
-- **Origin (About)** — background, languages, academic record, capabilities and interests in Reading Mode.
-- **Interactive Journey** — the first sector scene is a placeholder for upcoming work.
-- **Laboratory (Projects)** — Project 1 (Logic Gates), Project 2 (Hour of Code), Project 3 (Line-Following Robot).
+- **Home / Mission** — introduction and profile photo; entrance to the Interactive Journey.
+- **About / Origin** — background, languages, education and achievements, skills and interests.
+- **Projects / Laboratory** — Project 1 (Logic Gates from Transistors), Project 2 (Hour of Code), Project 3 (Line-Following Robot), each with a video and an interactive lab demo (Gate Lab).
 - **Future** — areas I want to explore and my long-term direction.
 - **Contact** — email and GitHub.
 
-## Modes
-- **Reading Mode** — a straightforward profile and portfolio overview.
-- **Interactive Journey** — animated travel into story-driven sector scenes, being built in later steps.
+## The Interactive Journey (gamified About page)
+Four sectors connected by animated time-machine transitions: Origins, Academic Database (interactive records and documents), Skills (a machine scan), and Interests (a cinema database of 34 sci-fi titles, an art studio and space). A mysterious machine, CHRONOS-9, follows the journey and finally tries to take over the time machine, which leads to an arcade-style final duel (skippable and replayable). All personal information stays readable without playing.
 
 ## Technologies
-HTML, CSS and vanilla JavaScript — no frameworks. Hosted on GitHub Pages. Fonts: Oswald, IBM Plex Sans and VT323 (Google Fonts). Developed in VS Code with the help of GitHub Copilot.
+HTML, CSS and vanilla JavaScript — no frameworks. Hosted on GitHub Pages. Fonts: Oswald, IBM Plex Sans, IBM Plex Mono and VT323 (Google Fonts). All visuals are original (CSS/SVG) or my own photos; no film posters or studio artwork are used. Developed in VS Code with the help of GitHub Copilot.
 
 ## Structure
-```
-index.html          Home page
-pages/              About, Projects, Future, Contact
-journey/            Interactive Journey scenes
-css/                base.css, layout.css + one stylesheet per page / feature
-css/games/          Game and lab-demo styles
-js/                 main.js (navigation) + one script per page / feature
-js/games/           Interactive Journey and lab-demo scripts
-images/             photos used on the site
+```text
+index.html              Home (Reading Mode) / Mission (Journey)
+pages/                  About, Projects, Future, Contact
+journey/origin.html     Interactive Journey (4 sectors)
+css/                    shared styles, page styles, reading-theme.css
+css/journey/, js/journey/   time machine, sectors, cinema
+css/games/, js/games/   Gate Lab demo and the arcade duel
+images/, images/records/   photos and documents
 ```
 
 ## Run locally

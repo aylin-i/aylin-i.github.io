@@ -183,21 +183,42 @@
   position: absolute;
   top: 46%;
   left: 50%;
-  width: 9px;
-  height: 9px;
-  border: 2px solid #21090d;
+  width: clamp(16px, 3.8vmin, 30px);
+  aspect-ratio: 1;
+  border: 1px solid #732630;
   border-radius: 50%;
-  background: var(--color-warning-red);
-  box-shadow: 0 0 7px 2px rgb(184 60 60 / 52%);
+  background:
+    radial-gradient(circle, #070a0d 0 38%, transparent 39%),
+    repeating-conic-gradient(from -22.5deg, #333c40 0deg 38deg, #0c1114 39deg 45deg);
+  box-shadow: inset 0 0 8px #000, 0 0 9px 2px rgb(184 60 60 / 46%);
   transform: translate(-50%, -50%);
+}
+
+.chronos-eye::before {
+  position: absolute;
+  inset: 30%;
+  border: 1px solid rgb(234 70 82 / 92%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(184 60 60 / 24%), transparent 72%);
+  box-shadow: 0 0 8px 1px rgb(184 60 60 / 56%);
+  content: "";
 }
 
 .chronos-eye::after {
   position: absolute;
-  inset: 28%;
-  border-radius: 50%;
-  background: #10090d;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 3px,
+    rgb(245 76 86 / 15%) 3px 4px
+  );
   content: "";
+}
+
+.chronos-presence.is-silhouette .chronos-eye,
+.chronos-presence.is-final .chronos-eye {
+  animation: chronos-eye-pulse 2s ease-in-out infinite;
 }
 
 .chronos-presence.is-shadow {
@@ -217,8 +238,8 @@
 .chronos-presence.is-final .chronos-eye {
   width: 86%;
   height: 86%;
-  border-width: clamp(7px, 2vmin, 18px);
-  box-shadow: 0 0 38px 16px rgb(184 60 60 / 62%);
+  border-width: clamp(2px, 0.5vmin, 7px);
+  box-shadow: inset 0 0 34px rgb(0 0 0 / 90%), 0 0 42px 12px rgb(184 60 60 / 48%);
 }
 
 .chronos-redlight {
@@ -696,5 +717,17 @@
   .chronos-ending.is-dissolving .chronos-log-panel,
   .chronos-ending.is-dissolving .chronos-log-panel::after {
     animation: none !important;
+  }
+}
+
+@keyframes chronos-eye-pulse {
+  0%, 100% {
+    filter: brightness(0.94);
+    transform: translate(-50%, -50%) scale(0.985);
+  }
+
+  50% {
+    filter: brightness(1.12);
+    transform: translate(-50%, -50%) scale(1.015);
   }
 }
