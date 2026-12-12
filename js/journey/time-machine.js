@@ -1,0 +1,123 @@
+(() => {
+  let activeTrip = null;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Hook for future CHRONOS-9 cameos; intentionally inert for now.
+  function playCameo(type) {
+    void type;
+  }
+
+  function travel(options = {}) {
+    if (activeTrip) activeTrip.skip();
+
+    const variant = ["past", "future", "short"].includes(options.variant)
+      ? options.variant
+      : "past";
+    const label = typeof options.label === "string" && options.label
+      ? options.label
+      : "DESTINATION";
+    const cameo = options.cameo;
+    if (cameo) playCameo(cameo);
+
+    const timing = variant === "short"
+      ? { depart: 200, travel: 620, arrive: 200, fade: 80 }
+      : { depart: 300, travel: 900, arrive: 300, fade: 100 };
+    const motionReduced = reducedMotion.matches;
+    const previousFocus = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    const overlay = document.createElement("div");
+    overlay.className = `time-machine-overlay variant-${variant}`;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Time travel in progress");
+    overlay.innerHTML = `
+      <div class="time-machine-wall">
+        <div class="time-machine-header">
+          <span>TIME ARCHIVE · TRANSIT SYSTEM</span>
+          <button class="time-machine-skip" type="button">SKIP · ✕</button>
+        </div>
+        <div class="porthole-rim" aria-hidden="true">
+          <i class="porthole-rivet"></i>
+          <i class="porthole-rivet"></i>
+          <i class="porthole-rivet"></i>
+          <i class="porthole-rivet"></i>
+          <div class="porthole-glass">
+            <div class="streak-field"></div>
+          </div>
+        </div>
+        <div class="machine-bottom">
+          <p class="travel-status" aria-live="polite"></p>
+          <div class="analog-gauge" aria-hidden="true"><span class="gauge-needle"></span></div>
+        </div>
+      </div>
+    `;
+    overlay.querySelector(".travel-status").textContent = `IN TRANSIT · ${label}`;
+
+    return new Promise((resolve) => {
+      let completed = false;
+      const timers = [];
+      const skip = () => finish();
+
+      function finish() {
+        if (completed) return;
+        completed = true;
+        timers.forEach((timer) => window.clearTimeout(timer));
+        document.removeEventListener("keydown", handleKeydown, true);
+        overlay.classList.add("is-fading");
+
+        window.setTimeout(() => {
+          overlay.remove();
+          if (activeTrip?.overlay === overlay) {
+            activeTrip = null;
+            if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+          }
+          resolve();
+        }, motionReduced ? 150 : timing.fade);
+      }
+
+      function handleKeydown(event) {
+        if (event.key === "Tab") {
+          event.preventDefault();
+          overlay.querySelector(".time-machine-skip").focus({ preventScroll: true });
+          return;
+        }
+
+        if ([" ", "Spacebar", "Enter", "Escape"].includes(event.key)) {
+          event.preventDefault();
+          event.stopPropagation();
+          skip();
+        }
+      }
+
+      const trip = { overlay, skip };
+      activeTrip = trip;
+      overlay.addEventListener("click", skip);
+      document.addEventListener("keydown", handleKeydown, true);
+      document.body.append(overlay);
+      window.requestAnimationFrame(() => {
+        overlay.classList.add("is-visible");
+        if (!motionReduced) overlay.classList.add("phase-depart");
+        overlay.querySelector(".time-machine-skip").focus({ preventScroll: true });
+      });
+
+      if (motionReduced) {
+        timers.push(window.setTimeout(finish, 150));
+        return;
+      }
+
+      timers.push(window.setTimeout(() => {
+        overlay.classList.remove("phase-depart");
+        overlay.classList.add("phase-travel");
+      }, timing.depart));
+      timers.push(window.setTimeout(() => {
+        overlay.classList.remove("phase-travel");
+        overlay.classList.add("phase-arrive");
+      }, timing.depart + timing.travel));
+      timers.push(window.setTimeout(finish, timing.depart + timing.travel + timing.arrive));
+    });
+  }
+
+  window.TimeMachine = Object.freeze({ travel });
+})();

@@ -2,12 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      document.documentElement.dataset.mode = "journey";
+      try {
+        localStorage.setItem("ta-mode", "journey");
+      } catch (error) {
+        console.warn("Could not save Journey Mode.", error);
+      }
+
+      if (window.location.hash === "#depart") {
+        document.documentElement.classList.add("is-departing");
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Interactive Journey — The Time Archive">
     <title>INTERACTIVE JOURNEY | THE TIME ARCHIVE</title>
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/journey/time-machine.css">
+    <link rel="stylesheet" href="../css/journey/origin.css">
     <script src="../js/main.js" defer></script>
+    <script src="../js/journey/time-machine.js" defer></script>
+    <script src="../js/journey/origin.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -26,8 +42,67 @@
       </nav>
     </header>
 
-    <main class="page-shell journey-placeholder">
-      <p>INTERACTIVE JOURNEY — SECTOR SCENES UNDER CONSTRUCTION</p>
+    <div class="journey-hud" role="region" aria-label="Journey navigation">
+      <p class="journey-location" id="journey-location" aria-live="polite">DESTINATION: ORIGIN · SECTOR 01 / 04 · ORIGINS</p>
+      <nav class="journey-index" aria-label="Journey sectors">
+        <button type="button" data-sector-target="0" aria-label="Go to sector 01: Origins" aria-current="step">01</button>
+        <button type="button" data-sector-target="1" aria-label="Go to sector 02: Academic Database">02</button>
+        <button type="button" data-sector-target="2" aria-label="Go to sector 03: Skills">03</button>
+        <button type="button" data-sector-target="3" aria-label="Go to sector 04: Interests">04</button>
+      </nav>
+    </div>
+
+    <main class="journey-experience" id="journey-experience">
+      <section class="scene env-childhood is-active" id="sector-1" aria-labelledby="sector-1-title" aria-hidden="false">
+        <header class="scene-heading">
+          <h1 class="scene-label" id="sector-1-title" tabindex="-1">SECTOR 01 · ORIGINS</h1>
+        </header>
+        <div class="scene-content">
+          <div class="memory-photo-gallery" role="group" aria-label="Archived childhood photographs">
+            <figure class="memory-photo">
+              <img src="../images/childhood.jpg" alt="Aylin as a young child">
+            </figure>
+            <figure class="memory-photo">
+              <img src="../images/childhood-2.jpg" alt="Aylin at an older age">
+            </figure>
+          </div>
+          <p class="memory-caption">ARCHIVED MEMORY · TÜRKIYE</p>
+          <p class="scene-story">Born in Izmir, Türkiye — where I spent my first three years.</p>
+          <div class="scene-actions">
+            <button class="scene-action" type="button" data-next-sector="1">CONTINUE →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene env-academic" id="sector-2" aria-labelledby="sector-2-title" aria-hidden="true">
+        <header class="scene-heading">
+          <h1 class="scene-label" id="sector-2-title" tabindex="-1">SECTOR 02 · ACADEMIC DATABASE</h1>
+          <p class="scene-status">SCENE UNDER CONSTRUCTION</p>
+        </header>
+        <div class="scene-actions">
+          <button class="scene-action" type="button" data-next-sector="2">CONTINUE →</button>
+        </div>
+      </section>
+
+      <section class="scene env-skills" id="sector-3" aria-labelledby="sector-3-title" aria-hidden="true">
+        <header class="scene-heading">
+          <h1 class="scene-label" id="sector-3-title" tabindex="-1">SECTOR 03 · SKILLS</h1>
+          <p class="scene-status">SCENE UNDER CONSTRUCTION</p>
+        </header>
+        <div class="scene-actions">
+          <button class="scene-action" type="button" data-next-sector="3">CONTINUE →</button>
+        </div>
+      </section>
+
+      <section class="scene env-interests" id="sector-4" aria-labelledby="sector-4-title" aria-hidden="true">
+        <header class="scene-heading">
+          <h1 class="scene-label" id="sector-4-title" tabindex="-1">SECTOR 04 · INTERESTS</h1>
+          <p class="scene-status">SCENE UNDER CONSTRUCTION</p>
+        </header>
+        <div class="scene-actions">
+          <button class="scene-action" type="button" data-travel-future>TRAVEL TO THE FUTURE →</button>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

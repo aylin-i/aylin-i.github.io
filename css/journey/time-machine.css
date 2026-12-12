@@ -1,0 +1,371 @@
+.time-machine-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(2 8 12 / 94%);
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+.time-machine-overlay.is-visible {
+  opacity: 1;
+}
+
+.time-machine-overlay.is-fading {
+  opacity: 0;
+}
+
+.time-machine-wall {
+  position: relative;
+  display: grid;
+  width: min(720px, 100%);
+  justify-items: center;
+  gap: clamp(14px, 3vh, 24px);
+  padding: clamp(18px, 4vw, 34px);
+  overflow: hidden;
+  border: 2px solid #80673e;
+  border-radius: 12px;
+  background:
+    linear-gradient(90deg, transparent 0 49.8%, rgb(240 229 206 / 5%) 50%, transparent 50.2%),
+    radial-gradient(ellipse at 50% 25%, rgb(16 52 58 / 75%), transparent 58%),
+    linear-gradient(160deg, #17323a, #081722 72%);
+  box-shadow:
+    inset 0 0 0 5px rgb(177 139 80 / 12%),
+    inset 0 16px 30px rgb(0 0 0 / 32%),
+    0 18px 58px rgb(0 0 0 / 54%);
+  color: var(--color-cream);
+  text-align: center;
+}
+
+.time-machine-wall::before,
+.time-machine-wall::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.time-machine-wall::before {
+  inset: 11px;
+  border: 1px solid rgb(177 139 80 / 28%);
+  border-radius: 7px;
+}
+
+.time-machine-wall::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(transparent, rgb(177 139 80 / 14%), transparent);
+}
+
+.time-machine-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-brass);
+  font: 0.85rem var(--font-crt);
+  letter-spacing: 0.08em;
+}
+
+.time-machine-skip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid rgb(177 139 80 / 72%);
+  border-radius: 3px;
+  background: rgb(8 23 34 / 72%);
+  color: var(--color-cream);
+  font: 1rem var(--font-crt);
+  cursor: pointer;
+}
+
+.time-machine-skip:hover,
+.time-machine-skip:focus-visible {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.porthole-rim {
+  position: relative;
+  display: grid;
+  width: clamp(230px, 52vw, 370px);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 13px;
+  border: 8px solid #80673e;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e0c17e, #8b6c3e 25%, #c3a064 54%, #5f4b31);
+  box-shadow:
+    inset 0 3px 4px rgb(255 255 255 / 28%),
+    inset 0 -7px 12px rgb(0 0 0 / 36%),
+    0 10px 24px rgb(0 0 0 / 40%);
+}
+
+.porthole-rivet {
+  position: absolute;
+  z-index: 3;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #efd89e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6dfa3, #80673e 72%);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 58%);
+}
+
+.porthole-rivet:nth-of-type(1) {
+  top: 9%;
+  left: 50%;
+}
+
+.porthole-rivet:nth-of-type(2) {
+  top: 50%;
+  right: 9%;
+}
+
+.porthole-rivet:nth-of-type(3) {
+  bottom: 9%;
+  left: 50%;
+}
+
+.porthole-rivet:nth-of-type(4) {
+  top: 50%;
+  left: 9%;
+}
+
+.porthole-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid #030a0c;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 52% 46%, rgb(26 56 60 / 75%), transparent 62%),
+    #061118;
+  box-shadow: inset 0 0 28px rgb(0 0 0 / 88%);
+}
+
+.porthole-glass::before,
+.porthole-glass::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.porthole-glass::before {
+  background: linear-gradient(128deg, rgb(255 255 255 / 15%), transparent 26% 73%, rgb(255 255 255 / 4%));
+}
+
+.porthole-glass::after {
+  inset: 4%;
+  border: 1px solid rgb(240 229 206 / 10%);
+  border-radius: 50%;
+}
+
+.streak-field {
+  position: absolute;
+  inset: -35%;
+  opacity: 0;
+}
+
+.variant-past .streak-field,
+.variant-short .streak-field {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 24px,
+      rgb(255 189 89 / 12%) 25px,
+      rgb(255 226 175 / 78%) 27px,
+      transparent 30px 51px
+    );
+}
+
+.variant-future .streak-field {
+  inset: -5%;
+  background: repeating-conic-gradient(
+    from 2deg,
+    transparent 0deg 7deg,
+    rgb(190 224 255 / 70%) 7.3deg 7.65deg,
+    transparent 8deg 12deg
+  );
+  mask-image: radial-gradient(circle, transparent 0 8%, #000 20% 75%, transparent 100%);
+  opacity: 0;
+}
+
+.phase-travel.variant-past .streak-field,
+.phase-travel.variant-short .streak-field {
+  animation: porthole-streak-left 900ms linear both;
+}
+
+.phase-travel.variant-short .streak-field {
+  animation-duration: 620ms;
+}
+
+.phase-travel.variant-future .streak-field {
+  animation: porthole-streak-outward 900ms cubic-bezier(0.15, 0.55, 0.45, 1) both;
+}
+
+.machine-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(420px, 100%);
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.travel-status {
+  min-height: 42px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid rgb(177 139 80 / 64%);
+  background: rgb(5 17 24 / 88%);
+  color: var(--color-amber);
+  font: 1.25rem/1.1 var(--font-crt);
+  letter-spacing: 0.045em;
+  text-align: center;
+}
+
+.analog-gauge {
+  position: relative;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border: 2px solid #8e754a;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #102730 0 58%, transparent 60%),
+    conic-gradient(from 225deg, #b18b50 0deg 2deg, transparent 2deg 41deg, #b18b50 42deg 44deg, transparent 44deg 87deg, #b18b50 88deg 90deg, transparent 90deg 133deg, #b18b50 134deg 136deg, transparent 136deg 179deg, #b18b50 180deg 182deg, transparent 182deg);
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / 65%);
+}
+
+.gauge-needle {
+  position: absolute;
+  top: 10px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 19px;
+  border-radius: 2px;
+  background: var(--color-amber);
+  transform: rotate(-42deg);
+  transform-origin: 50% 100%;
+  transition: transform 180ms ease-out;
+}
+
+.phase-depart .gauge-needle {
+  transform: rotate(65deg);
+}
+
+.phase-travel .gauge-needle {
+  transform: rotate(125deg);
+}
+
+.phase-arrive .gauge-needle {
+  transform: rotate(-18deg);
+}
+
+.time-machine-overlay.phase-depart {
+  animation: machine-depart-shudder 300ms steps(2, end) both;
+}
+
+.time-machine-overlay.phase-arrive {
+  animation: machine-arrive-shudder 300ms ease-out both;
+}
+
+.time-machine-overlay.variant-short.phase-arrive {
+  animation-duration: 200ms;
+}
+
+@keyframes machine-depart-shudder {
+  0% { transform: translateX(0); }
+  22% { transform: translateX(-5px); }
+  44% { transform: translateX(4px); }
+  66% { transform: translateX(-3px); }
+  84% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes machine-arrive-shudder {
+  0% { transform: translateY(-2px); }
+  38% { transform: translateY(2px); }
+  72% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes porthole-streak-left {
+  0% { transform: translateX(150px); opacity: 0; }
+  12% { opacity: 0.95; }
+  85% { opacity: 0.8; }
+  100% { transform: translateX(-180px); opacity: 0; }
+}
+
+@keyframes porthole-streak-outward {
+  0% { transform: scale(0.18); opacity: 0; }
+  16% { opacity: 0.95; }
+  78% { opacity: 0.82; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .time-machine-wall {
+    gap: 16px;
+    padding: 22px 14px;
+  }
+
+  .time-machine-header {
+    font-size: 0.72rem;
+  }
+
+  .porthole-rim {
+    width: min(68vw, 290px);
+    padding: 10px;
+    border-width: 6px;
+  }
+
+  .machine-bottom {
+    gap: 10px;
+  }
+
+  .travel-status {
+    min-height: 38px;
+    padding: 9px 10px;
+    font-size: 1.05rem;
+  }
+
+  .analog-gauge {
+    width: 48px;
+    height: 48px;
+  }
+
+  .gauge-needle {
+    top: 8px;
+    height: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-machine-overlay {
+    animation: none !important;
+    transition-duration: 150ms;
+  }
+
+  .time-machine-overlay *,
+  .time-machine-overlay *::before,
+  .time-machine-overlay *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .streak-field {
+    display: none;
+  }
+}

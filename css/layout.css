@@ -71,6 +71,11 @@ html[data-mode="journey"] .nav-label-reading {
   display: none;
 }
 
+html[data-mode="reading"] .journey-wording,
+html[data-mode="journey"] .reading-wording {
+  display: none;
+}
+
 .site-nav a {
   padding: 10px 12px;
   border: 1px solid transparent;
