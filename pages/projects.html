@@ -8,8 +8,11 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/games/lab-demos.css">
     <script src="../js/main.js" defer></script>
     <script src="../js/projects.js" defer></script>
+    <script src="../js/games/gate-lab.js" defer></script>
+    <script src="../js/games/lab-modal.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -50,6 +53,9 @@
               <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-01-info">INFO</button>
               <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-01-contribution">MY CONTRIBUTION</button>
             </div>
+            <div class="project-demo-row">
+              <button class="try-demo" type="button" data-demo="exp-01" data-demo-title="LAB DEMO · EXP-01 · GATE LAB">▶ TRY IT</button>
+            </div>
             <div class="project-detail" id="project-01-info" aria-hidden="true">
               <div class="project-detail-inner">
                 <p>Built in the ADA University Makerspace with NPN transistors, resistors, LEDs and push buttons. We also built a NOR gate by accident and attempted an XOR gate with Team 8 — it worked in testing but not on campus. The Power Grid on my Mission page is based on this project.</p>
@@ -78,6 +84,9 @@
             <div class="project-toggles">
               <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-02-info">INFO</button>
               <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-02-contribution">MY CONTRIBUTION</button>
+            </div>
+            <div class="project-demo-row">
+              <button class="try-demo" type="button" data-demo="exp-02" data-demo-title="LAB DEMO · EXP-02 · HOUR OF CODE">▶ TRY IT</button>
             </div>
             <div class="project-detail" id="project-02-info" aria-hidden="true">
               <div class="project-detail-inner">
@@ -108,6 +117,9 @@
               <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-03-info">INFO</button>
               <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-03-contribution">MY CONTRIBUTION</button>
             </div>
+            <div class="project-demo-row">
+              <button class="try-demo" type="button" data-demo="exp-03" data-demo-title="LAB DEMO · EXP-03 · LINE-FOLLOWING ROBOT">▶ TRY IT</button>
+            </div>
             <div class="project-detail" id="project-03-info" aria-hidden="true">
               <div class="project-detail-inner">
                 <p>The robot uses a light sensor and code written in MakeCode (JavaScript). It calibrates black and white before starting and steers smoothly to stay on the line.</p>
@@ -122,6 +134,16 @@
         </article>
       </section>
     </main>
+
+    <dialog class="lab-dialog" id="lab-demo-dialog" aria-labelledby="lab-dialog-title">
+      <div class="lab-dialog-frame">
+        <header class="lab-dialog-header">
+          <h2 id="lab-dialog-title"></h2>
+          <button class="lab-dialog-close" type="button" aria-label="Close demo">✕</button>
+        </header>
+        <div class="lab-dialog-content" id="lab-dialog-content"></div>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <p>© 2026 Aylin Isayeva — The Time Archive</p>

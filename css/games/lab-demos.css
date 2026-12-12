@@ -1,0 +1,346 @@
+.project-demo-row {
+  margin-top: 7px;
+}
+
+.try-demo {
+  min-height: 37px;
+  padding: 7px 8px;
+  border: 1px solid rgb(177 139 80 / 60%);
+  border-radius: 3px;
+  background: rgb(8 23 34 / 76%);
+  font: 0.98rem var(--font-crt);
+  letter-spacing: 0.035em;
+  width: 100%;
+  color: var(--color-amber);
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.try-demo:hover,
+.try-demo:focus-visible {
+  border-color: var(--color-brass);
+  background: rgb(177 139 80 / 16%);
+  color: var(--color-amber);
+}
+
+.lab-dialog {
+  width: min(900px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(90vh, 900px);
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid var(--color-brass);
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgb(255 255 255 / 2%) 5px),
+    linear-gradient(145deg, #12343a, #081722 72%);
+  color: var(--color-cream);
+  box-shadow: 0 16px 70px rgb(0 0 0 / 65%), inset 0 0 0 3px rgb(177 139 80 / 12%);
+}
+
+.lab-dialog::backdrop {
+  background: rgb(2 8 12 / 78%);
+  backdrop-filter: blur(2px);
+}
+
+.lab-dialog-frame {
+  min-height: 100%;
+  padding: clamp(14px, 3vw, 25px);
+  border: 1px solid rgb(177 139 80 / 55%);
+  background: rgb(5 17 24 / 78%);
+}
+
+.lab-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(177 139 80 / 48%);
+}
+
+.lab-dialog-header h2 {
+  margin: 0;
+  color: var(--color-amber);
+  font: 1.55rem/1.1 var(--font-crt);
+  letter-spacing: 0.06em;
+}
+
+.lab-dialog-close {
+  display: grid;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--color-brass);
+  border-radius: 3px;
+  background: var(--color-navy);
+  color: var(--color-cream);
+  font: 1.25rem var(--font-crt);
+  cursor: pointer;
+}
+
+.lab-dialog-close:hover,
+.lab-dialog-close:focus-visible {
+  background: rgb(177 139 80 / 18%);
+  color: var(--color-amber);
+}
+
+.lab-dialog-content {
+  min-width: 0;
+}
+
+.lab-coming-soon {
+  margin: 32px 0;
+  color: var(--color-amber);
+  font: 1.35rem var(--font-crt);
+  text-align: center;
+}
+
+.gate-lab {
+  display: grid;
+  gap: 20px;
+  font-family: var(--font-body);
+}
+
+.gate-lab p {
+  margin: 0;
+}
+
+.gate-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gate-selector button,
+.gate-input {
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid rgb(177 139 80 / 65%);
+  border-radius: 3px;
+  background: #0a202b;
+  color: var(--color-silver);
+  font: 1.1rem var(--font-crt);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.gate-selector button:hover,
+.gate-selector button:focus-visible,
+.gate-selector button[aria-pressed="true"] {
+  border-color: var(--color-amber);
+  background: rgb(177 139 80 / 17%);
+  color: var(--color-amber);
+}
+
+.gate-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gate-input {
+  display: grid;
+  min-width: 112px;
+  justify-items: center;
+  gap: 3px;
+  border-color: var(--color-brass);
+  color: var(--color-cream);
+}
+
+.gate-input strong {
+  color: var(--color-amber);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.gate-input[aria-pressed="true"] {
+  border-color: var(--color-amber);
+  background: rgb(255 189 89 / 12%);
+  box-shadow: inset 0 0 14px rgb(255 189 89 / 12%);
+}
+
+.gate-input:disabled {
+  border-color: rgb(174 185 189 / 28%);
+  background: rgb(174 185 189 / 5%);
+  color: rgb(174 185 189 / 45%);
+  cursor: not-allowed;
+}
+
+.gate-input:disabled strong {
+  color: rgb(174 185 189 / 45%);
+}
+
+.gate-diagram {
+  padding: 8px;
+  border: 1px solid rgb(177 139 80 / 50%);
+  background:
+    linear-gradient(rgb(82 110 128 / 9%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(82 110 128 / 9%) 1px, transparent 1px),
+    #07151e;
+  background-size: 20px 20px;
+}
+
+.gate-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 130px;
+}
+
+.gate-diagram .wire {
+  fill: none;
+  stroke: #526e80;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke 120ms ease, filter 120ms ease;
+}
+
+.gate-diagram .wire.is-on {
+  stroke: var(--color-amber);
+  filter: drop-shadow(0 0 4px rgb(255 189 89 / 78%));
+}
+
+.gate-diagram .gate-symbol {
+  fill: rgb(16 52 58 / 85%);
+  stroke: var(--color-brass);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.gate-diagram .gate-bubble {
+  fill: #07151e;
+  stroke: var(--color-brass);
+  stroke-width: 4;
+}
+
+.gate-diagram .disabled-wire {
+  stroke: #34444c;
+  stroke-dasharray: 6 6;
+}
+
+.gate-diagram text {
+  fill: var(--color-silver);
+  font: 18px var(--font-crt);
+  text-anchor: middle;
+}
+
+.gate-diagram .led {
+  fill: #301e20;
+  stroke: #805452;
+  stroke-width: 4;
+  transition: fill 120ms ease, filter 120ms ease;
+}
+
+.gate-diagram .led.is-on {
+  fill: var(--color-warning-red);
+  stroke: #ed756c;
+  filter: drop-shadow(0 0 9px rgb(184 60 60 / 85%));
+}
+
+.gate-diagram .led-label {
+  fill: var(--color-cream);
+  font-size: 15px;
+}
+
+.gate-explanation {
+  color: var(--color-cream);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.gate-truth-table-wrap {
+  overflow-x: auto;
+}
+
+.gate-truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--color-silver);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.gate-truth-table caption {
+  margin-bottom: 7px;
+  color: var(--color-amber);
+  font: 1.15rem var(--font-crt);
+  text-align: left;
+}
+
+.gate-truth-table th,
+.gate-truth-table td {
+  padding: 6px 10px;
+  border: 1px solid rgb(177 139 80 / 34%);
+}
+
+.gate-truth-table th {
+  color: var(--color-cream);
+  font-weight: 500;
+}
+
+.gate-truth-table tr.is-current {
+  background: rgb(255 189 89 / 14%);
+  color: var(--color-amber);
+  font-weight: 600;
+}
+
+.gate-lab-footer {
+  padding-top: 12px;
+  border-top: 1px solid rgb(177 139 80 / 38%);
+  color: var(--color-silver);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+.gate-lab-footer a {
+  color: var(--color-amber);
+  text-underline-offset: 3px;
+}
+
+.gate-lab-footer a:hover,
+.gate-lab-footer a:focus-visible {
+  color: var(--color-cream);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .lab-dialog {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+    margin: auto;
+    padding: 5px;
+  }
+
+  .lab-dialog-header {
+    margin-bottom: 14px;
+  }
+
+  .lab-dialog-header h2 {
+    font-size: 1.35rem;
+  }
+
+  .gate-diagram {
+    padding: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-diagram .wire,
+  .gate-diagram .led,
+  .try-demo {
+    transition: none;
+  }
+}
