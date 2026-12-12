@@ -358,12 +358,21 @@
   letter-spacing: 0.06em;
 }
 
+.record-code {
+  grid-column: 1;
+  grid-row: 1;
+}
+
 .record-title {
+  grid-column: 1;
+  grid-row: 2;
   color: #f0e5ce;
   font: 600 1rem/1.35 var(--font-heading);
 }
 
 .record-summary {
+  grid-column: 1;
+  grid-row: 3;
   color: #b6c8cf;
   font: 0.88rem/1.45 var(--font-body);
 }
@@ -676,10 +685,183 @@
   to { opacity: 1; }
 }
 
+/* Sector 03: graphite panels with a fine technical dot matrix. */
 .env-skills {
+  isolation: isolate;
+  align-content: start;
+  justify-items: stretch;
+  border-color: rgb(166 179 226 / 52%);
   background:
-    radial-gradient(ellipse at 72% 20%, rgb(92 72 43 / 42%), transparent 38%),
-    linear-gradient(145deg, #172f39, #081722 75%);
+    radial-gradient(ellipse at 76% 10%, rgb(86 91 151 / 32%), transparent 48%),
+    linear-gradient(145deg, #191b2b, #0b0d19 78%);
+}
+
+.env-skills::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(201 214 255 / 27%) 0.7px, transparent 0.9px);
+  background-size: 15px 15px;
+  content: "";
+  opacity: 0.18;
+}
+
+.env-skills .scene-heading {
+  justify-self: center;
+  margin-bottom: 14px;
+}
+
+.env-skills .scene-label {
+  color: #f6f5ff;
+  text-shadow: 0 0 12px rgb(172 188 255 / 34%);
+}
+
+.skills-scan-beam {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #fff5c2 18%, #ffbe52 50%, #fff5c2 82%, transparent);
+  box-shadow: 0 0 18px 5px rgb(255 191 83 / 52%);
+  opacity: 0;
+}
+
+.env-skills.is-scanning .skills-scan-beam {
+  animation: skills-scan-down 1200ms ease-in-out both;
+}
+
+.skills-content {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: min(1120px, 100%);
+}
+
+.skills-status {
+  margin: 0 0 16px;
+  color: #ffc96e;
+  font: 1.2rem var(--font-crt);
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 12px rgb(255 190 82 / 34%);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+
+.skill-module {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 184px;
+  align-content: start;
+  padding: clamp(15px, 2vw, 21px);
+  overflow: hidden;
+  border: 1px solid rgb(160 177 231 / 50%);
+  background:
+    linear-gradient(135deg, rgb(41 48 78 / 74%), rgb(17 21 39 / 94%)),
+    #111522;
+  box-shadow: inset 0 0 22px rgb(143 168 255 / 8%), 0 8px 20px rgb(0 0 0 / 22%);
+  color: #eef0ff;
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+}
+
+.env-skills.modules-revealing .skill-module {
+  animation: skill-module-reveal 380ms ease-out both;
+  animation-delay: var(--skill-delay);
+}
+
+.skill-icon {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: #f4f3ff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  filter: drop-shadow(0 0 5px rgb(177 194 255 / 36%));
+}
+
+.skill-stamp {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  padding: 3px 6px;
+  border: 1px solid rgb(255 193 91 / 76%);
+  color: #ffd37f;
+  font: 0.95rem var(--font-crt);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: scale(0.82);
+}
+
+.env-skills.modules-revealing .skill-stamp {
+  animation: skill-stamp-identify 820ms ease-out both;
+  animation-delay: var(--skill-delay);
+}
+
+.skill-module h2 {
+  margin: 12px 0 5px;
+  color: #fff;
+  font: 500 1.2rem/1.25 var(--font-heading);
+}
+
+.skill-module p {
+  margin: 0;
+  color: #c9cde0;
+  font: 0.9rem/1.5 var(--font-body);
+}
+
+.skill-evidence {
+  align-self: end;
+  justify-self: start;
+  margin-top: 11px;
+  color: #ffd37f;
+  font: 1.05rem var(--font-crt);
+  text-decoration-color: rgb(255 211 127 / 52%);
+  text-underline-offset: 3px;
+}
+
+.skill-evidence:hover,
+.skill-evidence:focus-visible {
+  color: #fff2c7;
+  text-decoration-color: currentColor;
+}
+
+.skills-operator-note {
+  margin: 18px 0 0;
+  color: #a9aec5;
+  font: 0.82rem/1.5 var(--font-body);
+}
+
+.skills-content .scene-actions {
+  margin-top: 20px;
+}
+
+@keyframes skills-scan-down {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 0.9; }
+  100% { transform: translateY(var(--scan-distance)); opacity: 0; }
+}
+
+@keyframes skill-module-reveal {
+  0% { opacity: 0; transform: translateY(12px); visibility: hidden; }
+  1% { visibility: visible; }
+  100% { opacity: 1; transform: translateY(0); visibility: visible; }
+}
+
+@keyframes skill-stamp-identify {
+  0%, 74% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); }
 }
 
 .env-interests {
@@ -737,6 +919,12 @@ html.is-departing .journey-experience .scene.is-active {
   }
 }
 
+@media (min-width: 521px) and (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 520px) {
   .journey-hud {
     width: calc(100% - 24px);
@@ -744,6 +932,14 @@ html.is-departing .journey-experience .scene.is-active {
 
   .journey-location {
     font-size: 0.79rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-module {
+    min-height: 0;
   }
 
   .scene {
@@ -876,6 +1072,26 @@ html.is-departing .journey-experience .scene.is-active {
   }
 
   .record-entry {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skills-scan-beam {
+    display: none;
+  }
+
+  .skill-module {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+
+  .env-skills.modules-revealing .skill-module,
+  .env-skills.modules-revealing .skill-stamp {
+    animation: none;
+  }
+
+  .env-skills.modules-revealing .skill-stamp {
     opacity: 1;
     transform: none;
   }

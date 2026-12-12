@@ -55,21 +55,30 @@
     `;
     overlay.querySelector(".travel-status").textContent = `IN TRANSIT · ${label}`;
 
-    // Past and short trips use independent horizontal streaks; Future keeps its radial field.
-    if (!motionReduced && variant !== "future") {
+    // Keep a lightweight pool of independently animated streaks in either direction.
+    if (!motionReduced) {
       const streakField = overlay.querySelector(".streak-field");
       const travelDuration = timing.travel;
-      for (let index = 0; index < 18; index += 1) {
+      const radialDistance = `${Math.ceil(Math.hypot(window.innerWidth, window.innerHeight) * 0.7)}px`;
+      for (let index = 0; index < 50; index += 1) {
         const streak = document.createElement("span");
-        const duration = travelDuration * (0.55 + Math.random() * 0.65);
-        streak.className = "light-streak";
+        const near = index < 14 || Math.random() < 0.12;
+        const duration = travelDuration * (near ? 0.55 + Math.random() * 0.65 : 0.7 + Math.random() * 1.1);
+        streak.className = variant === "future"
+          ? "light-streak light-streak-outward"
+          : "light-streak";
         streak.style.setProperty("--streak-top", `${Math.random() * 100}%`);
-        streak.style.setProperty("--streak-length", `${14 + Math.random() * 50}%`);
+        streak.style.setProperty("--streak-length", variant === "future"
+          ? `${near ? 24 + Math.random() * 48 : 10 + Math.random() * 28}px`
+          : `${near ? 30 + Math.random() * 45 : 10 + Math.random() * 32}%`);
         streak.style.setProperty("--streak-duration", `${duration}ms`);
         streak.style.setProperty("--streak-delay", `${-Math.random() * duration}ms`);
-        streak.style.setProperty("--streak-brightness", `${0.3 + Math.random() * 0.7}`);
-        streak.style.setProperty("--streak-thickness", `${1 + Math.random() * 1.4}px`);
+        streak.style.setProperty("--streak-brightness", `${near ? 0.72 + Math.random() * 0.28 : 0.22 + Math.random() * 0.45}`);
+        streak.style.setProperty("--streak-thickness", `${near ? 1.5 + Math.random() * 1.3 : 0.7 + Math.random() * 0.8}px`);
+        streak.style.setProperty("--streak-glow", `${near ? 7 + Math.random() * 6 : 2 + Math.random() * 4}px`);
         streak.style.setProperty("--streak-travel", `${window.innerWidth + 160}px`);
+        streak.style.setProperty("--streak-angle", `${Math.random() * 360}deg`);
+        streak.style.setProperty("--streak-distance", radialDistance);
         streakField.append(streak);
       }
     }

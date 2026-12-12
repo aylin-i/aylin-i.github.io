@@ -11,6 +11,7 @@
   const viewerGallery = document.querySelector("#record-gallery");
   const viewerCopy = document.querySelector("#record-viewer-copy");
   const viewerClose = recordViewer.querySelector(".record-viewer-close");
+  const skillsStatus = document.querySelector("#skills-status");
   const sectorNames = ["ORIGINS", "ACADEMIC DATABASE", "SKILLS", "INTERESTS"];
   // Academic records are kept separate from their accessible DOM rendering.
   const records = [
@@ -101,6 +102,7 @@
   let settledDigits = 0;
   let currentDigits = ["—", "—", "—"];
   let decryptInterval = 0;
+  let skillsScanTimer = 0;
 
   function updateHud() {
     const sectorNumber = String(currentSector + 1).padStart(2, "0");
@@ -127,12 +129,6 @@
     img.style.objectFit = viewerImage ? "contain" : image.fit || "cover";
     img.style.objectPosition = viewerImage ? "50% 50%" : image.focus || "50% 50%";
     img.onerror = () => {
-      if (img.dataset.rootFallback !== "true") {
-        img.dataset.rootFallback = "true";
-        img.src = `../images/${image.file}`;
-        return;
-      }
-
       const pending = document.createElement("span");
       pending.className = "document-pending";
       pending.setAttribute("role", "img");
@@ -350,7 +346,42 @@
     viewerClose.focus();
   }
 
+  function startSkillsScan(scene) {
+    if (skillsScanTimer) window.clearTimeout(skillsScanTimer);
+    scene.classList.remove("is-scanning", "modules-revealing");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      skillsStatus.textContent = "CAPABILITIES IDENTIFIED: 6";
+      scene.classList.add("modules-revealing");
+      return;
+    }
+
+    skillsStatus.textContent = "SCANNING OPERATOR…";
+    scene.style.setProperty("--scan-distance", `${scene.clientHeight}px`);
+    scene.classList.add("is-scanning");
+    skillsScanTimer = window.setTimeout(() => {
+      scene.classList.remove("is-scanning");
+      skillsStatus.textContent = "CAPABILITIES IDENTIFIED: 6";
+      scene.classList.add("modules-revealing");
+      skillsScanTimer = 0;
+    }, 1200);
+  }
+
+  async function openAcademicRecord(index) {
+    if (transitionActive || !records[index]) return;
+    if (currentSector !== 1) await goToSector(1);
+
+    const opener = recordList.querySelectorAll(".record-open")[index];
+    if (opener) openRecord(records[index], opener);
+  }
+
   function showScene(index, focusHeading = true) {
+    if (currentSector === 2 && index !== 2 && skillsScanTimer) {
+      window.clearTimeout(skillsScanTimer);
+      skillsScanTimer = 0;
+      scenes[2].classList.remove("is-scanning", "modules-revealing");
+    }
+
     if (currentSector === 0 && index !== 0) {
       scenes[0].classList.remove("has-developed");
     }
@@ -376,6 +407,8 @@
         if (scene.classList.contains("is-active")) scene.classList.add("has-records");
       });
       scene.scrollTop = 0;
+    } else if (index === 2) {
+      startSkillsScan(scene);
     }
 
     if (focusHeading) {
@@ -433,6 +466,12 @@
   });
 
   document.querySelector("[data-travel-future]").addEventListener("click", travelToFuture);
+  document.querySelectorAll("[data-open-record]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      openAcademicRecord(Number(link.dataset.openRecord));
+    });
+  });
   viewerClose.addEventListener("click", () => recordViewer.close());
   recordViewer.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
