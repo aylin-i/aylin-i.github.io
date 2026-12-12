@@ -29,7 +29,7 @@
       summary: "Joined the Young Talents Lyceum under Baku State University.",
       viewerText: "Joined the Young Talents Lyceum under Baku State University.",
       images: [
-        { file: "grade5.jpg", caption: "GRADE 5: NEW SCHOOL", alt: "GRADE 5: NEW SCHOOL" }
+        { file: "grade5.png", fit: "contain", background: "dark", caption: "Young Talents Lyceum under Baku State University", alt: "Young Talents Lyceum under Baku State University" }
       ]
     },
     {
@@ -48,9 +48,10 @@
     },
     {
       code: "REC-03",
-      title: "GRADE 10: SABAHIN ALİMLƏRİ",
-      summary: "A mathematics research project.",
-      viewerText: "A mathematics research project."
+      title: "GRADE 10: IELTS ACADEMIC",
+      summary: "Overall band score: 8.0 (C1)",
+      viewerText: "Overall band score: 8.0 (C1)",
+      decryptIelts: true
     },
     {
       code: "REC-04 · GRADE 11: SABAHIN ALİMLƏRİ",
@@ -86,8 +87,8 @@
     {
       code: "REC-07",
       title: "ADMISSION: ADA UNIVERSITY",
-      summary: "Bachelor of Science in Electrical and Electronics Engineering, Fall 2026. Admission score: 602 / 700. IELTS: 8.0.",
-      viewerText: "Bachelor of Science in Electrical and Electronics Engineering, Fall 2026. Admission score: 602 / 700. IELTS: 8.0.",
+      summary: "Bachelor of Science in Electrical and Electronics Engineering, Fall 2026. Admission score: 602 / 700.",
+      viewerText: "Bachelor of Science in Electrical and Electronics Engineering, Fall 2026. Admission score: 602 / 700.",
       archiveStamp: "ARCHIVED ADMISSION RECORD",
       images: [
         {
@@ -102,6 +103,12 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const decryptWidgets = new Set();
   const finalDigits = ["2", "9", "3"];
+  const ieltsBands = [
+    { name: "Reading", score: "9.0" },
+    { name: "Listening", score: "8.5" },
+    { name: "Speaking", score: "7.0" },
+    { name: "Writing", score: "6.5" }
+  ];
   let currentSector = 0;
   let currentInterest = 0;
   let transitionActive = false;
@@ -112,6 +119,10 @@
   let settledDigits = 0;
   let currentDigits = ["—", "—", "—"];
   let decryptInterval = 0;
+  let ieltsStarted = false;
+  let ieltsSettled = 0;
+  let ieltsRolling = "0.0";
+  let ieltsInterval = 0;
   let skillsScanTimer = 0;
   const interestRatios = new Map(interestZones.map((zone) => [zone, 0]));
 
@@ -186,6 +197,7 @@
     const slot = document.createElement("div");
     slot.className = `record-image-slot ${className}`;
     slot.classList.toggle("is-contained", image.fit === "contain");
+    slot.classList.toggle("is-dark", image.background === "dark");
     slot.setAttribute("aria-busy", "true");
 
     const img = document.createElement("img");
@@ -298,6 +310,79 @@
     return container;
   }
 
+  function updateIeltsWidget(widget) {
+    const finished = ieltsSettled === ieltsBands.length;
+    const button = widget.querySelector(".record-decrypt-button");
+    button.disabled = ieltsStarted && !finished;
+    button.hidden = finished;
+    widget.querySelectorAll(".record-ielts-line").forEach((line, index) => {
+      line.hidden = !ieltsStarted || index > ieltsSettled;
+      line.querySelector(".record-score").textContent = index < ieltsSettled
+        ? ieltsBands[index].score
+        : ieltsRolling;
+    });
+    widget.querySelector(".record-screen-reader").textContent = finished
+      ? ieltsBands.map((band) => `${band.name} ${band.score}`).join(" · ")
+      : "";
+  }
+
+  function updateIeltsWidgets() {
+    document.querySelectorAll(".record-ielts-widget").forEach(updateIeltsWidget);
+  }
+
+  function startIeltsDecryption() {
+    if (ieltsStarted) return;
+    ieltsStarted = true;
+    if (reducedMotion.matches) {
+      ieltsSettled = ieltsBands.length;
+      updateIeltsWidgets();
+      return;
+    }
+
+    updateIeltsWidgets();
+    ieltsInterval = window.setInterval(() => {
+      ieltsRolling = `${Math.floor(Math.random() * 10)}.${Math.floor(Math.random() * 10)}`;
+      updateIeltsWidgets();
+    }, 48);
+    ieltsBands.forEach((band, index) => {
+      window.setTimeout(() => {
+        ieltsSettled = index + 1;
+        if (ieltsSettled === ieltsBands.length) window.clearInterval(ieltsInterval);
+        updateIeltsWidgets();
+      }, (index + 1) * 620);
+    });
+  }
+
+  function createIeltsWidget() {
+    const widget = document.createElement("div");
+    widget.className = "record-decrypt-widget record-ielts-widget";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "record-decrypt-button";
+    button.textContent = "DECRYPT RESULT";
+    button.addEventListener("click", startIeltsDecryption);
+
+    const lines = document.createElement("div");
+    lines.className = "record-ielts-lines";
+    lines.setAttribute("aria-hidden", "true");
+    ieltsBands.forEach((band) => {
+      const line = document.createElement("p");
+      line.className = "record-ielts-line";
+      const label = document.createElement("span");
+      label.textContent = band.name;
+      const score = document.createElement("span");
+      score.className = "record-score";
+      line.append(label, score);
+      lines.append(line);
+    });
+    const announcement = document.createElement("span");
+    announcement.className = "record-screen-reader";
+    announcement.setAttribute("aria-live", "polite");
+    widget.append(button, lines, announcement);
+    updateIeltsWidget(widget);
+    return widget;
+  }
+
   function renderTimeline() {
     records.forEach((record, index) => {
       const entry = document.createElement("li");
@@ -333,6 +418,7 @@
 
       card.append(openButton);
       if (record.decryptResult) card.append(createDecryptWidget());
+      if (record.decryptIelts) card.append(createIeltsWidget());
       entry.append(card);
       recordList.append(entry);
     });
@@ -406,6 +492,7 @@
       viewerCopy.append(contribution);
     }
     if (record.decryptResult) viewerCopy.append(createDecryptWidget());
+    if (record.decryptIelts) viewerCopy.append(createIeltsWidget());
 
     recordViewer.showModal();
     viewerClose.focus();

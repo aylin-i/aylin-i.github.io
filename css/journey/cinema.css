@@ -1321,6 +1321,12 @@
   text-align: center;
 }
 
+@media (min-width: 900px) {
+  .cinema-featured-column .cinema-category-intro {
+    min-height: 4.85rem;
+  }
+}
+
 .cinema-category-intro h3 {
   margin: 0;
   color: #f0dfc8;
